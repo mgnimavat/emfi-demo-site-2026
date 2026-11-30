@@ -8,7 +8,10 @@
     "hongKong": "هونغ كونغ",
     "exchangeLabel": "بورصات الإمارات",
     "systemsLabel": "أنظمة التسوية",
-    "exchanges": { "ADX": "أبوظبي (ADX)", "DFM": "دبي (DFM)" }
+    "exchanges": {
+      "ADX": "أبوظبي (ADX)",
+      "DFM": "دبي (DFM)"
+    }
   },
   "heroLines": [
     "التسوية",
@@ -720,6 +723,67 @@
         "id": "total",
         "label": "الإجمالي",
         "value": "USD 533,443.75"
+      }
+    ]
+  },
+  "team": {
+    "title": "فريق التسوية والحفظ",
+    "people": [
+      {
+        "name": "Atif Rashid",
+        "role": "المالية والامتثال",
+        "photo": "/people/atif-rashid-5.jpg",
+        "description": "يحافظ على الضوابط المالية والامتثال التنظيمي والمساءلة في جميع أعمال الشركة.",
+        "inset": true
+      },
+      {
+        "name": "Gustavo Rodrigues",
+        "role": "انضمام العملاء وإجراءات اعرف عميلك",
+        "photo": "/people/gustavo-rodrigues-6.jpg",
+        "description": "يقود انضمام العملاء وإجراءات اعرف عميلك والعناية الواجبة لإرساء العلاقات المناسبة.",
+        "inset": true
+      },
+      {
+        "name": "Shamroz Bashir",
+        "role": "المخاطر والتقارير",
+        "photo": "/people/shamroz-bashir-10.jpg",
+        "description": "يشرف على المخاطر والتعرضات والضوابط لدعم اتخاذ قرارات مستنيرة.",
+        "inset": true
+      },
+      {
+        "name": "Joe Denney",
+        "role": "الامتثال",
+        "photo": "/people/joe-denney-2.jpg",
+        "inset": true,
+        "description": "يتمتع بخبرة 20 عامًا في مجال الامتثال، منها أكثر من تسع سنوات لدى الجهة التنظيمية في المملكة المتحدة (FSA/FCA)، عمل خلالها مع مديرين ومستشارين ومتداولين وأمناء حفظ."
+      },
+      {
+        "name": "Peter Timson",
+        "role": "الامتثال، المملكة المتحدة",
+        "photo": "/people/peter-timson-6.jpg",
+        "inset": true,
+        "description": "يشرف على الامتثال التنظيمي والضوابط عبر كيانات EMFI المرخصة في المملكة المتحدة."
+      },
+      {
+        "name": "Kristian Sotiriou",
+        "role": "الامتثال، المملكة المتحدة",
+        "photo": "/people/kristian-sotiriou-2.jpg",
+        "inset": true,
+        "description": "يتمتع بخبرة تزيد على عشر سنوات في الخدمات المالية وثماني سنوات في الامتثال، منها عمله مستشارًا للامتثال في Kroll، حيث قدم المشورة لجهات الاستضافة التنظيمية والممثلين المعتمدين."
+      },
+      {
+        "name": "Hitesh Bilochi",
+        "role": "الامتثال، مركز دبي المالي العالمي",
+        "photo": "/people/hitesh-bilochi-13.jpg",
+        "inset": true,
+        "description": "يشرف على الامتثال التنظيمي في مركز دبي المالي العالمي ومتطلبات سلطة دبي للخدمات المالية لعمليات EMFI في دبي."
+      },
+      {
+        "name": "Hitesh Ramchandani",
+        "role": "الامتثال، مركز دبي المالي العالمي",
+        "photo": "/people/hitesh-ramchandani-1.jpg",
+        "description": "متخصص في مكافحة غسل الأموال حاصل على شهادة CAMS، ويمتلك ست سنوات من الخبرة في هذا المجال.",
+        "inset": true
       }
     ]
   }

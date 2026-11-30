@@ -99,6 +99,16 @@
     background .3s ease;
 }
 
+.topRow {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
 .holding {
   width: min(440px, 100%);
   display: grid;
@@ -127,9 +137,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 22px);
-  width: 100%;
+  width: min(820px, 100%);
   align-items: stretch;
 }
 
@@ -283,7 +293,12 @@
     justify-items: stretch;
   }
 
+  .topRow {
+    display: contents;
+  }
+
   .holding {
+    order: 1;
     width: 100%;
     justify-items: start;
     text-align: left;
@@ -293,9 +308,14 @@
   .holding .role { max-width: none; }
 
   .children {
+    order: 2;
     grid-template-columns: 1fr;
     gap: 32px;
     padding-left: 8px;
+  }
+
+  .standalone {
+    order: 3;
   }
 }
 

@@ -220,7 +220,7 @@
       "role": "الشركة القابضة للمجموعة",
       "meta": "Company no. 11391808"
     },
-    "children": [
+    "standalone": [
       {
         "badge": "CIMA",
         "jurisdiction": "جزر كايمان",
@@ -228,6 +228,15 @@
         "role": "شركة محافظ منفصلة، هيكل صناديق",
         "meta": "CIMA LMFN 1664891"
       },
+      {
+        "badge": "DFSA",
+        "jurisdiction": "مركز دبي المالي العالمي",
+        "name": "EMFI Capital (DIFC) Limited",
+        "role": "حضور منظم في دبي",
+        "meta": "DFSA ref. F011663"
+      }
+    ],
+    "children": [
       {
         "badge": "FCA",
         "jurisdiction": "المملكة المتحدة",
@@ -241,13 +250,6 @@
         "name": "EMFI Capital Limited",
         "role": "الاستثمار والحفظ والخدمات ذات الصلة ضمن الصلاحيات",
         "meta": "FCA FRN 822389"
-      },
-      {
-        "badge": "DFSA",
-        "jurisdiction": "مركز دبي المالي العالمي",
-        "name": "EMFI Capital (DIFC) Limited",
-        "role": "حضور منظم في دبي",
-        "meta": "DFSA ref. F011663"
       }
     ],
     "note": "نظرة وظيفية عامة، وليست مخطط ملكية قانونية."
