@@ -235,7 +235,7 @@
     flex-direction: column;
     box-sizing: border-box;
     margin: 0;
-    padding: clamp(16px, 1.5vw, 20px) clamp(16px, 1.4vw, 20px);
+    padding: inherit;
     font-size: clamp(34px, 3vw, 46px);
     transition: font-size 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -626,6 +626,66 @@
 @media (max-width: 900px) {
   .stackedSection[data-split-layout] .introCopy { grid-template-columns: minmax(0, 1fr); }
   .stackedSection[data-split-layout] .heroTitle { font-size: min(20cqi, 120px); }
+}
+
+:global([data-settlement-variant='v1']) .stackedSection {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-block-size: calc(100dvh - var(--site-header-height, 78px));
+  gap: clamp(var(--space-2), 2dvh, var(--space-5));
+  padding-block: clamp(var(--space-3), 3.2dvh, var(--space-7));
+}
+
+:global([data-settlement-variant='v1']) .stackedSection > :global(.section-bottom-cue) {
+  position: relative;
+  inset: auto;
+  justify-self: center;
+  transform: none;
+}
+
+:global([data-settlement-variant='v1']) .stackedCards {
+  gap: clamp(var(--space-2), 1.6dvh, var(--space-4));
+  margin-block-start: clamp(var(--space-3), 2.8dvh, var(--space-5));
+}
+
+:global([data-settlement-variant='v1']) .stackedCard {
+  padding-block: clamp(var(--space-2), 2dvh, var(--space-5));
+}
+
+@media (max-height: 640px) {
+  :global([data-settlement-variant='v1']) .stackedCard .detail { margin-block-start: var(--space-2); }
+  :global([data-settlement-variant='v1']) .stackedCard .detail p { line-height: 1.4; }
+}
+
+@media (max-width: 360px) and (max-height: 600px) {
+  :global([data-settlement-variant='v1']) .stackedSection { padding-block: var(--space-3); }
+  :global([data-settlement-variant='v1']) .stackedCard { padding-block: var(--space-2); }
+  :global([data-settlement-variant='v1']) .stackedCard .detail p { font-size: 14px; }
+}
+
+@media (min-width: 600px) and (max-height: 540px) {
+  :global([data-settlement-variant='v1']) .stackedIntro { grid-template-columns: minmax(0, 1fr); }
+
+  :global([data-settlement-variant='v1']) .stackedIntro .introCopy {
+    grid-column: 1;
+    inline-size: 100%;
+  }
+
+  :global([data-settlement-variant='v1']) .stackedIntro .heroTitle {
+    justify-content: flex-start;
+    font-size: min(8cqi, 15dvh);
+  }
+
+  :global([data-settlement-variant='v1']) .stackedCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 600px) and (max-width: 719px) and (max-height: 540px) {
+  :global([data-settlement-variant='v1']) .stackedSection { padding-block: var(--space-2); }
+  :global([data-settlement-variant='v1']) .stackedCard { padding-inline: var(--space-2); }
+  :global([data-settlement-variant='v1']) .stackedCard .detail p { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -147,7 +147,6 @@
   }
 
   .title {
-    font-size: clamp(38px, 5cqi, 76px);
     text-wrap: balance;
   }
 

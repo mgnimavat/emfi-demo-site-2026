@@ -65,12 +65,15 @@ const mapMarkets = settlementMarkets.flatMap((market) => {
 type AtlasTooltip = { name: string; position: CSSProperties };
 
 const centeredTooltip = (name: string, path: SVGPathElement): AtlasTooltip => {
-  const { x, y, width, height } = path.getBBox();
+  const { x, y, width, height } = path.getBoundingClientRect();
+  const bounds = path.ownerSVGElement?.getBoundingClientRect();
+  const centerX = bounds?.width ? (x - bounds.x + width / 2) / bounds.width : 0.5;
+  const centerY = bounds?.height ? (y - bounds.y + height / 2) / bounds.height : 0.5;
   return {
     name,
     position: {
-      left: `clamp(27%, ${(x + width / 2) / atlas.width * 100}%, 73%)`,
-      top: `max(22%, ${(y + height / 2) / atlas.height * 100}%)`,
+      left: `clamp(27%, ${centerX * 100}%, 73%)`,
+      top: `max(22%, ${centerY * 100}%)`,
     },
   };
 };
@@ -195,8 +198,9 @@ export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showM
             <ArrowDown size={16} aria-hidden="true" />
           </Button>
         </div>
-        {showMarketNames && <SettlementMarketList title={copy.marketSelection} markets={markets} />}
       </div>
+      {showMarketNames && <SettlementMarketList title={copy.marketSelection} markets={markets}
+        className={styles.marketList} />}
     </section>
   );
 };

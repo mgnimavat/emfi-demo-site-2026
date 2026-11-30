@@ -1,13 +1,21 @@
-.section { composes: section from './SettlementCustodyMapSection.module.css'; }
+.section {
+  composes: section from './SettlementCustodyMapSection.module.css';
+  --hero-block-padding: clamp(var(--space-2), 2.5dvh, var(--space-6));
+  --atlas-card-width: min(1320px, calc(100% - 2 * var(--hero-inset)));
+  row-gap: var(--hero-block-padding);
+}
 
 .layout {
   composes: surface from './ServiceHeroGlass.module.css';
+  box-sizing: border-box;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: var(--space-4);
-  inline-size: min(1320px, calc(100% - 2 * var(--hero-inset)));
+  grid-template-rows: auto minmax(min(18dvh, 7rem), 1fr) auto;
+  gap: clamp(var(--space-2), 2dvh, var(--space-4));
+  block-size: calc(100dvh - var(--site-header-height, 78px) - 2 * var(--hero-block-padding));
+  min-block-size: min-content;
+  inline-size: var(--atlas-card-width);
   margin-inline: auto;
-  padding: var(--hero-inset);
+  padding: min(var(--hero-inset), 3.6dvh) var(--hero-inset);
 }
 
 .title {
@@ -17,12 +25,12 @@
 
 .map {
   position: relative;
-  align-self: center;
+  contain: size;
   min-inline-size: 0;
   margin-inline: calc(var(--space-1) - var(--hero-inset));
 }
 
-.atlas { display: block; inline-size: 100%; }
+.atlas { display: block; inline-size: 100%; block-size: 100%; }
 
 .land { composes: land from './SettlementCustodyMapSection.module.css'; }
 .highlight { composes: highlight from './SettlementCustodyMapSection.module.css'; }
@@ -62,8 +70,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  padding-block-start: var(--space-4);
+  gap: var(--space-3);
+  padding-block-start: min(var(--space-4), 2dvh);
   border-block-start: 1px solid var(--color-blue-100);
 }
 
@@ -76,13 +84,17 @@
   line-height: 1.55;
 }
 
-@media (max-width: 599px) {
-  .layout { gap: var(--space-6); }
+.marketList {
+  inline-size: var(--atlas-card-width);
+  margin-inline: auto;
+  padding-inline: var(--hero-inset);
+}
+
+@media (min-width: 600px) and (max-height: 540px) {
+  .caption { flex-basis: 20rem; }
 }
 
 @container (max-width: 999px) {
-  .layout:has([data-market-list]) { grid-template-rows: auto auto auto auto; }
-
   .labels {
     --market-label-size: clamp(9px, calc(25px - 2cqi), 20px);
     --market-label-halo: 2.8px;

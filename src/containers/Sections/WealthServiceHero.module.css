@@ -36,7 +36,8 @@
 
 .glassSection {
   composes: backdrop from './ServiceHeroGlass.module.css';
-  padding-block: clamp(var(--space-4), 3svh, var(--space-6));
+  --hero-block-padding: clamp(var(--space-4), 3svh, var(--space-6));
+  padding-block: var(--hero-block-padding);
 }
 
 .glassSection .stage {
