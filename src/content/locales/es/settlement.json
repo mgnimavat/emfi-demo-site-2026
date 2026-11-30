@@ -8,7 +8,10 @@
     "hongKong": "Hong Kong",
     "exchangeLabel": "Bolsas de Emiratos Árabes Unidos",
     "systemsLabel": "Sistemas de liquidación",
-    "exchanges": { "ADX": "Abu Dabi (ADX)", "DFM": "Dubái (DFM)" }
+    "exchanges": {
+      "ADX": "Abu Dabi (ADX)",
+      "DFM": "Dubái (DFM)"
+    }
   },
   "heroLines": [
     "Liquidación y",
@@ -720,6 +723,67 @@
         "id": "total",
         "label": "Total",
         "value": "USD 533.443,75"
+      }
+    ]
+  },
+  "team": {
+    "title": "Equipo de Liquidación y Custodia",
+    "people": [
+      {
+        "name": "Atif Rashid",
+        "role": "Finanzas y cumplimiento",
+        "photo": "/people/atif-rashid-5.jpg",
+        "description": "Mantiene los controles financieros, el cumplimiento normativo y la responsabilidad en toda la empresa.",
+        "inset": true
+      },
+      {
+        "name": "Gustavo Rodrigues",
+        "role": "Incorporación y KYC",
+        "photo": "/people/gustavo-rodrigues-6.jpg",
+        "description": "Dirige la incorporación de clientes, el proceso KYC y la diligencia debida para establecer las relaciones adecuadas.",
+        "inset": true
+      },
+      {
+        "name": "Shamroz Bashir",
+        "role": "Riesgo e informes",
+        "photo": "/people/shamroz-bashir-10.jpg",
+        "description": "Supervisa los riesgos, las exposiciones y los controles para facilitar decisiones informadas.",
+        "inset": true
+      },
+      {
+        "name": "Joe Denney",
+        "role": "Cumplimiento",
+        "photo": "/people/joe-denney-2.jpg",
+        "inset": true,
+        "description": "Aporta 20 años de experiencia en cumplimiento normativo, incluidos más de nueve años en el regulador británico (FSA/FCA), trabajando con gestores, asesores, operadores y custodios."
+      },
+      {
+        "name": "Peter Timson",
+        "role": "Cumplimiento, Reino Unido",
+        "photo": "/people/peter-timson-6.jpg",
+        "inset": true,
+        "description": "Supervisa el cumplimiento normativo y los controles en las entidades autorizadas de EMFI en el Reino Unido."
+      },
+      {
+        "name": "Kristian Sotiriou",
+        "role": "Cumplimiento, Reino Unido",
+        "photo": "/people/kristian-sotiriou-2.jpg",
+        "inset": true,
+        "description": "Aporta una década en servicios financieros y ocho años en funciones de cumplimiento, incluido su trabajo como consultor de cumplimiento en Kroll, asesorando a entidades anfitrionas reguladas y representantes designados."
+      },
+      {
+        "name": "Hitesh Bilochi",
+        "role": "Cumplimiento, DIFC",
+        "photo": "/people/hitesh-bilochi-13.jpg",
+        "inset": true,
+        "description": "Supervisa el cumplimiento normativo del DIFC y los requisitos de la DFSA en las operaciones de EMFI en Dubái."
+      },
+      {
+        "name": "Hitesh Ramchandani",
+        "role": "Cumplimiento, DIFC",
+        "photo": "/people/hitesh-ramchandani-1.jpg",
+        "description": "Profesional de AML certificado como CAMS, con seis años de experiencia en la prevención del blanqueo de capitales.",
+        "inset": true
       }
     ]
   }
