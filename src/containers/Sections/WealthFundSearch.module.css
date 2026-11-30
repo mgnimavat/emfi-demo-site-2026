@@ -40,6 +40,7 @@
 }
 
 .searchPanel {
+  position: relative;
   display: grid;
   gap: var(--space-4);
   min-inline-size: 0;
@@ -49,6 +50,25 @@
   background: var(--bg-page);
   color: var(--text-primary);
   box-shadow: 0 12px 32px color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+}
+
+.searchPanel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid var(--color-blue-100);
+  border-inline-start: 4px solid transparent;
+  background: linear-gradient(
+    180deg,
+    var(--color-blue-500),
+    var(--color-blue-550) 55%,
+    color-mix(in srgb, var(--color-blue-200) 55%, transparent)
+  ) border-box;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 
 .label {
@@ -224,7 +244,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   block-size: 21.5rem;
-  border: 1px solid var(--details-border);
+  border: 1px solid var(--color-blue-100);
   border-radius: var(--radius-control);
   background: var(--bg-soft);
   font-size: 14px;
@@ -267,30 +287,49 @@
 }
 
 .details p { max-inline-size: 29ch; margin: 0; color: var(--text-secondary); text-wrap: pretty; }
-.details > strong { display: block; margin-block-end: var(--space-2); font-size: 16px; line-height: 1.35; }
-.details dl { margin: 0; }
-
-.details dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: baseline;
-  gap: var(--space-3);
-  padding-block: var(--space-1);
-  border-block-start: 1px solid var(--details-border);
-  line-height: 1.45;
+.details[data-empty='false'] {
+  background: var(--bg-page);
+  padding: var(--space-4);
 }
 
-.details dt { color: var(--text-secondary); font-size: 12px; }
-.details dd { margin: 0; color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.details > strong {
+  display: block;
+  margin-block-end: var(--space-4);
+  font-size: clamp(18px, 2cqi, 22px);
+  line-height: 1.3;
+}
+
+.details dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  column-gap: var(--space-4);
+  margin: 0;
+}
+
+.details dl > div {
+  min-inline-size: 0;
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--details-border);
+}
+
+.details dt { color: var(--text-secondary); font-size: 13px; }
+.details dd {
+  margin: var(--space-1) 0 0;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .details [data-identifier='true'] dd {
   font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 @media (min-width: 901px) {
   .panel {
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 5.5vw, 88px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--space-6), 4vw, var(--space-8));
   }
 
   .intro { grid-area: 1 / 2; }

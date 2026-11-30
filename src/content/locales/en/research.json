@@ -184,7 +184,7 @@
     "regulation": "is authorised and regulated by the Financial Conduct Authority (FCA), United Kingdom. Reference Number: 763979.",
     "paragraphs": [
       "Execution services are provided to eligible professional clients, subject to applicable regulatory permissions, client classification and execution arrangements.",
-      "Research is provided for informational purposes and does not constitute a personal recommendation or an offer to buy or sell financial instruments."
+      "Intelligence is provided for informational purposes and does not constitute a personal recommendation or an offer to buy or sell financial instruments."
     ],
     "action": {
       "label": "Execution Policy & Research Disclosures",
@@ -284,7 +284,7 @@
     "Matched": "Matched",
     "Monitor": "Monitor",
     "Name": "Name",
-    "Natural gas and lithium form part of the country’s resource base. Research into these sectors helps build a picture of Argentina’s economic structure.": "Natural gas and lithium form part of the country’s resource base. Research into these sectors helps build a picture of Argentina’s economic structure.",
+    "Natural gas and lithium form part of the country’s resource base. Intelligence on these sectors helps build a picture of Argentina’s economic structure.": "Natural gas and lithium form part of the country’s resource base. Intelligence on these sectors helps build a picture of Argentina’s economic structure.",
     "No chart data available for this report.": "No chart data available for this report.",
     "No demo transactions match these filters.": "No demo transactions match these filters.",
     "No matching reports": "No matching reports",
@@ -308,10 +308,10 @@
     "Received": "Received",
     "Reference": "Reference",
     "Report Dates": "Report Dates",
-    "Research": "Research",
+    "Intelligence": "Intelligence",
     "Research filters": "Research filters",
     "Research reports": "Research reports",
-    "Research to execution demonstration": "Research to execution demonstration",
+    "Intelligence to execution demonstration": "Intelligence to execution demonstration",
     "Reset filters": "Reset filters",
     "STOP": "STOP",
     "Sample EMFI workstation preview": "Sample EMFI workstation preview",
@@ -321,7 +321,7 @@
     "Search by ISIN or Ticker...": "Search by ISIN or Ticker...",
     "Search by ticker or name...": "Search by ticker or name...",
     "Search By Keyword": "Search By Keyword",
-    "Search research": "Search research",
+    "Search intelligence": "Search intelligence",
     "Securities": "Securities",
     "Security": "Security",
     "Security selection": "Security selection",

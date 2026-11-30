@@ -245,9 +245,9 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
             </linearGradient>
           </defs>
           <g aria-hidden="true">
-            {areaPath && (
+            {visiblePath && areaPath && (
               <g key={confirmed ? range : 'preview'} className={styles.series}>
-                <WealthLiquidGlass id={`${chartId}-glass`} path={areaPath} plot={plot}
+                <WealthLiquidGlass id={`${chartId}-glass`} path={areaPath} edgePath={visiblePath} plot={plot}
                   pointerGradientRef={pointerGradientRef} pointerLightRef={pointerLightRef} />
                 <path d={visiblePath} className={styles.glassEdge} />
               </g>

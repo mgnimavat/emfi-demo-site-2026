@@ -58,7 +58,7 @@ const ReportAccordion = ({ report, language, open, compact, onToggle }: { report
     <summary className={styles.accordionSummary} id={`${id}-heading`}>
       <span className={styles.accordionHeading}>
         {!compact ? <span className={styles.accordionMeta}>{report.country}<span aria-hidden="true">·</span>{t(report.reportType)}</span> : null}
-        <span className={styles.accordionTitle}>{report.title}</span>
+        <span className={styles.accordionTitle}>{compact ? `${report.country} ` : null}{report.title}</span>
         <time dateTime={report.publishedAt}>{dateLabel(report.publishedAt, locale)}</time>
       </span>
       <span className={styles.accordionToggle}><ChevronDown size={18} aria-hidden="true" /></span>

@@ -61,7 +61,7 @@ export function ResearchToTrade() {
   }, [running]);
 
   return (
-    <div ref={ref} aria-label={t("Research to execution demonstration")} className="relative isolate min-w-0">
+    <div ref={ref} aria-label={t("Intelligence to execution demonstration")} className="relative isolate min-w-0">
       <div aria-hidden className="pointer-events-none absolute inset-x-6 bottom-20 top-20 -z-10 rounded-full bg-soft/60 blur-3xl" />
       <div className="relative grid grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[64px_auto_64px] items-stretch sm:grid-rows-[80px_auto_80px]" data-journey-phase={phase}>
         <motion.div

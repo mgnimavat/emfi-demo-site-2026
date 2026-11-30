@@ -4,12 +4,13 @@ import styles from './WealthServiceHero.module.css';
 type WealthLiquidGlassProps = {
   id: string;
   path: string;
+  edgePath: string;
   plot: { width: number; height: number };
   pointerGradientRef: RefObject<SVGRadialGradientElement | null>;
   pointerLightRef: RefObject<SVGPathElement | null>;
 };
 
-export const WealthLiquidGlass = ({ id, path, plot, pointerGradientRef, pointerLightRef }: WealthLiquidGlassProps) => (
+export const WealthLiquidGlass = ({ id, path, edgePath, plot, pointerGradientRef, pointerLightRef }: WealthLiquidGlassProps) => (
   <g className={styles.liquidGlass} data-liquid-glass>
     <defs>
       <linearGradient id={`${id}-tint`} x1="0" x2=".12" y1="0" y2="1">
@@ -27,7 +28,7 @@ export const WealthLiquidGlass = ({ id, path, plot, pointerGradientRef, pointerL
         <stop offset="54%" stopColor="var(--bg-page)" stopOpacity=".19" />
         <stop offset="100%" stopColor="var(--bg-page)" stopOpacity="0" />
       </radialGradient>
-      <clipPath id={`${id}-sheen-clip`}><path d={path} /></clipPath>
+      <clipPath id={`${id}-area-clip`}><path d={path} /></clipPath>
       <radialGradient id={`${id}-sheen`}>
         <stop stopColor="var(--bg-page)" stopOpacity=".34" />
         <stop offset="42%" stopColor="var(--bg-page)" stopOpacity=".2" />
@@ -44,11 +45,12 @@ export const WealthLiquidGlass = ({ id, path, plot, pointerGradientRef, pointerL
     <path d={path} fill={`url(#${id}-tint)`} />
     <path d={path} fill={`url(#${id}-aqua)`} />
     <path d={path} fill={`url(#${id}-reflection)`} />
-    <g clipPath={`url(#${id}-sheen-clip)`}>
+    <g clipPath={`url(#${id}-area-clip)`}>
       <ellipse data-liquid-sheen className={styles.liquidSheen} fill={`url(#${id}-sheen)`}
         cx={plot.width * .54} cy={plot.height * .57} rx={plot.width * .28} ry={plot.height * .17} />
     </g>
     <path ref={pointerLightRef} d={path} fill={`url(#${id}-pointer-light)`}
       className={styles.liquidPointerLight} data-liquid-focus />
+    <path d={edgePath} className={styles.liquidInnerEdge} clipPath={`url(#${id}-area-clip)`} />
   </g>
 );

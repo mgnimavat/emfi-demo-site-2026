@@ -184,7 +184,7 @@
     "regulation": "مرخصة وخاضعة لتنظيم هيئة السلوك المالي (FCA) في المملكة المتحدة. الرقم المرجعي: 763979.",
     "paragraphs": [
       "تُقدم خدمات التنفيذ للعملاء المهنيين المؤهلين، وفقًا للتراخيص التنظيمية المعمول بها وتصنيف العميل وترتيبات التنفيذ.",
-      "تُقدم البحوث لأغراض إعلامية ولا تُعد توصية شخصية أو عرضًا لشراء أدوات مالية أو بيعها."
+      "تُقدم رؤى الأسواق لأغراض إعلامية ولا تُعد توصية شخصية أو عرضًا لشراء أدوات مالية أو بيعها."
     ],
     "action": {
       "label": "سياسة التنفيذ وإفصاحات البحوث",
@@ -284,7 +284,7 @@
     "Matched": "مطابق",
     "Monitor": "المراقب",
     "Name": "الاسم",
-    "Natural gas and lithium form part of the country’s resource base. Research into these sectors helps build a picture of Argentina’s economic structure.": "يشكل الغاز الطبيعي والليثيوم جزءًا من موارد البلاد. وتساعد البحوث في هذه القطاعات على فهم الهيكل الاقتصادي للأرجنتين.",
+    "Natural gas and lithium form part of the country’s resource base. Intelligence on these sectors helps build a picture of Argentina’s economic structure.": "يشكل الغاز الطبيعي والليثيوم جزءًا من موارد البلاد. وتساعد الرؤى حول هذه القطاعات على فهم الهيكل الاقتصادي للأرجنتين.",
     "No chart data available for this report.": "لا تتوفر بيانات رسم بياني لهذا التقرير.",
     "No demo transactions match these filters.": "لا توجد معاملات تجريبية تطابق هذه المرشحات.",
     "No matching reports": "لا توجد تقارير مطابقة",
@@ -308,10 +308,10 @@
     "Received": "مستلم",
     "Reference": "المرجع",
     "Report Dates": "تواريخ التقارير",
-    "Research": "البحوث",
+    "Intelligence": "رؤى الأسواق",
     "Research filters": "مرشحات البحوث",
     "Research reports": "تقارير البحوث",
-    "Research to execution demonstration": "عرض تجريبي من البحث إلى التنفيذ",
+    "Intelligence to execution demonstration": "عرض تجريبي من رؤى الأسواق إلى التنفيذ",
     "Reset filters": "إعادة ضبط المرشحات",
     "STOP": "إيقاف",
     "Sample EMFI workstation preview": "معاينة نموذجية لمنصة EMFI Workstation",
@@ -321,7 +321,7 @@
     "Search by ISIN or Ticker...": "ابحث برقم ISIN أو الرمز...",
     "Search by ticker or name...": "ابحث بالرمز أو الاسم...",
     "Search By Keyword": "البحث بالكلمات المفتاحية",
-    "Search research": "البحث في البحوث",
+    "Search intelligence": "البحث في رؤى الأسواق",
     "Securities": "الأوراق المالية",
     "Security": "الورقة المالية",
     "Security selection": "اختيار الورقة المالية",

@@ -184,7 +184,7 @@
     "regulation": "está autorizada y regulada por la Financial Conduct Authority (FCA) del Reino Unido. Número de referencia: 763979.",
     "paragraphs": [
       "Los servicios de ejecución se prestan a clientes profesionales elegibles, sujetos a las autorizaciones regulatorias aplicables, la clasificación del cliente y los acuerdos de ejecución.",
-      "El análisis se facilita con fines informativos y no constituye una recomendación personal ni una oferta de compra o venta de instrumentos financieros."
+      "La inteligencia de mercado se facilita con fines informativos y no constituye una recomendación personal ni una oferta de compra o venta de instrumentos financieros."
     ],
     "action": {
       "label": "Política de ejecución e información sobre análisis",
@@ -284,7 +284,7 @@
     "Matched": "Conciliada",
     "Monitor": "Monitor",
     "Name": "Nombre",
-    "Natural gas and lithium form part of the country’s resource base. Research into these sectors helps build a picture of Argentina’s economic structure.": "El gas natural y el litio forman parte de los recursos del país. El análisis de estos sectores ayuda a comprender la estructura económica argentina.",
+    "Natural gas and lithium form part of the country’s resource base. Intelligence on these sectors helps build a picture of Argentina’s economic structure.": "El gas natural y el litio forman parte de los recursos del país. La inteligencia de mercado sobre estos sectores ayuda a comprender la estructura económica argentina.",
     "No chart data available for this report.": "No hay datos gráficos disponibles para este informe.",
     "No demo transactions match these filters.": "Ninguna operación de demostración coincide con estos filtros.",
     "No matching reports": "No hay informes coincidentes",
@@ -308,10 +308,10 @@
     "Received": "Recibido",
     "Reference": "Referencia",
     "Report Dates": "Fechas de los informes",
-    "Research": "Análisis",
+    "Intelligence": "Inteligencia",
     "Research filters": "Filtros de análisis",
     "Research reports": "Informes de análisis",
-    "Research to execution demonstration": "Demostración del análisis a la ejecución",
+    "Intelligence to execution demonstration": "Demostración de la inteligencia de mercado a la ejecución",
     "Reset filters": "Restablecer filtros",
     "STOP": "STOP",
     "Sample EMFI workstation preview": "Vista de ejemplo de EMFI Workstation",
@@ -321,7 +321,7 @@
     "Search by ISIN or Ticker...": "Buscar por ISIN o símbolo...",
     "Search by ticker or name...": "Buscar por símbolo o nombre...",
     "Search By Keyword": "Buscar por palabra clave",
-    "Search research": "Buscar análisis",
+    "Search intelligence": "Buscar inteligencia de mercado",
     "Securities": "Valores",
     "Security": "Valor",
     "Security selection": "Selección de valores",

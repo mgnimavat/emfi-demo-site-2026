@@ -31,7 +31,7 @@ export const argentinaResearchPreview = {
   query: 'Argentina',
   title: 'Country Report: Argentina',
   summary: 'Argentina has a broad economic base spanning agriculture, energy, manufacturing and services. Its agricultural and livestock industries make it an important food producer.',
-  outlook: 'Natural gas and lithium form part of the country’s resource base. Research into these sectors helps build a picture of Argentina’s economic structure.',
+  outlook: 'Natural gas and lithium form part of the country’s resource base. Intelligence on these sectors helps build a picture of Argentina’s economic structure.',
   focus: 'Focus: agriculture, energy, industry and natural resources.',
   bond: 'ARGBON 0 1/8 07/09/35',
   order: { orderType: 'Limit', timeInForce: 'Day' },
@@ -112,7 +112,7 @@ export const execution = {
     regulation: 'is authorised and regulated by the Financial Conduct Authority (FCA), United Kingdom. Reference Number: 763979.',
     paragraphs: [
       'Execution services are provided to eligible professional clients, subject to applicable regulatory permissions, client classification and execution arrangements.',
-      'Research is provided for informational purposes and does not constitute a personal recommendation or an offer to buy or sell financial instruments.',
+      'Intelligence is provided for informational purposes and does not constitute a personal recommendation or an offer to buy or sell financial instruments.',
     ],
     action: {
       label: 'Execution Policy & Research Disclosures',

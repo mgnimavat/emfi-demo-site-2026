@@ -52,6 +52,7 @@ export function ProductAnimation({ view, paused = false, orderStage, fillHeight 
   const monthYear = useSyncExternalStore(subscribeToMonthYear, getCurrentMonthYear, getServerMonthYear);
   const reduced = Boolean(hydrated && prefersReducedMotion);
   const running = visible && !reduced && !paused;
+  const reportLabel = t("Intelligence");
   const researchTitle = researchStage ? argentinaResearchPreview.title : "The AI boom: beyond the headlines";
   const reportVisible = researchStage ? (researchStage === "report" || researchStage === "selected") : visible || reduced;
   if (view !== "research" && view !== "backoffice") return (
@@ -63,13 +64,13 @@ export function ProductAnimation({ view, paused = false, orderStage, fillHeight 
   );
 
   return (
-    <div ref={ref} role="img" aria-label={`Demo animated ${view === "research" ? `research explorer loading ${t(researchTitle)}` : view === "backoffice" ? "client dashboard with six charts and obscured totals" : "NVIDIA NVDA order ticket showing demo bid and ask prices and a simulated order"}`} className={`relative w-full max-w-[620px] overflow-hidden rounded-lg border border-line bg-page shadow-[var(--elevation-card-hover)] ${fillHeight ? "flex h-full flex-col" : ""}`}>
+    <div ref={ref} role="img" aria-label={`Demo animated ${view === "research" ? `${reportLabel} explorer loading ${t(researchTitle)}` : view === "backoffice" ? "client dashboard with six charts and obscured totals" : "NVIDIA NVDA order ticket showing demo bid and ask prices and a simulated order"}`} className={`relative w-full max-w-[620px] overflow-hidden rounded-lg border border-line bg-page shadow-[var(--elevation-card-hover)] ${fillHeight ? "flex h-full flex-col" : ""}`}>
       <div className={`flex min-h-12 items-center justify-between gap-2 border-b px-4 py-3 sm:px-5 ${view === "research" ? "border-[#dce0e6] bg-[#eef0f2] text-[#071832]" : "border-line bg-inverse text-ink-inverse"}`}>
-        <span className="text-sm font-semibold tracking-[-0.02em]">{view === "research" ? t("Research") : <>{t("EMFI")}<span className="font-normal text-ink-inverse-muted">  {t("/ Client dashboard")}</span></>}</span>
+        <span className="text-sm font-semibold tracking-[-0.02em]">{view === "research" ? reportLabel : <>{t("EMFI")}<span className="font-normal text-ink-inverse-muted">  {t("/ Client dashboard")}</span></>}</span>
       </div>
       {view === "research" ? (
         <div className={`${compact ? "p-4" : "p-4 sm:p-6"} ${fillHeight ? "flex flex-1 flex-col" : ""}`}>
-          <div className="flex items-center gap-2 rounded-md border border-line bg-subtle px-3 py-3 text-xs text-ink-secondary"><Search size={15} className="shrink-0" aria-hidden />{researchQuery !== undefined ? <span className="min-w-0 truncate" data-research-query aria-hidden="true">{researchQuery || t("Search research")}{researchStage === "typing" && <span className="ml-0.5 inline-block h-3 border-r border-current align-middle motion-safe:animate-pulse" />}</span> : t("Country, report type or topic")}</div>
+          <div className="flex items-center gap-2 rounded-md border border-line bg-subtle px-3 py-3 text-xs text-ink-secondary"><Search size={15} className="shrink-0" aria-hidden />{researchQuery !== undefined ? <span className="min-w-0 truncate" data-research-query aria-hidden="true">{researchQuery || t("Search intelligence")}{researchStage === "typing" && <span className="ml-0.5 inline-block h-3 border-r border-current align-middle motion-safe:animate-pulse" />}</span> : t("Country, report type or topic")}</div>
           <div className={`relative overflow-hidden rounded-md border border-line p-4 ${compact ? "mt-3" : "mt-4 sm:p-5"} ${fillHeight ? "flex-1" : ""}`}>
             {!reduced && (!researchStage || !reportVisible) ? (
               <motion.div
@@ -103,7 +104,7 @@ export function ProductAnimation({ view, paused = false, orderStage, fillHeight 
                 {researchStage ? <>{t(argentinaResearchPreview.outlook)}</> : "The longer-term question is how businesses turn new capabilities into useful products and sustainable value."}
               </p>
               <div className={`rounded-md bg-soft px-3 text-xs text-ink ${compact ? "mt-3 py-2 leading-5" : "mt-5 py-3 leading-6"}`}>{researchStage ? t(argentinaResearchPreview.focus) : "Themes to watch: infrastructure, adoption and productivity."}</div>
-              <div className={`flex items-center justify-between border-t border-line text-xs text-ink-secondary ${compact ? "mt-4 pt-3" : "mt-6 pt-4"}`}><span>{researchStage ? t("Research") : "Research → Investment view"}</span><ArrowRight size={15} aria-hidden /></div>
+              <div className={`flex items-center justify-between border-t border-line text-xs text-ink-secondary ${compact ? "mt-4 pt-3" : "mt-6 pt-4"}`}><span>{researchStage ? reportLabel : "Research → Investment view"}</span><ArrowRight size={15} aria-hidden /></div>
             </motion.div>
           </div>
         </div>
