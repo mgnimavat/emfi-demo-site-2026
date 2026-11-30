@@ -12,6 +12,7 @@ import { SettlementCustodySections } from './SettlementCustodySections';
 import { SettlementCustodyAtlasSection } from './SettlementCustodyAtlasSection';
 import { SettlementCustodyMapSection } from './SettlementCustodyMapSection';
 import { SettlementServiceSections } from './SettlementServiceSections';
+import { SettlementTeamSection } from './SettlementTeamSection';
 import { QuestionnaireSection } from '@/components/home/questionnaire/questionnaire';
 import { OfficeContactSection } from './OfficeContactSection';
 import { SettlementHeroAnimation } from './SettlementHeroAnimation';
@@ -125,6 +126,7 @@ export const LocalizedServicePageSection = ({
                 <ServiceLocaleProvider locale={locale} messages={getMarketingMessages(locale)}>
                   <QuestionnaireSection copy={marketingDictionaries[locale].home.questionnaire} />
                 </ServiceLocaleProvider>
+                <SettlementTeamSection copy={dictionary.settlement.team} />
                 <OfficeContactSection copy={dictionaries[locale].common} officeCity="London"
                   sectionId="settlement-office" layout="columns" officeCities={['London', 'Dubai']}
                   stretchColumns officeEntityNames={{ London: [londonEntity.name] }} />

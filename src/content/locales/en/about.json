@@ -202,7 +202,8 @@
   },
   "market": {
     "title": [
-      "Built for a different",
+      "Built for",
+      "a different",
       "kind of market"
     ],
     "body": "EMFI began in specialist securities and emerging-market financial services. Today the chain runs from intelligence to execution to settlement and custody, with funds and technology built on top - for professional clients and eligible counterparties."
@@ -220,7 +221,7 @@
       "role": "Group holding company",
       "meta": "Company no. 11391808"
     },
-    "children": [
+    "standalone": [
       {
         "badge": "CIMA",
         "jurisdiction": "Cayman Islands",
@@ -228,6 +229,15 @@
         "role": "Segregated portfolio company, fund structure",
         "meta": "CIMA LMFN 1664891"
       },
+      {
+        "badge": "DFSA",
+        "jurisdiction": "Dubai International Financial Centre",
+        "name": "EMFI Capital (DIFC) Limited",
+        "role": "Regulated presence in Dubai",
+        "meta": "DFSA ref. F011663"
+      }
+    ],
+    "children": [
       {
         "badge": "FCA",
         "jurisdiction": "United Kingdom",
@@ -241,13 +251,6 @@
         "name": "EMFI Capital Limited",
         "role": "Investment, custody and related services, subject to permissions",
         "meta": "FCA FRN 822389"
-      },
-      {
-        "badge": "DFSA",
-        "jurisdiction": "Dubai International Financial Centre",
-        "name": "EMFI Capital (DIFC) Limited",
-        "role": "Regulated presence in Dubai",
-        "meta": "DFSA ref. F011663"
       }
     ],
     "note": "Functional overview, not a legal ownership chart."

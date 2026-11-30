@@ -5,6 +5,10 @@
   scroll-margin-top: 80px;
 }
 
+.sectionWhite {
+  background: var(--color-white);
+}
+
 .inner {
   width: calc(100% - 64px);
   max-width: 1320px;

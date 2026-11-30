@@ -6,6 +6,6 @@ import styles from '@/components/sections/contact/contact.module.css';
 export const ContactPageSection = ({ locale = 'en' }: { locale?: Locale }) => (
   <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`localized-page ${styles.page}`}>
     <ContactEnquirySection copy={dictionaries[locale].contact} />
-    <About1Locations copy={dictionaries[locale].common} />
+    <About1Locations copy={dictionaries[locale].common} surface="white" />
   </div>
 );

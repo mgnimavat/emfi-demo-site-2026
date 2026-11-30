@@ -8,7 +8,10 @@
     "hongKong": "Hong Kong",
     "exchangeLabel": "UAE exchanges",
     "systemsLabel": "Settlement systems",
-    "exchanges": { "ADX": "Abu Dhabi (ADX)", "DFM": "Dubai (DFM)" }
+    "exchanges": {
+      "ADX": "Abu Dhabi (ADX)",
+      "DFM": "Dubai (DFM)"
+    }
   },
   "heroLines": [
     "Settlement &",
@@ -720,6 +723,67 @@
         "id": "total",
         "label": "Total",
         "value": "USD 533,443.75"
+      }
+    ]
+  },
+  "team": {
+    "title": "Settlement & Custody Team",
+    "people": [
+      {
+        "name": "Atif Rashid",
+        "role": "Finance & Compliance",
+        "photo": "/people/atif-rashid-5.jpg",
+        "description": "Maintains financial controls, regulatory compliance and accountability across the business.",
+        "inset": true
+      },
+      {
+        "name": "Gustavo Rodrigues",
+        "role": "Onboarding & KYC",
+        "photo": "/people/gustavo-rodrigues-6.jpg",
+        "description": "Leads client onboarding, KYC and due diligence to establish the right relationships.",
+        "inset": true
+      },
+      {
+        "name": "Shamroz Bashir",
+        "role": "Risk & Reporting",
+        "photo": "/people/shamroz-bashir-10.jpg",
+        "description": "Oversees risk, exposures and controls to support informed decision-making.",
+        "inset": true
+      },
+      {
+        "name": "Joe Denney",
+        "role": "Compliance",
+        "photo": "/people/joe-denney-2.jpg",
+        "inset": true,
+        "description": "Brings 20 years’ compliance experience, including over nine years at the UK regulator (FSA/FCA), working with managers, advisers, traders and custodians."
+      },
+      {
+        "name": "Peter Timson",
+        "role": "Compliance, UK",
+        "photo": "/people/peter-timson-6.jpg",
+        "inset": true,
+        "description": "Oversees UK regulatory compliance and controls across EMFI’s authorised entities."
+      },
+      {
+        "name": "Kristian Sotiriou",
+        "role": "Compliance, UK",
+        "photo": "/people/kristian-sotiriou-3.jpg",
+        "inset": true,
+        "description": "Brings a decade in financial services and eight years in compliance, including as a Compliance Consultant at Kroll, advising regulatory hosts and appointed representatives."
+      },
+      {
+        "name": "Hitesh Bilochi",
+        "role": "Compliance, DIFC",
+        "photo": "/people/hitesh-bilochi-13.jpg",
+        "inset": true,
+        "description": "Oversees DIFC regulatory compliance and DFSA requirements for EMFI’s Dubai operations."
+      },
+      {
+        "name": "Hitesh Ramchandani",
+        "role": "Compliance, DIFC",
+        "photo": "/people/hitesh-ramchandani-1.jpg",
+        "description": "CAMS-certified AML professional with six years of experience in anti-money laundering.",
+        "inset": true
       }
     ]
   }
