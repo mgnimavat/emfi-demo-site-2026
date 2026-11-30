@@ -23,6 +23,27 @@ function flatBranch(from: Point, to: Point, midY: number) {
   return `M ${from.x} ${from.y} L ${from.x} ${midY} L ${to.x} ${midY} L ${to.x} ${to.y}`;
 }
 
+type StandaloneEntity = AboutCopy["entities"]["standalone"][number];
+
+// Entities outside the group structure: shown in the top row, styled like the holding card, no connectors.
+const StandaloneCard = ({ entity, delay, show, reduceMotion }: {
+  entity: StandaloneEntity; delay: number; show: boolean; reduceMotion: boolean | null;
+}) => (
+  <motion.article
+    className={`${styles.holding} ${styles.standalone}`}
+    initial={reduceMotion ? false : { opacity: 0 }}
+    animate={show ? { opacity: 1 } : { opacity: 0 }}
+    transition={{ duration: 0.34, delay, ease }}
+  >
+    <div className={styles.holdingGlow} aria-hidden="true" />
+    <span className={`${styles.badge} ${styles.badgeHolding}`}>{entity.badge}</span>
+    <p className={styles.jurisdiction}>{entity.jurisdiction}</p>
+    <h3 className={styles.name}>{entity.name}</h3>
+    <p className={styles.role}>{entity.role}</p>
+    <p className={styles.meta}>{entity.meta}</p>
+  </motion.article>
+);
+
 // Group structure diagram: holding company → operating entities with connector paths.
 export const AboutEntities = ({ copy }: { copy: AboutCopy }) => {
   const section = copy.entities;
@@ -50,11 +71,6 @@ export const AboutEntities = ({ copy }: { copy: AboutCopy }) => {
     const measure = () => {
       const root = diagram.getBoundingClientRect();
       const parent = holding.getBoundingClientRect();
-      // Tuck under the card edge so the stroke stays visually joined (card sits above the SVG).
-      const start: Point = {
-        x: parent.left + parent.width / 2 - root.left,
-        y: parent.bottom - root.top - 2,
-      };
 
       const ends: Point[] = [];
       childRefs.current.forEach((node) => {
@@ -70,6 +86,17 @@ export const AboutEntities = ({ copy }: { copy: AboutCopy }) => {
         setPaths([]);
         return;
       }
+
+      // Tuck under the card edge so the stroke stays visually joined (card sits above the SVG).
+      // Horizontal layout: the stem drops from the middle of the operating entities, so the
+      // branch always meets the centre of the pair of cards.
+      const startX = vertical
+        ? parent.left + parent.width / 2 - root.left
+        : (Math.min(...ends.map((end) => end.x)) + Math.max(...ends.map((end) => end.x))) / 2;
+      const start: Point = {
+        x: startX,
+        y: parent.bottom - root.top - 2,
+      };
 
       const midY = start.y + Math.max(vertical ? 28 : 36, (Math.min(...ends.map((end) => end.y)) - start.y) * 0.5);
 
@@ -155,20 +182,27 @@ export const AboutEntities = ({ copy }: { copy: AboutCopy }) => {
             ))}
           </svg>
 
-          <motion.article
-            ref={holdingRef}
-            className={styles.holding}
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={showMotion || reduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.34, delay: reduceMotion ? 0 : 0.02, ease }}
-          >
-            <div className={styles.holdingGlow} aria-hidden="true" />
-            <span className={`${styles.badge} ${styles.badgeHolding}`}>{section.holding.badge}</span>
-            <p className={styles.jurisdiction}>{section.holding.jurisdiction}</p>
-            <h3 className={styles.name}>{section.holding.name}</h3>
-            <p className={styles.role}>{section.holding.role}</p>
-            <p className={styles.meta}>{section.holding.meta}</p>
-          </motion.article>
+          <div className={styles.topRow}>
+            <StandaloneCard entity={section.standalone[0]} delay={reduceMotion ? 0 : 0.1}
+              show={Boolean(showMotion || reduceMotion)} reduceMotion={reduceMotion} />
+            <motion.article
+              ref={holdingRef}
+              className={styles.holding}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={showMotion || reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.34, delay: reduceMotion ? 0 : 0.02, ease }}
+            >
+              <div className={styles.holdingGlow} aria-hidden="true" />
+              <span className={`${styles.badge} ${styles.badgeHolding}`}>{section.holding.badge}</span>
+              <p className={styles.jurisdiction}>{section.holding.jurisdiction}</p>
+              <h3 className={styles.name}>{section.holding.name}</h3>
+              <p className={styles.role}>{section.holding.role}</p>
+              <p className={styles.meta}>{section.holding.meta}</p>
+            </motion.article>
+
+            <StandaloneCard entity={section.standalone[1]} delay={reduceMotion ? 0 : 0.1}
+              show={Boolean(showMotion || reduceMotion)} reduceMotion={reduceMotion} />
+          </div>
 
           <div className={styles.children} role="list">
             {section.children.map((entity, index) => {

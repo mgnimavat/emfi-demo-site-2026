@@ -1,0 +1,105 @@
+.section {
+  composes: section from './SettlementCustodyMapSection.module.css';
+  --hero-block-padding: clamp(var(--space-2), 2.5dvh, var(--space-6));
+  --atlas-card-width: min(1320px, calc(100% - 2 * var(--hero-inset)));
+  row-gap: var(--hero-block-padding);
+}
+
+.layout {
+  composes: surface from './ServiceHeroGlass.module.css';
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(min(18dvh, 7rem), 1fr) auto;
+  gap: clamp(var(--space-2), 2dvh, var(--space-4));
+  block-size: calc(100dvh - var(--site-header-height, 78px) - 2 * var(--hero-block-padding));
+  min-block-size: min-content;
+  inline-size: var(--atlas-card-width);
+  margin-inline: auto;
+  padding: min(var(--hero-inset), 3.6dvh) var(--hero-inset);
+}
+
+.title {
+  composes: heading from './ServiceHeroGlass.module.css';
+  margin: 0;
+}
+
+.map {
+  position: relative;
+  contain: size;
+  min-inline-size: 0;
+  margin-inline: calc(var(--space-1) - var(--hero-inset));
+}
+
+.atlas { display: block; inline-size: 100%; block-size: 100%; }
+
+.land { composes: land from './SettlementCustodyMapSection.module.css'; }
+.highlight { composes: highlight from './SettlementCustodyMapSection.module.css'; }
+.highlight[data-exchanges] { cursor: help; }
+
+.labels {
+  --market-label-size: 6.4px;
+  --market-label-halo: 1.45px;
+  --market-dot-radius: .92px;
+}
+
+.highlight:focus-visible {
+  outline: none;
+  fill: var(--map-navy);
+  stroke: var(--action-focus);
+  stroke-width: 2px;
+}
+
+.tooltip {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: min(15rem, 55%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, calc(-100% - var(--space-3)));
+  pointer-events: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-start: min(var(--space-4), 2dvh);
+  border-block-start: 1px solid var(--color-blue-100);
+}
+
+.caption {
+  flex: 1 1 34rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(clamp(14px, 1.3cqi, 17px) + 2px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.marketList {
+  inline-size: var(--atlas-card-width);
+  margin-inline: auto;
+  padding-inline: var(--hero-inset);
+}
+
+@media (min-width: 600px) and (max-height: 540px) {
+  .caption { flex-basis: 20rem; }
+}
+
+@container (max-width: 999px) {
+  .labels {
+    --market-label-size: clamp(9px, calc(25px - 2cqi), 20px);
+    --market-label-halo: 2.8px;
+    --market-dot-radius: 2px;
+  }
+
+  .labels > :not([data-compact]) { display: none; }
+}

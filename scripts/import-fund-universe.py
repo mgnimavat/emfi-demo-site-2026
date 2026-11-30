@@ -20,7 +20,13 @@ HEADERS = {
     "LEI OF THE COLLECTIVE INVESTMENT SCHEME (CIS)": "lei",
     "NUMBER OF DECIMALS IN SHARES": "unitDecimals",
 }
+AMOUNT_HEADERS = {
+    "MIN.AMOUNT": "minimumAmount",
+    "ADDIT. AMOUNT": "additionalAmount",
+}
+PUBLIC_HEADERS = {**HEADERS, **AMOUNT_HEADERS}
 ISIN_PATTERN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
+AMOUNT_PATTERN = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
 
 
 def element_text(element):
@@ -67,10 +73,10 @@ def workbook_rows(path):
                 columns = {}
                 for cell in header:
                     label = " ".join(cell_text(cell, shared_strings).upper().split())
-                    if label in HEADERS:
+                    if label in PUBLIC_HEADERS:
                         column = cell.attrib["r"].rstrip("0123456789")
-                        columns[column] = HEADERS[label]
-                if set(columns.values()) != set(HEADERS.values()):
+                        columns[column] = PUBLIC_HEADERS[label]
+                if not set(HEADERS.values()).issubset(columns.values()):
                     raise ValueError(f"{path.name}: {name} is missing expected fund columns")
 
                 for row in rows:
@@ -94,6 +100,13 @@ def valid_isin(value):
 
 
 def public_record(values):
+    # Amounts can change between catalogue updates. Keep them out of name-only fund IDs.
+    amounts = {}
+    for field in AMOUNT_HEADERS.values():
+        amount = values.pop(field, "")
+        if AMOUNT_PATTERN.fullmatch(amount):
+            amounts[field] = amount
+
     isin = values.pop("isin", "").upper()
     if valid_isin(isin):
         values["isin"] = isin
@@ -108,7 +121,7 @@ def public_record(values):
     if "isin" not in values:
         fingerprint = hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()[:24]
         isin = f"name:{fingerprint}"
-    return {"id": isin, **values}
+    return {"id": isin, **values, **amounts}
 
 
 def main(sources):

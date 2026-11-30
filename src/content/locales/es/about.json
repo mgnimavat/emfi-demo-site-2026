@@ -220,7 +220,7 @@
       "role": "Sociedad holding del grupo",
       "meta": "Company no. 11391808"
     },
-    "children": [
+    "standalone": [
       {
         "badge": "CIMA",
         "jurisdiction": "Islas Caimán",
@@ -228,6 +228,15 @@
         "role": "Compañía de carteras segregadas, estructura de fondos",
         "meta": "CIMA LMFN 1664891"
       },
+      {
+        "badge": "DFSA",
+        "jurisdiction": "Centro Financiero Internacional de Dubái",
+        "name": "EMFI Capital (DIFC) Limited",
+        "role": "Presencia regulada en Dubái",
+        "meta": "DFSA ref. F011663"
+      }
+    ],
+    "children": [
       {
         "badge": "FCA",
         "jurisdiction": "Reino Unido",
@@ -241,13 +250,6 @@
         "name": "EMFI Capital Limited",
         "role": "Inversión, custodia y servicios relacionados, sujetos a permisos",
         "meta": "FCA FRN 822389"
-      },
-      {
-        "badge": "DFSA",
-        "jurisdiction": "Centro Financiero Internacional de Dubái",
-        "name": "EMFI Capital (DIFC) Limited",
-        "role": "Presencia regulada en Dubái",
-        "meta": "DFSA ref. F011663"
       }
     ],
     "note": "Resumen funcional, no un organigrama de propiedad legal."

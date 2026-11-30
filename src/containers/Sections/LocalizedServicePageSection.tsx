@@ -4,13 +4,16 @@ import { ExecutionHeroTitle } from '@/components/sections/execution/hero-title';
 import { ResearchSection } from '@/components/sections/execution/research-section';
 import { WorkstationSection } from '@/components/sections/execution/workstation-section';
 import { ExecutionVenuesSection } from './ExecutionVenuesSection';
+import { EmfiCoreIndexSection } from './EmfiCoreIndexSection';
 import { ResearchTeamSection } from './ResearchTeamSection';
 import { IntelligenceSignupSection } from './IntelligenceSignupSection';
 import { ResearchDisclosures } from '@/components/sections/execution/research-disclosures';
 import { ServiceHero } from './ServiceHero';
 import { SettlementCustodySections } from './SettlementCustodySections';
+import { SettlementCustodyAtlasSection } from './SettlementCustodyAtlasSection';
 import { SettlementCustodyMapSection } from './SettlementCustodyMapSection';
 import { SettlementServiceSections } from './SettlementServiceSections';
+import { SettlementTeamSection } from './SettlementTeamSection';
 import { QuestionnaireSection } from '@/components/home/questionnaire/questionnaire';
 import { OfficeContactSection } from './OfficeContactSection';
 import { SettlementHeroAnimation } from './SettlementHeroAnimation';
@@ -44,11 +47,19 @@ export const LocalizedServicePageSection = ({
   researchVariant = 'current',
   settlementVariant = 'current',
   wealthVariant = 'current',
-}: { service: ServicePage; locale?: Locale; researchVariant?: 'current' | 'archived'; settlementVariant?: 'current' | 'archive' | 'v1' | 'v2' | 'archived'; wealthVariant?: 'current' | 'archive' | 'v1' | 'v2' | 'glass' }) => {
+  darkRibbons = false,
+}: {
+  service: ServicePage;
+  locale?: Locale;
+  researchVariant?: 'current' | 'archived';
+  settlementVariant?: 'current' | 'archive' | 'v1' | 'v2' | 'v3' | 'archived';
+  wealthVariant?: 'current' | 'archive' | 'v1' | 'v2' | 'glass';
+  darkRibbons?: boolean;
+}) => {
   const dictionary = serviceDictionaries[locale];
+  const usesSettlementAtlas = settlementVariant === 'archive' || settlementVariant === 'v3';
   const messages = dictionary[servicePages[service]].ui;
   const research = service === 'research-execution';
-  const hasCustodyMapHero = service === 'settlement-custody' && settlementVariant === 'archive';
   const copy = service === 'settlement-custody' ? dictionary.settlement : dictionary.wealth;
   const [londonEntity] = dictionary.settlement.disclosures.entities;
   return (
@@ -56,6 +67,7 @@ export const LocalizedServicePageSection = ({
       <div data-service={service} data-research-variant={research ? researchVariant : undefined}
         data-settlement-variant={service === 'settlement-custody' ? settlementVariant : undefined}
         data-wealth-variant={service === 'wealth-asset-management' ? wealthVariant : undefined}
+        data-dark-ribbons={darkRibbons || undefined}
         lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}
         className={`${research ? theme.page : styles.page} ${localeStyles.page}`}>
         {research ? (
@@ -77,6 +89,7 @@ export const LocalizedServicePageSection = ({
             {researchVariant === 'current' ? (
               <>
                 <ExecutionVenuesSection copy={dictionary.research.executionVenues} />
+                <EmfiCoreIndexSection copy={dictionary.research.coreIndex} />
                 <ResearchTeamSection copy={dictionary.research.team} />
                 <IntelligenceSignupSection copy={dictionary.research.signup} />
               </>
@@ -88,16 +101,18 @@ export const LocalizedServicePageSection = ({
           </>
         ) : (
           <>
-            {hasCustodyMapHero ? (
+            {service === 'settlement-custody' && usesSettlementAtlas ? (
+              <SettlementCustodyAtlasSection title={dictionary.settlement.title} copy={dictionary.settlement.custodyMap}
+                exploreLabel={dictionary.settlement.heroCta} showMarketNames={settlementVariant !== 'v3'} />
+            ) : service === 'settlement-custody' && settlementVariant === 'v2' ? (
               <SettlementCustodyMapSection title={dictionary.settlement.title} copy={dictionary.settlement.custodyMap}
-                cueLabel={dictionary.settlement.heroCta} />
+                tagline={dictionary.settlement.heroTypewriter} />
             ) : service === 'wealth-asset-management' && wealthVariant !== 'v1' ? (
               <WealthServiceHero copy={dictionary.wealth.redesign.hero} heroTypewriter={dictionary.wealth.heroTypewriter}
                 layout={wealthVariant === 'v2' ? 'split' : 'stacked'} darkGlass={wealthVariant === 'glass'} />
             ) : service === 'settlement-custody' && settlementVariant !== 'archived' ? (
               <PrinciplesSection stacked hero copy={marketingDictionaries[locale].home.principles}
                 appearance="light"
-                splitLayout={settlementVariant === 'v2'}
                 cueHref="#settlement"
                 cueLabel={dictionary.settlement.heroCta} />
             ) : <ServiceHero key={locale} lines={copy.heroLines} phrases={copy.heroPhrases}
@@ -106,13 +121,14 @@ export const LocalizedServicePageSection = ({
               taglineClassName={service === 'wealth-asset-management' ? heroStyles.wealthTagline : undefined}
               headlineClassName={service === 'wealth-asset-management' ? heroStyles.wideHeadline : undefined} />}
             {service === 'settlement-custody' ? (
-              settlementVariant === 'current' || settlementVariant === 'archive' || settlementVariant === 'v2' ? <>
+              settlementVariant === 'current' || usesSettlementAtlas || settlementVariant === 'v2' ? <>
                 <SettlementServiceSections copy={dictionary.settlement}
                   archive={settlementVariant !== 'current'} showFullDeposits={settlementVariant === 'v2'}
                   showLinkedTradeCards={settlementVariant === 'v2'} />
                 <ServiceLocaleProvider locale={locale} messages={getMarketingMessages(locale)}>
                   <QuestionnaireSection copy={marketingDictionaries[locale].home.questionnaire} />
                 </ServiceLocaleProvider>
+                <SettlementTeamSection copy={dictionary.settlement.team} />
                 <OfficeContactSection copy={dictionaries[locale].common} officeCity="London"
                   sectionId="settlement-office" layout="columns" officeCities={['London', 'Dubai']}
                   stretchColumns officeEntityNames={{ London: [londonEntity.name] }} />

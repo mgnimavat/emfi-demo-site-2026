@@ -179,8 +179,13 @@
       "familyCurrency": "عملة عائلة الصناديق",
       "incomeTreatment": "معالجة الدخل",
       "domicile": "موطن الصندوق",
+      "minimumAmount": "الحد الأدنى للمبلغ",
+      "additionalAmount": "المبلغ الإضافي",
       "lei": "معرّف الكيان القانوني للصندوق (LEI)",
       "unitDecimals": "المنازل العشرية للوحدات",
+      "copyIdentifier": "نسخ {identifier}",
+      "identifierCopied": "تم نسخ {identifier}",
+      "copyUnavailable": "تعذّر نسخ {identifier}. حدّد المعرّف لنسخه يدويًا.",
       "incomeLabels": { "ACC": "تراكم الدخل", "INC": "توزيع الدخل" }
     },
     "visibility": {

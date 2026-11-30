@@ -179,8 +179,13 @@
       "familyCurrency": "Fund family currency",
       "incomeTreatment": "Income treatment",
       "domicile": "Domicile",
+      "minimumAmount": "Minimum amount",
+      "additionalAmount": "Additional amount",
       "lei": "Fund LEI",
       "unitDecimals": "Share decimal places",
+      "copyIdentifier": "Copy {identifier}",
+      "identifierCopied": "{identifier} copied",
+      "copyUnavailable": "Couldn’t copy {identifier}. Select the identifier to copy it manually.",
       "incomeLabels": { "ACC": "Accumulation", "INC": "Income distribution" }
     },
     "visibility": {

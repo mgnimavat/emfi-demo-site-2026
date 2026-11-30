@@ -96,7 +96,7 @@
 .accordionSummary::-webkit-details-marker { display: none; }
 .accordionHeading { display: grid; gap: var(--space-2); min-width: 0; }
 .accordionMeta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--research-report-muted, var(--color-blue-550)); font-size: 11px; font-weight: 500; line-height: 1.5; }
-.accordionTitle { color: var(--research-report-text, var(--text-primary)); font-size: clamp(17px,1.5vw,21px); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.accordionTitle { color: var(--research-report-text, var(--text-primary)); font-size: clamp(17px,1.5vw,21px); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .accordionHeading time { color: var(--research-report-muted, var(--text-muted)); font-size: 13px; line-height: 1.5; }
 .accordionToggle { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border: 1px solid var(--report-border); border-radius: var(--radius-pill); background: var(--research-report-toggle, var(--bg-page)); color: var(--research-report-text, var(--color-blue-550)); }
 .accordionToggle svg { transition: transform .2s; }

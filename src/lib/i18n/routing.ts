@@ -3,6 +3,10 @@ export type Locale = (typeof locales)[number];
 export const isLocale = (value: string): value is Locale =>
   locales.some((locale) => locale === value);
 
+export const settlementGlobeSlug = 'settlement-custody-v2';
+export const settlementAtlasPreviewSlug = 'settlement-custody-v3';
+export const wealthDarkRibbonSlug = 'wealth-asset-management-dark-ribbon';
+
 export const localizedPaths = [
   '/',
   '/why-emfi/direct-access',
@@ -16,8 +20,11 @@ export const localizedPaths = [
   '/services/research-execution',
   '/services/settlement-custody',
   '/services/settlement-custody-archive',
+  `/services/${settlementGlobeSlug}`,
+  `/services/${settlementAtlasPreviewSlug}`,
   '/services/wealth-asset-management',
   '/services/wealth-asset-management-archive',
+  `/services/${wealthDarkRibbonSlug}`,
 ] as const;
 export const isLocalizedPath = (pathname: string) =>
   localizedPaths.some((path) => path === pathname);

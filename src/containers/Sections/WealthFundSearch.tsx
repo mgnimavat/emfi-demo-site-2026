@@ -1,9 +1,9 @@
 'use client';
 
-import { ChevronDown, FileSearch, Search, X } from 'lucide-react';
+import { Check, ChevronDown, Copy, FileSearch, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import {
-  fundDetailFields,
+  formatFundAmount,
   fundSearchMaxLength,
   fundSearchMinLength,
   type FundSearchOption,
@@ -13,7 +13,113 @@ import { useFundSearch } from '@/lib/use-fund-search';
 import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
 import styles from './WealthFundSearch.module.css';
 
-export const WealthFundSearch = ({ copy }: { copy: WealthCopy['redesign']['fundSearch'] }) => {
+type FundSearchCopy = WealthCopy['redesign']['fundSearch'];
+type FundIdentifier = 'isin' | 'lei';
+const summaryFields = ['familyCurrency', 'domicile', 'incomeTreatment'] as const;
+const detailFields = ['isin', 'fundHouse', 'minimumAmount', 'additionalAmount', 'lei', 'unitDecimals'] as const;
+
+const FundDetails = ({ fund, copy, headingId }: {
+  fund: FundSearchOption | null;
+  copy: FundSearchCopy;
+  headingId: string;
+}) => {
+  const { locale } = useServiceLocale();
+  const [feedback, setFeedback] = useState<{ field: FundIdentifier; copied: boolean } | null>(null);
+  const summary = summaryFields.flatMap((field) => {
+    const value = fund?.[field];
+    if (!value) return [];
+    const displayValue = field === 'incomeTreatment' && (value === 'ACC' || value === 'INC')
+      ? copy.incomeLabels[value] : value;
+    return [{ field, value: displayValue }];
+  });
+  const details = detailFields.flatMap((field) => {
+    const value = fund?.[field];
+    if (!value) return [];
+    const displayValue = field === 'minimumAmount' || field === 'additionalAmount'
+      ? formatFundAmount(value, locale) : value;
+    return [{ field, value: displayValue }];
+  });
+  const currency = fund?.familyCurrency;
+  const currencyName = currency && /^[A-Z]{3}$/.test(currency)
+    ? new Intl.DisplayNames(locale, { type: 'currency', fallback: 'none' }).of(currency)
+    : undefined;
+
+  const copyIdentifier = async (field: FundIdentifier, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setFeedback({ field, copied: true });
+    } catch {
+      setFeedback({ field, copied: false });
+    }
+  };
+
+  return (
+    <section className={styles.selection} aria-labelledby={headingId} data-empty={!fund}>
+      <header className={styles.detailsHeader}>
+        <h3 id={headingId} className={styles.detailsTitle}>{copy.detailsTitle}</h3>
+        {fund && <p className={styles.detailsName}><bdi>{fund.name}</bdi></p>}
+      </header>
+
+      {fund ? (
+        <>
+          {summary.length > 0 && (
+            <dl className={styles.summary}>
+              {summary.map(({ field, value }) => (
+                <div key={field}>
+                  <dt>{copy[field]}</dt>
+                  <dd>
+                    <bdi>{value}</bdi>
+                    {field === 'familyCurrency' && currencyName && currencyName !== value && (
+                      <span className={styles.currencyName}><bdi>{currencyName}</bdi></span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {details.length > 0 && (
+            <dl className={styles.details}>
+              {details.map(({ field, value }) => {
+                const identifier = field === 'isin' || field === 'lei';
+                const copied = feedback?.field === field && feedback.copied;
+                const actionLabel = (copied ? copy.identifierCopied : copy.copyIdentifier)
+                  .replace('{identifier}', copy[field]);
+
+                return (
+                  <div key={field} className={styles.detailRow} data-identifier={identifier || undefined}>
+                    <dt>{copy[field]}</dt>
+                    <dd>
+                      <bdi dir={identifier ? 'ltr' : undefined}>{value}</bdi>
+                      {identifier && (
+                        <button type="button" className={styles.copyButton} data-copied={copied || undefined}
+                          aria-label={actionLabel} title={actionLabel}
+                          onClick={() => void copyIdentifier(field, value)}>
+                          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                        </button>
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
+          <p role="status" className={feedback && !feedback.copied ? styles.copyFeedback : 'sr-only'}>
+            {feedback && (feedback.copied ? copy.identifierCopied : copy.copyUnavailable)
+              .replace('{identifier}', copy[feedback.field])}
+          </p>
+        </>
+      ) : (
+        <div className={styles.empty}>
+          <span className={styles.emptyIcon} aria-hidden="true"><FileSearch size={24} /></span>
+          <p>{copy.detailsEmpty}</p>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export const WealthFundSearch = ({ copy }: { copy: FundSearchCopy }) => {
   const { locale } = useServiceLocale();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -67,14 +173,6 @@ export const WealthFundSearch = ({ copy }: { copy: WealthCopy['redesign']['fundS
       select(results[active]);
     }
   };
-
-  const selectedDetails = selected ? fundDetailFields.flatMap((field) => {
-    const value = selected[field];
-    if (!value) return [];
-    const displayValue = field === 'incomeTreatment' && (value === 'ACC' || value === 'INC')
-      ? copy.incomeLabels[value] : value;
-    return [{ field, value: displayValue }];
-  }) : [];
 
   return (
     <section id="fund-search" className={styles.section} aria-labelledby="fund-search-heading">
@@ -176,34 +274,9 @@ export const WealthFundSearch = ({ copy }: { copy: WealthCopy['redesign']['fundS
             </div>
 
             <p id={`${id}-hint`} className="sr-only">{hint}</p>
-            <div className={styles.selection}>
-              <h3 id={`${id}-details`} className={styles.detailsTitle}>{copy.detailsTitle}</h3>
-              <div
-                className={styles.details}
-                data-empty={!selected}
-                role="status"
-                aria-atomic="true"
-                aria-labelledby={`${id}-details`}
-                tabIndex={selected ? 0 : undefined}
-              >
-                {selected ? <>
-                  <strong><bdi>{selected.name}</bdi></strong>
-                  {selectedDetails.length > 0 && (
-                    <dl>
-                      {selectedDetails.map(({ field, value }) => (
-                        <div key={field} data-identifier={field === 'isin' || field === 'lei'}>
-                          <dt>{copy[field]}</dt>
-                          <dd><bdi>{value}</bdi></dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </> : <>
-                  <span className={styles.emptyIcon} aria-hidden="true"><FileSearch size={24} /></span>
-                  <p>{copy.detailsEmpty}</p>
-                </>}
-              </div>
-            </div>
+            <p role="status" className="sr-only">{selected?.name}</p>
+            <FundDetails key={selected ? `fund:${selected.id}` : 'empty'} fund={selected} copy={copy}
+              headingId={`${id}-details`} />
           </div>
         </div>
       </div>

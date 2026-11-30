@@ -67,18 +67,7 @@
 
 .board:has([data-deposit='true']) {
   --deposit-height: clamp(34px, 8cqi, 46px);
-  --deposit-start: 0px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .board:has([data-deposit='true']) {
-    --deposit-headroom: calc(var(--deposit-height) + var(--space-2));
-    --deposit-start: calc(-1 * (var(--title-height) + var(--slot-margin) + var(--deposit-headroom)));
-    --board-rows: var(--title-height) calc(var(--body-height) - var(--deposit-headroom)) var(--inset);
-    padding-block-start: var(--deposit-headroom);
-  }
-
-  .card:has([data-deposit='true']) { overflow: visible; }
+  --deposit-start: var(--space-2);
 }
 
 .card {

@@ -179,8 +179,13 @@
       "familyCurrency": "Divisa de la familia de fondos",
       "incomeTreatment": "Tratamiento de rentas",
       "domicile": "Domicilio",
+      "minimumAmount": "Importe mínimo",
+      "additionalAmount": "Importe adicional",
       "lei": "LEI del fondo",
       "unitDecimals": "Decimales de las participaciones",
+      "copyIdentifier": "Copiar {identifier}",
+      "identifierCopied": "Se copió {identifier}",
+      "copyUnavailable": "No se pudo copiar {identifier}. Seleccione el identificador para copiarlo manualmente.",
       "incomeLabels": { "ACC": "Acumulación", "INC": "Distribución de rentas" }
     },
     "visibility": {

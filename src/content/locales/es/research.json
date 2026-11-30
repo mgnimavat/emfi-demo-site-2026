@@ -166,6 +166,14 @@
     "subtitle": "Ejecución en plataformas de renta fija y mercados seleccionados.",
     "body": "Ejecución en los mercados y valores pertinentes, respaldada por relaciones especializadas de negociación y la tecnología para coordinar la operación durante el proceso de poscontratación."
   },
+  "coreIndex": {
+    "title": "Índice EMFI Core",
+    "chartLabel": "Evolución mensual",
+    "rangeLabel": "Intervalo del gráfico",
+    "ranges": { "year": "2026", "sixMonths": "6M", "threeMonths": "3M" },
+    "description": "Calculado con base 100 al cierre de diciembre de 2025 a partir de las variaciones mensuales publicadas por EMFI.",
+    "source": "Informes mensuales de EMFI"
+  },
   "workstation": {
     "title": "De la perspectiva a",
     "accent": "la Ejecución.",
