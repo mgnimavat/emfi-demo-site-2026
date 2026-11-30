@@ -7,7 +7,7 @@ import hongKongOutline from '@/content/settlement-hong-kong-outline.json';
 export type SettlementGlobeView = { longitude: number; latitude: number };
 
 export const settlementGlobeBounds = { size: 560, center: 280, radius: 269 };
-export const initialSettlementGlobeView: SettlementGlobeView = { longitude: -18, latitude: 18 };
+export const initialSettlementGlobeView: SettlementGlobeView = { longitude: -77.3, latitude: -6.4 };
 export const settlementGlobeGrid = geoGraticule().step([30, 30])();
 
 const sourceViewBox = { width: 600, height: 290 };

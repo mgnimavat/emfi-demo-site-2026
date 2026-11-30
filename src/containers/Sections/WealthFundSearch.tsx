@@ -3,6 +3,7 @@
 import { Check, ChevronDown, Copy, FileSearch, Search, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import {
+  formatFundAmount,
   fundSearchMaxLength,
   fundSearchMinLength,
   type FundSearchOption,
@@ -15,7 +16,7 @@ import styles from './WealthFundSearch.module.css';
 type FundSearchCopy = WealthCopy['redesign']['fundSearch'];
 type FundIdentifier = 'isin' | 'lei';
 const summaryFields = ['familyCurrency', 'domicile', 'incomeTreatment'] as const;
-const detailFields = ['isin', 'fundHouse', 'lei', 'unitDecimals'] as const;
+const detailFields = ['isin', 'fundHouse', 'minimumAmount', 'additionalAmount', 'lei', 'unitDecimals'] as const;
 
 const FundDetails = ({ fund, copy, headingId }: {
   fund: FundSearchOption | null;
@@ -33,7 +34,10 @@ const FundDetails = ({ fund, copy, headingId }: {
   });
   const details = detailFields.flatMap((field) => {
     const value = fund?.[field];
-    return value ? [{ field, value }] : [];
+    if (!value) return [];
+    const displayValue = field === 'minimumAmount' || field === 'additionalAmount'
+      ? formatFundAmount(value, locale) : value;
+    return [{ field, value: displayValue }];
   });
   const currency = fund?.familyCurrency;
   const currencyName = currency && /^[A-Z]{3}$/.test(currency)

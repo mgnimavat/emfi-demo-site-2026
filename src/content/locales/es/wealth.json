@@ -179,6 +179,8 @@
       "familyCurrency": "Divisa de la familia de fondos",
       "incomeTreatment": "Tratamiento de rentas",
       "domicile": "Domicilio",
+      "minimumAmount": "Importe mínimo",
+      "additionalAmount": "Importe adicional",
       "lei": "LEI del fondo",
       "unitDecimals": "Decimales de las participaciones",
       "copyIdentifier": "Copiar {identifier}",

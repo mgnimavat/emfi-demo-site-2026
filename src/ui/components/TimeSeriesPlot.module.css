@@ -33,7 +33,7 @@
 }
 
 .areaEnd {
-  stop-color: var(--provider-card-bg);
+  stop-color: var(--chart-area-end, var(--provider-card-bg));
   stop-opacity: var(--chart-area-end-opacity, .03);
 }
 .gridLine { stroke: var(--chart-grid-line); }

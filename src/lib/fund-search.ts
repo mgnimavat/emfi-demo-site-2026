@@ -4,6 +4,7 @@ export const fundSearchLimit = 12;
 
 export const fundDetailFields = [
   'isin', 'fundHouse', 'familyCurrency', 'incomeTreatment', 'domicile', 'lei', 'unitDecimals',
+  'minimumAmount', 'additionalAmount',
 ] as const;
 
 export type FundSearchOption = {
@@ -33,6 +34,23 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const readText = (value: unknown) => typeof value === 'string' ? value.trim() : '';
+const fundAmountPattern = /^[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?$/i;
+const maxAmountFractionDigits = 20;
+
+const isFundAmount = (value: string): value is `${number}` =>
+  fundAmountPattern.test(value) && Number.isFinite(Number(value));
+
+const readFundAmount = (value: unknown) => {
+  const amount = typeof value === 'number' ? String(value) : readText(value);
+  return isFundAmount(amount) ? amount : '';
+};
+
+export const formatFundAmount = (value: string, locale: string): string => {
+  if (!isFundAmount(value) || /e/i.test(value)) return value;
+  const fractionDigits = value.split('.')[1]?.length ?? 0;
+  if (fractionDigits > maxAmountFractionDigits) return value;
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: fractionDigits }).format(value);
+};
 
 export const readFundSearchPage = (value: unknown): FundSearchPage => {
   if (!isRecord(value) || !Array.isArray(value.results)) {
@@ -52,7 +70,8 @@ export const readFundSearchPage = (value: unknown): FundSearchPage => {
     seen.add(id);
     const result: FundSearchOption = { id, name };
     for (const field of fundDetailFields) {
-      const text = readText(row[field]);
+      const text = field === 'minimumAmount' || field === 'additionalAmount'
+        ? readFundAmount(row[field]) : readText(row[field]);
       if (text) result[field] = text;
     }
     results.push(result);

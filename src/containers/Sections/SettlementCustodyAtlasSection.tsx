@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties, type PointerEvent } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { SettlementCopy } from '@/lib/i18n/service-dictionaries';
@@ -62,10 +62,17 @@ const mapMarkets = settlementMarkets.flatMap((market) => {
   return outline ? [{ market, outline, anchor: projectSettlementAtlasPoint(longitude, latitude) }] : [];
 });
 
-type ExchangeTooltip = { name: string; x: number; y: number };
-const exchangeTooltip = (name: string, path: SVGPathElement): ExchangeTooltip => {
+type AtlasTooltip = { name: string; position: CSSProperties };
+
+const centeredTooltip = (name: string, path: SVGPathElement): AtlasTooltip => {
   const { x, y, width, height } = path.getBBox();
-  return { name, x: (x + width / 2) / atlas.width, y: (y + height / 2) / atlas.height };
+  return {
+    name,
+    position: {
+      left: `clamp(27%, ${(x + width / 2) / atlas.width * 100}%, 73%)`,
+      top: `max(22%, ${(y + height / 2) / atlas.height * 100}%)`,
+    },
+  };
 };
 
 export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showMarketNames = true }: {
@@ -76,9 +83,10 @@ export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showM
 }) => {
   const { locale } = useServiceLocale();
   const countryNames = useMemo(() => new Intl.DisplayNames(locale, { type: 'region' }), [locale]);
-  const [hoveredExchange, setHoveredExchange] = useState<ExchangeTooltip | null>(null);
-  const [focusedExchange, setFocusedExchange] = useState<ExchangeTooltip | null>(null);
-  const activeExchange = hoveredExchange ?? focusedExchange;
+  const [hoveredTooltip, setHoveredTooltip] = useState<AtlasTooltip | null>(null);
+  const [focusedTooltip, setFocusedTooltip] = useState<AtlasTooltip | null>(null);
+  const activeTooltip = hoveredTooltip ?? focusedTooltip;
+  const showCountryTooltips = !showMarketNames;
   const markets = mapMarkets.map(({ market, outline, anchor }) => ({
     market,
     outline,
@@ -87,6 +95,29 @@ export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showM
     name: getSettlementMarketName(market, countryNames, locale, copy),
   }));
 
+  const handleCountryHover = (event: PointerEvent<SVGSVGElement>) => {
+    if (event.pointerType === 'touch') return;
+
+    const name = event.target instanceof SVGPathElement && event.target.getAttribute('aria-label');
+    if (!name) {
+      setHoveredTooltip(null);
+      return;
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    setHoveredTooltip({
+      name,
+      position: {
+        left: x,
+        top: y,
+        transform: `translate(clamp(${-x}px, -50%, calc(${bounds.width - x}px - 100%)),
+          calc(-100% - var(--space-2)))`,
+      },
+    });
+  };
+
   return (
     <section id="custody-coverage" className={styles.section} data-settlement-map="atlas"
       aria-labelledby="custody-coverage-heading">
@@ -94,29 +125,34 @@ export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showM
         <h1 id="custody-coverage-heading" className={styles.title}>{title}</h1>
         <div className={styles.map}>
           <svg className={styles.atlas} viewBox={`0 0 ${atlas.width} ${atlas.height}`}
-            role="group" aria-label={copy.marketSelection}>
-            <g className={styles.land} fillRule="evenodd" aria-hidden="true">
+            role="group" aria-label={copy.marketSelection}
+            onPointerMove={showCountryTooltips ? handleCountryHover : undefined}
+            onPointerLeave={showCountryTooltips ? () => setHoveredTooltip(null) : undefined}>
+            <g className={styles.land} fillRule="evenodd" aria-hidden={!showCountryTooltips || undefined}>
               {settlementAtlasCountries.map(({ name, path }) => !activeMarketNames.has(name) && (
-                <path key={name} d={path} vectorEffect="non-scaling-stroke" />
+                <path key={name} d={path} vectorEffect="non-scaling-stroke"
+                  role={showCountryTooltips ? 'img' : undefined}
+                  aria-label={showCountryTooltips ? name : undefined} />
               ))}
             </g>
             {markets.map(({ market, name, outline }) => {
               const hasExchangeDetails = showMarketNames && market.id === 'AE';
-              const label = market.id === 'AE' ? getSettlementMarketLabel(market, countryNames, locale, copy) : name;
+              const label = hasExchangeDetails ? getSettlementMarketLabel(market, countryNames, locale, copy) : name;
+              const hasFocusTooltip = showCountryTooltips || hasExchangeDetails;
 
               return (
                 <path key={market.id} d={outline} className={styles.highlight}
                   data-exchanges={hasExchangeDetails || undefined}
                   data-small-market={settlementSmallMarkets.has(market.id) || undefined}
                   fillRule="evenodd" vectorEffect="non-scaling-stroke" role="img"
-                  tabIndex={showMarketNames ? 0 : undefined} aria-label={label}
+                  tabIndex={0} aria-label={label}
                   onPointerEnter={hasExchangeDetails ? (event) => {
-                    if (event.pointerType !== 'touch') setHoveredExchange(exchangeTooltip(label, event.currentTarget));
+                    if (event.pointerType !== 'touch') setHoveredTooltip(centeredTooltip(label, event.currentTarget));
                   } : undefined}
-                  onPointerLeave={hasExchangeDetails ? () => setHoveredExchange(null) : undefined}
-                  onFocus={hasExchangeDetails ? (event) => setFocusedExchange(exchangeTooltip(label, event.currentTarget)) : undefined}
-                  onBlur={hasExchangeDetails ? () => setFocusedExchange(null) : undefined}
-                  onClick={hasExchangeDetails ? (event) => setFocusedExchange(exchangeTooltip(label, event.currentTarget)) : undefined}
+                  onPointerLeave={hasExchangeDetails ? () => setHoveredTooltip(null) : undefined}
+                  onFocus={hasFocusTooltip ? (event) => setFocusedTooltip(centeredTooltip(label, event.currentTarget)) : undefined}
+                  onBlur={hasFocusTooltip ? () => setFocusedTooltip(null) : undefined}
+                  onClick={hasExchangeDetails ? (event) => setFocusedTooltip(centeredTooltip(label, event.currentTarget)) : undefined}
                 />
               );
             })}
@@ -146,12 +182,9 @@ export const SettlementCustodyAtlasSection = ({ title, copy, exploreLabel, showM
               </g>
             )}
           </svg>
-          {showMarketNames && activeExchange && (
-            <span className={styles.tooltip} aria-hidden="true" style={{
-              left: `clamp(27%, ${activeExchange.x * 100}%, 73%)`,
-              top: `max(22%, ${activeExchange.y * 100}%)`,
-            }}>
-              {activeExchange.name}
+          {activeTooltip && (
+            <span className={styles.tooltip} aria-hidden="true" style={activeTooltip.position}>
+              {activeTooltip.name}
             </span>
           )}
         </div>

@@ -179,6 +179,8 @@
       "familyCurrency": "Fund family currency",
       "incomeTreatment": "Income treatment",
       "domicile": "Domicile",
+      "minimumAmount": "Minimum amount",
+      "additionalAmount": "Additional amount",
       "lei": "Fund LEI",
       "unitDecimals": "Share decimal places",
       "copyIdentifier": "Copy {identifier}",

@@ -4,6 +4,7 @@ import { ExecutionHeroTitle } from '@/components/sections/execution/hero-title';
 import { ResearchSection } from '@/components/sections/execution/research-section';
 import { WorkstationSection } from '@/components/sections/execution/workstation-section';
 import { ExecutionVenuesSection } from './ExecutionVenuesSection';
+import { EmfiCoreIndexSection } from './EmfiCoreIndexSection';
 import { ResearchTeamSection } from './ResearchTeamSection';
 import { IntelligenceSignupSection } from './IntelligenceSignupSection';
 import { ResearchDisclosures } from '@/components/sections/execution/research-disclosures';
@@ -88,6 +89,7 @@ export const LocalizedServicePageSection = ({
             {researchVariant === 'current' ? (
               <>
                 <ExecutionVenuesSection copy={dictionary.research.executionVenues} />
+                <EmfiCoreIndexSection copy={dictionary.research.coreIndex} />
                 <ResearchTeamSection copy={dictionary.research.team} />
                 <IntelligenceSignupSection copy={dictionary.research.signup} />
               </>
