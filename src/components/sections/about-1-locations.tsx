@@ -25,8 +25,8 @@ export const LocationMap = ({ place, copy }: { place: Place; copy: CommonCopy })
   </div>
 );
 
-export const About1Locations = ({ copy = dictionaries.en.common }: { copy?: CommonCopy }) => (
-  <section className={styles.section} aria-labelledby="locations-heading">
+export const About1Locations = ({ copy = dictionaries.en.common, surface = "soft" }: { copy?: CommonCopy; surface?: "soft" | "white" }) => (
+  <section className={surface === "white" ? `${styles.section} ${styles.sectionWhite}` : styles.section} aria-labelledby="locations-heading">
     <div className={styles.inner}>
       <header className={styles.heading}>
         <h2 id="locations-heading">{copy.locations.title}</h2>

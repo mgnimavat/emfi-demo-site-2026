@@ -48,7 +48,7 @@
   aspect-ratio: 1;
   pointer-events: none;
   transform: translateX(12%);
-  background: rgb(7 24 50 / 5.5%);
+  background: rgb(7 24 50 / 16%);
   -webkit-mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
   mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
   animation: about-market-mark-spin 48s linear infinite;
@@ -73,7 +73,7 @@
 
 .title {
   margin: 0;
-  max-width: 14ch;
+  max-width: 16ch;
   font-size: clamp(42px, 7.2cqi, 96px);
   font-weight: 800;
   line-height: 1;
@@ -124,7 +124,7 @@
 
   .mark {
     transform: translateX(22%);
-    background: rgb(7 24 50 / 3.2%);
+    background: rgb(7 24 50 / 12%);
     animation-name: about-market-mark-spin-mobile;
   }
 
