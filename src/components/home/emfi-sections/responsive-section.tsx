@@ -25,6 +25,9 @@ export function ResponsiveSection({
   eyebrow,
   shortWhy = false,
   pairedCue = false,
+  hideLabel = false,
+  hideAction = false,
+  headline,
 }: {
   cols: string;
   textOrder: number;
@@ -44,6 +47,12 @@ export function ResponsiveSection({
   eyebrow?: string;
   shortWhy?: boolean;
   pairedCue?: boolean;
+  /** Omit the "02 Responsive." eyebrow. Home keeps it. */
+  hideLabel?: boolean;
+  /** Omit the Learn More button. Home keeps it. */
+  hideAction?: boolean;
+  /** Replaces the split headline. Home keeps its own. */
+  headline?: string;
 }) {
   const marked = step != null;
   const active = useWhyActive(step ?? 0);
@@ -55,7 +64,7 @@ export function ResponsiveSection({
   const reduceMotion = useReducedMotion();
   const home17Mockup = trimChrome || appBar || home15Trade;
   const solidLight = light && (!pinned || split || Boolean(reduceMotion));
-  const splitLead = "Technology that works.\nPeople who respond.";
+  const splitLead = headline ?? "Technology that works.\nPeople who respond.";
   const splitBody =
     "Technology should make the routine easier. Experienced people step in when it does not. EMFI combines both within defined regulatory and risk controls.";
 
@@ -84,16 +93,17 @@ export function ResponsiveSection({
         <div className={split ? styles.splitDirectCopy : undefined} style={{ position: "relative", minWidth: home17Mockup && pinned && !split ? "auto" : 0, width: split ? "100%" : pinned && !split ? (home17Mockup ? "100%" : "min(100%, 560px)") : undefined, maxWidth: split ? "none" : undefined, flexShrink: home17Mockup && pinned && !split ? 0 : undefined, order: pinned || centered || split ? undefined : textOrder }}>
           <SectionCopy
             title="Responsive."
-            index={split ? "02" : undefined}
+            index={split && !hideLabel ? "02" : undefined}
+            hideTitle={hideLabel}
             eyebrow={eyebrow}
             plainEyebrow={pinned && Boolean(eyebrow)}
             lead={split ? splitLead : undefined}
             body={split ? splitBody : shortWhy && pinned ? undefined : body}
-            action={!split && !pinned ? { href: "/why-emfi/responsive-technology", label: "Learn More" } : undefined}
+            action={!hideAction && !split && !pinned ? { href: "/why-emfi/responsive-technology", label: "Learn More" } : undefined}
             tone={light ? "light" : "dark"}
             align={split ? "start" : centered || pinned ? "center" : "start"}
           />
-          {split ? <SectionAction href="/why-emfi/responsive-technology" label="Learn More" align="start" /> : null}
+          {split && !hideAction ? <SectionAction href="/why-emfi/responsive-technology" label="Learn More" align="start" /> : null}
         </div>
         <div
           className={split ? styles.splitResponsiveRow : undefined}
@@ -116,7 +126,7 @@ export function ResponsiveSection({
             ) : null}
           </div>
         </div>
-        {pinned && !split ? (
+        {pinned && !split && !hideAction ? (
           shortWhy ? (
             <SectionFooterBody body={body} tone={light ? "light" : "dark"} cueHref={pairedCue ? "/why-emfi/responsive-technology" : undefined} />
           ) : (

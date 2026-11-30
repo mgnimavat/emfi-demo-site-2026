@@ -2,7 +2,7 @@ import type { DirectCopy } from '@/lib/i18n/marketing-dictionaries';
 import { ExecutionHeroTitle } from '@/components/sections/execution/hero-title';
 import { ExecutionReveal } from '@/components/sections/execution/reveal';
 import { DirectAccessSections } from '@/containers/Sections/DirectAccessSections';
-import { SettlementHeroAnimation } from '@/containers/Sections/SettlementHeroAnimation';
+import { HeroDirectAnimation } from '@/containers/Sections/HeroDirectAnimation';
 import hero from '@/components/sections/execution/page.module.css';
 
 
@@ -15,7 +15,7 @@ export const DirectAccessPageSection = ({ copy }: { copy: DirectCopy }) => (
             <ExecutionHeroTitle headline={copy.headline} prefix={copy.heroTitle.prefix} words={copy.heroTitle.words} />
           </ExecutionReveal>
           <ExecutionReveal delay={0.12} className={hero.heroMedia}>
-            <SettlementHeroAnimation lightHero />
+            <HeroDirectAnimation />
           </ExecutionReveal>
         </div>
       </div>

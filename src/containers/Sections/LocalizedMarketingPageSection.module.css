@@ -45,9 +45,3 @@
 .page[data-why-page]:lang(ar) h1 {
   -webkit-text-stroke: 0;
 }
-
-@media (min-width: 901px) {
-  .page[data-why-page='dependable-operations']:lang(es) :global(section[aria-labelledby='regulation-heading']) > div > div:first-child {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
-}

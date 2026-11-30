@@ -85,6 +85,23 @@ export function useWhyStep() {
   return useContext(WhyFrameContext);
 }
 
+/** One home split-Why slide, without the multi-step scroll rail. */
+export function WhySplitFrame({ step = 1, children }: { step?: number; children: ReactNode }) {
+  return (
+    <WhySplitContext.Provider value={true}>
+      <WhyPinContext.Provider value={true}>
+        <WhyEngagedContext.Provider value={true}>
+          <WhyFrameContext.Provider value={step}>
+            <div className={styles.whySplitSection} data-why-slide>
+              {children}
+            </div>
+          </WhyFrameContext.Provider>
+        </WhyEngagedContext.Provider>
+      </WhyPinContext.Provider>
+    </WhySplitContext.Provider>
+  );
+}
+
 function Rail({
   railRef,
   fillRef,

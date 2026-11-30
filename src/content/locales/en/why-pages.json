@@ -25,6 +25,18 @@
       "providersTitle": "Depositories and Fund Platforms",
       "providers": [
         {
+          "title": "MarketAxess",
+          "body": "Fixed Income Trading Platform"
+        },
+        {
+          "title": "Tradeweb",
+          "body": "Rates and Credit Trading"
+        },
+        {
+          "title": "Trumid",
+          "body": "Corporate Credit Trading"
+        },
+        {
           "title": "Euroclear",
           "body": "Securities Settlement Infrastructure"
         },
@@ -99,6 +111,44 @@
       ],
       "lead": "Mobile access puts relevant account and portfolio information within reach when users are away from their desks."
     },
+    "platform": {
+      "titleLines": [
+        "Built for",
+        "Agility and Growth."
+      ],
+      "lead": "We stay ahead by embracing modern technologies, delivering solutions quickly, and scaling intelligently to meet the evolving needs of global financial markets.",
+      "items": [
+        {
+          "title": "Agility",
+          "body": "We move fast and stay flexible, combining industry expertise with a modern technology stack to build, deploy, and enhance solutions continuously."
+        },
+        {
+          "title": "Scalability",
+          "body": "Our cloud-native and modular architecture scales seamlessly, automates key workflows, reduces operational complexity, and delivers a consistent, high-performance experience for our clients."
+        },
+        {
+          "title": "Data-Driven Innovation",
+          "body": "We harness the power of data, automation, and advanced analytics to drive smarter decisions, improve efficiency, and create intelligent, future-ready trading and operational solutions."
+        }
+      ]
+    },
+    "partners": {
+      "titleLines": [
+        "Technology",
+        "Partners."
+      ],
+      "lead": "Our partners help scale our platform architecture and expand our creative potential. We’re early adopters of emerging technologies.",
+      "items": [
+        ".NET Core",
+        "Python",
+        "Node.js",
+        "React",
+        "PHP",
+        "Laravel",
+        "NestJS",
+        "WebSocket"
+      ]
+    },
     "specialist": {
       "titleLines": [
         "Not Everything",
@@ -115,11 +165,9 @@
     "description": "Regulated entities, client asset arrangements, independent audit and clear fee principles. How EMFI keeps client assets accounted for.",
     "relationships": {
       "titleLines": [
-        "Regulated.",
-        "Audited.",
-        "Connected."
+        "Quoted."
       ],
-      "lead": "EMFI operates through specialist legal entities and works with established professional firms and market infrastructure. The relationship matters, but so does the precise role each organisation performs.",
+      "lead": "International newsrooms and specialist publications quote EMFI’s research and market commentary.",
       "items": [
         {
           "title": "FCA",

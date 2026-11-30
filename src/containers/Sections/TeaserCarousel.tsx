@@ -1,0 +1,129 @@
+'use client';
+
+import { ArrowLeft, ArrowRight, ChartNoAxesCombined, Layers, Rocket, type LucideIcon } from 'lucide-react';
+import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode, type TransitionEvent } from 'react';
+import styles from './WhyServicePages.module.css';
+
+export type TeaserItem = { title: string; body: string; code?: string };
+
+const teaserIcons = {
+  rocket: Rocket,
+  layers: Layers,
+  chart: ChartNoAxesCombined,
+} satisfies Record<string, LucideIcon>;
+
+export type TeaserIconName = keyof typeof teaserIcons;
+
+type CarouselState = {
+  items: readonly TeaserItem[];
+  index: number;
+  animate: boolean;
+  active: number;
+  go: (step: number) => void;
+  onTransitionEnd: (event: TransitionEvent<HTMLUListElement>) => void;
+};
+
+const CarouselContext = createContext<CarouselState | null>(null);
+
+const useCarousel = () => {
+  const value = useContext(CarouselContext);
+  if (!value) throw new Error('Teaser carousel controls must render inside TeaserCarousel');
+  return value;
+};
+
+export const TeaserCarousel = ({ items, children }: { items: readonly TeaserItem[]; children: ReactNode }) => {
+  const count = items.length;
+  const [index, setIndex] = useState(count);
+  const [animate, setAnimate] = useState(true);
+
+  const go = (step: number) => {
+    setAnimate(true);
+    setIndex((current) => current + step);
+  };
+
+  const onTransitionEnd = (event: TransitionEvent<HTMLUListElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform') return;
+    if (index >= count * 2) {
+      setAnimate(false);
+      setIndex(count);
+    } else if (index < count) {
+      setAnimate(false);
+      setIndex(index + count);
+    }
+  };
+
+  useEffect(() => {
+    if (animate) return;
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [animate]);
+
+  const active = count === 0 ? 0 : ((index % count) + count) % count;
+
+  return (
+    <CarouselContext.Provider value={{ items, index, animate, active, go, onTransitionEnd }}>
+      {children}
+    </CarouselContext.Provider>
+  );
+};
+
+export const TeaserControls = () => {
+  const { go } = useCarousel();
+  return (
+    <div className={styles.teaserControls}>
+      <button type="button" className={styles.teaserControl} onClick={() => go(-1)} aria-label="Previous">
+        <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />
+      </button>
+      <button type="button" className={`${styles.teaserControl} ${styles.teaserControlNext}`} onClick={() => go(1)} aria-label="Next">
+        <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" />
+      </button>
+    </div>
+  );
+};
+
+export const TeaserTrack = ({ label, icons }: { label: string; icons?: readonly TeaserIconName[] }) => {
+  const { items, index, animate, active, onTransitionEnd } = useCarousel();
+  const count = items.length;
+  const track = [...items, ...items, ...items];
+
+  return (
+    <div className={styles.teaserCarousel} role="region" aria-roledescription="carousel" aria-label={label}>
+      <p className="sr-only" aria-live="polite">
+        {items[active] ? `${active + 1} of ${count}. ${items[active].title}` : ''}
+      </p>
+      <div className={styles.teaserViewport}>
+        <ul
+          className={styles.teaserTrack}
+          data-animate={animate ? '' : undefined}
+          style={{ '--teaser-index': String(index) } as CSSProperties}
+          onTransitionEnd={onTransitionEnd}
+        >
+          {track.map((item, i) => {
+            const place = i % count;
+            const Icon = icons?.[place] ? teaserIcons[icons[place]] : undefined;
+            return (
+            <li key={`${item.code ?? item.title}-${i}`} className={styles.teaserSlide} aria-hidden={i === index ? undefined : true}>
+              <article
+                className={styles.teaserCard}
+                data-inverse={place === 0 ? '' : undefined}
+                data-plain={place === 2 ? '' : undefined}
+              >
+                {Icon ? (
+                  <span className={styles.teaserIcon} aria-hidden="true">
+                    <Icon size={22} strokeWidth={1.75} />
+                  </span>
+                ) : null}
+                {item.code ? <p className={styles.teaserCode}>{item.code}</p> : null}
+                <h3>{item.title}</h3>
+                <p className={styles.teaserBody}>{item.body}</p>
+              </article>
+            </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+};

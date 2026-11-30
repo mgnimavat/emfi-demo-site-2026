@@ -1,11 +1,8 @@
 import Image from 'next/image';
 import { ArrowUpRight, Check, Layers, ShieldCheck, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { DependablePeekSlide } from '@/components/home/emfi-sections/accountable-section';
 import { ExecutionHeroTitle } from '@/components/sections/execution/hero-title';
 import { ExecutionReveal } from '@/components/sections/execution/reveal';
-import { ResponsiveShowcase } from '@/components/sections/responsive/showcase';
-import { PhoneDevice } from '@/components/mockups/phone-device';
 import { Button } from '@/components/ui/button';
 import hero from '@/components/sections/execution/page.module.css';
 import band from '@/components/sections/execution/workstation-section.module.css';
@@ -14,11 +11,13 @@ import type { DependableCopy, DirectCopy, ResponsiveCopy } from '@/lib/i18n/mark
 import type { Locale } from '@/lib/i18n';
 import { localizeHref } from '@/lib/i18n';
 import reveal from './ProviderCardReveal.module.css';
-import { responsiveTechnology } from '@/content/responsive-technology';
-import { ExecutionWorkstation } from './ExecutionWorkstation';
+import { ResponsiveSection } from '@/components/home/emfi-sections/responsive-section';
+import homeSections from '@/components/home/emfi-sections/sections.module.css';
+import { WhySplitFrame } from '@/components/home/emfi-sections/why-flow';
+import '@/app/home.css';
 import { RelationshipCarousel } from './RelationshipCarousel';
-import { SettlementDashboard } from './SettlementDashboard';
-import { SettlementHeroAnimation } from './SettlementHeroAnimation';
+import { TeaserCarousel, TeaserControls, TeaserTrack } from './TeaserCarousel';
+import { HeroDependableAnimation, HeroDirectAnimation, HeroResponsiveAnimation } from './HeroDirectAnimation';
 import styles from './WhyServicePages.module.css';
 
 type Intro = { titleLines: string[]; lead?: string; body?: string; callout?: string; note?: string };
@@ -28,11 +27,17 @@ type DetailLogo = { src: string; width: number; height: number };
 const euroclearLogo = '/images/execution-venues/euroclear-navy.svg';
 const allfundsLogo = '/images/execution-venues/allfunds-navy.svg';
 const providerLogos: Readonly<Partial<Record<string, string>>> = {
+  MarketAxess: '/images/execution-venues/marketaxess-navy.svg',
+  Tradeweb: '/images/execution-venues/tradeweb-navy.svg',
+  Trumid: '/images/execution-venues/trumid-navy.svg',
   Euroclear: euroclearLogo,
   FundSettle: euroclearLogo,
   Allfunds: allfundsLogo,
 };
 const providerHrefs: Readonly<Partial<Record<string, string>>> = {
+  MarketAxess: 'https://www.marketaxess.com/',
+  Tradeweb: 'https://www.tradeweb.com/',
+  Trumid: 'https://www.trumid.com/',
   Euroclear: 'https://www.euroclear.com/',
   FundSettle: 'https://www.euroclear.com/services/en/funds/trading-custody.html',
   Allfunds: 'https://allfunds.com/en/',
@@ -334,7 +339,7 @@ const visibleRelationshipTitles = new Set([
 ]);
 
 const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
-  const visibleItems = items.filter(({ title }) => visibleRelationshipTitles.has(title));
+  const visibleItems = items.filter(({ title }) => visibleRelationshipTitles.has(title)).slice(0, 9);
 
   return (
     <ExecutionReveal className={styles.relationshipProviders}>
@@ -353,23 +358,20 @@ const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
           const logo = relationshipLogos[name];
           const href = relationshipHrefs[name];
           const card = (
-            <>
-              <div className={`${styles.providerBrand} ${reveal.brand}`} data-provider={name}>
-                {logo ? (
-                  <Image
-                    {...logo}
-                    alt=""
-                    className={styles.providerLogo}
-                    unoptimized
-                  />
-                ) : (
-                  <strong>{name}</strong>
-                )}
-              </div>
-              {body ? <span className={reveal.details}>{body}</span> : null}
-            </>
+            <div className={styles.providerBrand} data-provider={name}>
+              {logo ? (
+                <Image
+                  {...logo}
+                  alt=""
+                  className={styles.providerLogo}
+                  unoptimized
+                />
+              ) : (
+                <strong>{name}</strong>
+              )}
+            </div>
           );
-          const cardClassName = `${styles.provider} ${reveal.card} ${reveal.panel}`;
+          const cardClassName = styles.provider;
 
           return (
             <li key={name} className={styles.providerItem}>
@@ -423,7 +425,7 @@ export const DirectContentPage = ({ copy, heroCopy, locale }: {
   copy: WhyPageCopy['direct']; heroCopy: Pick<DirectCopy, 'headline' | 'heroTitle'>; locale: Locale;
 }) => (
   <div className={styles.page} data-pillar="direct">
-    <WhyHero headline={heroCopy.headline} {...heroCopy.heroTitle}><SettlementHeroAnimation lightHero /></WhyHero>
+    <WhyHero headline={heroCopy.headline} {...heroCopy.heroTitle}><HeroDirectAnimation /></WhyHero>
     <ContentBand
       id="direct-benefits"
       copy={copy.benefits}
@@ -468,60 +470,88 @@ export const DirectContentPage = ({ copy, heroCopy, locale }: {
   </div>
 );
 
+const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
+  <ExecutionReveal>
+    <ul className={styles.partnerGrid} role="list">
+      {items.map((name) => (
+        <li key={name}>
+          <div className={styles.partnerCard}>
+            <strong>{name}</strong>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </ExecutionReveal>
+);
+
 export const ResponsiveContentPage = ({ copy, heroCopy }: {
   copy: WhyPageCopy['responsive']; heroCopy: Pick<ResponsiveCopy, 'headline' | 'fixed' | 'phrases'>;
 }) => (
   <div className={styles.page} data-pillar="responsive">
     <WhyHero headline={heroCopy.headline} prefix={heroCopy.fixed} words={heroCopy.phrases} spacedLines>
-      <ResponsiveShowcase />
+      <HeroResponsiveAnimation />
     </WhyHero>
-    <ContentBand id="workstation" copy={copy.workstation} tone="soft" layout="product">
-      <ExecutionReveal className={`${styles.preview} ${styles.mediaFit}`}>
-        <div className={styles.workstationStage}>
-          <div className={styles.workstationScale}>
-            <ExecutionWorkstation maskVariant="blur" />
-          </div>
-        </div>
-      </ExecutionReveal>
-    </ContentBand>
-    <ContentBand id="dashboard" copy={copy.dashboard} layout="product">
-      <ExecutionReveal className={`${styles.preview} ${styles.mediaFit}`}>
-        <div className={styles.dashboardBandScale}><SettlementDashboard /></div>
-      </ExecutionReveal>
-    </ContentBand>
-    <ContentBand id="mobile" copy={copy.mobile} tone="soft" layout="product">
-      <ExecutionReveal className={styles.phones}>
-        {responsiveTechnology.showcase.screens.map((screen, index) => (
-          <PhoneDevice key={screen.src} src={`${screen.src}?v=8`} alt={screen.alt}
-            width={screen.width} height={screen.height} featured={index === 1} />
-        ))}
-      </ExecutionReveal>
+    <div id="workstation" className={`home-page ${homeSections.chapter}`}>
+      <div className={homeSections.whySplit} data-why-split>
+        <WhySplitFrame step={2}>
+          <ResponsiveSection
+            cols="minmax(0,52fr) minmax(0,48fr)"
+            textOrder={2}
+            light
+            homeSlides
+            omitSecondSlide
+            perspectivePhones
+            floatingPhones
+            trimChrome
+            appBar
+            home15Trade
+            settlementDash
+            step={2}
+            hideLabel
+            hideAction
+            headline={copy.dashboard.titleLines.join('\n')}
+          />
+        </WhySplitFrame>
+      </div>
+    </div>
+    <TeaserCarousel items={copy.platform.items}>
+      <ContentBand
+        id="platform"
+        copy={copy.platform}
+        tone="white"
+        action={<TeaserControls />}
+      >
+        <TeaserTrack
+          label={copy.platform.titleLines.join(' ')}
+          icons={['rocket', 'layers', 'chart']}
+        />
+      </ContentBand>
+    </TeaserCarousel>
+    <ContentBand id="partners" copy={copy.partners} tone="white">
+      <TechnologyPartners items={copy.partners.items} />
     </ContentBand>
   </div>
 );
 
-export const DependableContentPage = ({ copy, heroCopy, locale, variant }: {
-  copy: WhyPageCopy['dependable']; heroCopy: Pick<DependableCopy, 'headline' | 'fixed' | 'phrases'>; locale: Locale;
+export const DependableContentPage = ({ copy, heroCopy, variant }: {
+  copy: WhyPageCopy['dependable']; heroCopy: Pick<DependableCopy, 'headline' | 'fixed' | 'phrases'>;
   /** `v1` shows the Regulated / Audited / Connected logos in a carousel. */
   variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="dependable">
     <WhyHero headline={heroCopy.headline} prefix={heroCopy.fixed} words={heroCopy.phrases} spacedLines>
-      <DependablePeekSlide />
+      <HeroDependableAnimation />
     </WhyHero>
-    <ContentBand
-      id="client-assets"
-      copy={copy.assets}
-      tone="soft"
-      actionPlacement="after"
-      action={(
-        <Button href={localizeHref('/services/settlement-custody', locale)} variant="circle">
-          {copy.assets.action}
-        </Button>
-      )}
-    >
-      <Details items={copy.assets.items} layout="rules" />
-    </ContentBand>
+    <TeaserCarousel items={copy.assets.items}>
+      <ContentBand
+        id="client-assets"
+        copy={copy.assets}
+        tone="soft"
+        action={<TeaserControls />}
+      >
+        <TeaserTrack label={copy.assets.titleLines.join(' ')} />
+      </ContentBand>
+    </TeaserCarousel>
     <ContentBand id="regulation" copy={copy.relationships} tone="white"
       variant={variant === 'v1' ? 'carousel' : undefined}>
       {variant === 'v1'
@@ -532,20 +562,8 @@ export const DependableContentPage = ({ copy, heroCopy, locale, variant }: {
       id="fees"
       copy={{ titleLines: copy.fees.titleLines, lead: copy.fees.lead }}
       tone="soft"
-      action={(
-        <Button href={localizeHref('/contact', locale)} variant="circle">
-          {copy.fees.action}
-        </Button>
-      )}
     >
       <Details items={copy.fees.items} layout="benefits" />
-    </ContentBand>
-    <ContentBand
-      id="entities"
-      copy={copy.entities}
-      tone="white"
-    >
-      <Details items={copy.entities.items} layout="entities" />
     </ContentBand>
   </div>
 );

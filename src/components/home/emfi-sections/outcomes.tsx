@@ -76,6 +76,7 @@ export function SectionCopy({
   eyebrow,
   plainEyebrow = false,
   origin = false,
+  hideTitle = false,
 }: {
   title: string;
   index?: string;
@@ -87,6 +88,8 @@ export function SectionCopy({
   eyebrow?: string;
   plainEyebrow?: boolean;
   origin?: boolean;
+  /** Drop the indexed eyebrow. The lead becomes the heading. */
+  hideTitle?: boolean;
 }) {
   const { t, localize } = useServiceLocale();
   const light = tone === "light";
@@ -102,21 +105,29 @@ export function SectionCopy({
           <span>{t(eyebrow)}</span>
         </p>
       ) : null}
-      <h2 className={index ? `${styles.sectionTitle} ${styles.sectionTitleIndexed}` : styles.sectionTitle} style={{ color: titleColor }}>
-        {index ? (
-          <>
-            <span className={styles.sectionIndex}>{index}</span>
-            <span className={styles.sectionIndexRule} aria-hidden="true" />
-            <span className={styles.sectionIndexLabel}>{t(title)}</span>
-          </>
-        ) : (
-          t(title)
-        )}
-      </h2>
+      {hideTitle ? null : (
+        <h2 className={index ? `${styles.sectionTitle} ${styles.sectionTitleIndexed}` : styles.sectionTitle} style={{ color: titleColor }}>
+          {index ? (
+            <>
+              <span className={styles.sectionIndex}>{index}</span>
+              <span className={styles.sectionIndexRule} aria-hidden="true" />
+              <span className={styles.sectionIndexLabel}>{t(title)}</span>
+            </>
+          ) : (
+            t(title)
+          )}
+        </h2>
+      )}
       {lead ? (
-        <p className={styles.sectionLead} style={{ color: titleColor }}>
-          {t(lead).split("\n").flatMap((line, index) => (index === 0 ? [line] : [<br key={index} />, line]))}
-        </p>
+        hideTitle ? (
+          <h2 className={styles.sectionLead} style={{ color: titleColor }}>
+            {t(lead).split("\n").flatMap((line, index) => (index === 0 ? [line] : [<br key={index} />, line]))}
+          </h2>
+        ) : (
+          <p className={styles.sectionLead} style={{ color: titleColor }}>
+            {t(lead).split("\n").flatMap((line, index) => (index === 0 ? [line] : [<br key={index} />, line]))}
+          </p>
+        )
       ) : null}
       {body && lead && action ? (
         <div className={styles.sectionBodyWithAction}>

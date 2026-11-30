@@ -1,0 +1,29 @@
+.stage {
+  width: 100%;
+  min-width: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.graphic {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lines { opacity: 1; }
+
+.still { opacity: 0; }
+
+@media (max-width: 699px) {
+  .graphic { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines {
+    opacity: 0;
+  }
+
+  .still { opacity: 1; }
+}

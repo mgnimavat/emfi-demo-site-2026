@@ -301,9 +301,9 @@
 }
 .footerFeatureLogo {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   margin-top: 14px;
-  min-height: 72px;
+  height: 72px;
 }
 .footerEuroclear,
 .footerEuroclearLegacy,
@@ -354,19 +354,14 @@
   width: var(--euroclear-word-width);
   margin-top: calc(var(--euroclear-word-width) * -679 / 1097);
 }
-.footerEmta { width: 168px; padding-top: 4px; }
+.footerEmta { width: 176px; max-width: none; padding-top: 4px; }
+.footer:not(.footerContact) .footerEmta { width: 188px; }
 .footerCisi {
   width: 124px;
   /* Force solid white from the navy brand mark (avoids grey ISI wash). */
   filter: brightness(0) invert(1);
 }
-/* Default footer: EMTA and CISI grow so their visible marks match the stacked Euroclear height. */
-.footer:not(.footerContact) .footerEmta {
-  box-sizing: content-box;
-  width: auto;
-  height: 61px;
-  padding-top: 3px;
-}
+/* Default footer: CISI grows so its visible mark matches the stacked Euroclear height. */
 .footer:not(.footerContact) .footerCisi {
   width: auto;
   height: calc(61px * 288 / 256);

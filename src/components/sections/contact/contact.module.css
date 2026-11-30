@@ -76,7 +76,7 @@
   .section .fields .selectWrap select { transition: none; }
 }
 
-.fileLabel { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--quiz-border); border-radius: var(--radius-control); color: var(--text-primary); font-size: 12px; cursor: pointer; }
+.fileLabel { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--quiz-border); border-radius: var(--radius-control); background: var(--quiz-input-background); color: var(--text-primary); font-size: 12px; cursor: pointer; }
 .fileLabel input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .fileLabel:focus-within { outline: 2px solid var(--color-blue-200); outline-offset: 2px; }
 .fileName { margin-inline-start: var(--space-2); color: var(--quiz-muted); font-size: 12px; overflow-wrap: anywhere; }

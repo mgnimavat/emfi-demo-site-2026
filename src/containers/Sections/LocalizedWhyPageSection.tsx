@@ -49,7 +49,7 @@ export const LocalizedWhyPageSection = ({ page, locale = 'en', archived = false,
             <ResponsiveContentPage copy={current.responsive} heroCopy={previous.responsive} />
           )
         ) : archived ? <DependableOperationsPageSection copy={previous.dependable} /> : (
-          <DependableContentPage copy={current.dependable} heroCopy={previous.dependable} locale={locale} variant={variant} />
+          <DependableContentPage copy={current.dependable} heroCopy={previous.dependable} variant={variant} />
         )}
       </div>
     </ServiceLocaleProvider>

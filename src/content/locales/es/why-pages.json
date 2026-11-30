@@ -25,6 +25,18 @@
       "providersTitle": "Depositarios y Plataformas de Fondos",
       "providers": [
         {
+          "title": "MarketAxess",
+          "body": "Plataforma de negociación de renta fija"
+        },
+        {
+          "title": "Tradeweb",
+          "body": "Negociación de tipos y crédito"
+        },
+        {
+          "title": "Trumid",
+          "body": "Negociación de crédito corporativo"
+        },
+        {
           "title": "Euroclear",
           "body": "Infraestructura de Liquidación de Valores"
         },
@@ -100,6 +112,44 @@
       ],
       "lead": "El acceso móvil permite consultar información relevante sobre cuentas y carteras fuera de la oficina."
     },
+    "platform": {
+      "titleLines": [
+        "Diseñada para",
+        "la agilidad y el crecimiento."
+      ],
+      "lead": "Nos adelantamos adoptando tecnologías modernas, entregando soluciones con rapidez y escalando de forma inteligente para responder a las necesidades cambiantes de los mercados financieros globales.",
+      "items": [
+        {
+          "title": "Agilidad",
+          "body": "Avanzamos con rapidez y flexibilidad, combinando la experiencia del sector con una tecnología moderna para construir, desplegar y mejorar las soluciones de forma continua."
+        },
+        {
+          "title": "Escalabilidad",
+          "body": "Nuestra arquitectura modular y nativa en la nube escala sin fricción, automatiza los flujos de trabajo clave, reduce la complejidad operativa y ofrece a nuestros clientes una experiencia consistente y de alto rendimiento."
+        },
+        {
+          "title": "Innovación basada en datos",
+          "body": "Aprovechamos los datos, la automatización y el análisis avanzado para impulsar decisiones más inteligentes, mejorar la eficiencia y crear soluciones de negociación y operación inteligentes y preparadas para el futuro."
+        }
+      ]
+    },
+    "partners": {
+      "titleLines": [
+        "Socios",
+        "tecnológicos."
+      ],
+      "lead": "Nuestros socios ayudan a escalar la arquitectura de la plataforma y a ampliar nuestro potencial creativo. Adoptamos pronto las tecnologías emergentes.",
+      "items": [
+        ".NET Core",
+        "Python",
+        "Node.js",
+        "React",
+        "PHP",
+        "Laravel",
+        "NestJS",
+        "WebSocket"
+      ]
+    },
     "specialist": {
       "titleLines": [
         "No todo cabe",
@@ -116,11 +166,9 @@
     "description": "Entidades reguladas, protección de activos de clientes, auditoría independiente y principios claros de comisiones.",
     "relationships": {
       "titleLines": [
-        "Regulados.",
-        "Auditados.",
-        "Conectados."
+        "Citados."
       ],
-      "lead": "EMFI opera a través de entidades jurídicas especializadas y trabaja con firmas profesionales e infraestructuras de mercado consolidadas. Cada organización cumple una función precisa.",
+      "lead": "Redacciones internacionales y publicaciones especializadas citan la investigación y los comentarios de mercado de EMFI.",
       "items": [
         {
           "title": "FCA",
