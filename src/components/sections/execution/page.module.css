@@ -1,5 +1,6 @@
 .container { width: calc(100% - 64px); max-width: 1320px; margin-inline: auto; }
-.hero { --hero-heading-size: min(clamp(70px,10vw,132px),16cqw); --hero-tagline-size: clamp(20px,7.2cqw,58px); box-sizing: border-box; display: grid; align-items: center; min-height: calc(100vh - var(--site-header-height, 78px)); min-height: calc(100svh - var(--site-header-height, 78px)); padding-block: clamp(56px,6vw,88px); background: var(--hero-page-background); }
+.hero, .heroCopy { --hero-tagline-size: clamp(20px,7.2cqw,58px); }
+.hero { --hero-heading-size: min(clamp(70px,10vw,132px),16cqw); box-sizing: border-box; display: grid; align-items: center; min-height: calc(100vh - var(--site-header-height, 78px)); min-height: calc(100svh - var(--site-header-height, 78px)); padding-block: clamp(56px,6vw,88px); background: var(--hero-page-background); }
 .heroGrid { display: grid; align-items: center; gap: 40px; }
 .heroGrid > * { min-width: 0; }
 .heroCopy { container-type: inline-size; }

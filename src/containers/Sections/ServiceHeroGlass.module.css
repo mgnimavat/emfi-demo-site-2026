@@ -6,6 +6,44 @@
     var(--bg-soft);
 }
 
+:global([data-wealth-variant='current']) .backdrop:not([data-appearance='dark']),
+.backdrop.ribbonBackdrop {
+  background:
+    radial-gradient(
+      ellipse 108% 122% at 76% 147%,
+      transparent 77%,
+      color-mix(in srgb, var(--color-blue-500) calc(11% * var(--ribbon-contrast, 1)), transparent) 80%,
+      color-mix(in srgb, var(--color-blue-500) calc(5% * var(--ribbon-contrast, 1)), transparent) 83%,
+      color-mix(in srgb, var(--color-white) 78%, transparent) 86%,
+      transparent 89%
+    ),
+    radial-gradient(
+      ellipse 94% 83% at 18% -41%,
+      transparent 77%,
+      color-mix(in srgb, var(--color-white) 68%, transparent) 80%,
+      color-mix(in srgb, var(--color-blue-500) calc(4% * var(--ribbon-contrast, 1)), transparent) 83%,
+      color-mix(in srgb, var(--color-blue-500) calc(9% * var(--ribbon-contrast, 1)), transparent) 87%,
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 104% 74% at 96% 147%,
+      transparent 82%,
+      color-mix(in srgb, var(--color-blue-500) calc(9% * var(--ribbon-contrast, 1)), transparent) 85%,
+      color-mix(in srgb, var(--color-blue-500) calc(4% * var(--ribbon-contrast, 1)), transparent) 88%,
+      color-mix(in srgb, var(--color-white) 74%, transparent) 92%,
+      transparent 94%
+    ),
+    radial-gradient(ellipse clamp(110px, 13vw, 220px) clamp(90px, 15vh, 150px)
+      at max(var(--hero-inset), calc(50% - 660px)) 19%,
+      color-mix(in srgb, var(--color-white) 45%, transparent), transparent),
+    radial-gradient(ellipse clamp(100px, 12vw, 200px) clamp(85px, 14vh, 140px)
+      at min(calc(100% - var(--hero-inset)), calc(50% + 660px)) 80%,
+      color-mix(in srgb, var(--color-white) 36%, transparent), transparent),
+    color-mix(in srgb, var(--color-white) 38%, var(--color-blue-25));
+}
+
+:global([data-dark-ribbons='true']) .backdrop { --ribbon-contrast: 2.2; }
+
 .heading {
   font-size: clamp(38px, 6.2cqi, 82px);
   font-weight: 800;
@@ -18,7 +56,7 @@
 }
 
 :global([data-wealth-variant='current']) .backdrop .surface,
-:global([data-settlement-variant='archive']) .backdrop .surface {
+.ribbonBackdrop.backdrop .surface {
   position: relative;
   border-radius: clamp(var(--radius-card), 2.4vw, var(--radius-surface));
   background:
@@ -34,9 +72,28 @@
     0 20px 44px -18px rgb(35 77 136 / .30);
 }
 
+:global([data-wealth-variant='current']) .backdrop:not([data-appearance='dark']) .surface,
+.ribbonBackdrop.backdrop .surface {
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--color-white) 30%, transparent), transparent 24%),
+    linear-gradient(145deg, transparent 42%,
+      color-mix(in srgb, var(--color-blue-500) 5%, transparent));
+}
+
+.ribbonBackdrop.backdrop .surface {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:global([data-wealth-variant='current']) .backdrop:not([data-appearance='dark']) .surface,
+.ribbonBackdrop.backdrop[data-settlement-map='atlas'] .surface {
+  -webkit-backdrop-filter: blur(6px) saturate(135%);
+  backdrop-filter: blur(6px) saturate(135%);
+}
+
 @supports (mask-composite: exclude) {
   :global([data-wealth-variant='current']) .backdrop .surface::before,
-  :global([data-settlement-variant='archive']) .backdrop .surface::before {
+  .ribbonBackdrop.backdrop .surface::before {
     content: '';
     position: absolute;
     inset: 0;

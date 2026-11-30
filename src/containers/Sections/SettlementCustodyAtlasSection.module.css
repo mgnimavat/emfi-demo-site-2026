@@ -1,0 +1,93 @@
+.section { composes: section from './SettlementCustodyMapSection.module.css'; }
+
+.layout {
+  composes: surface from './ServiceHeroGlass.module.css';
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-4);
+  inline-size: min(1320px, calc(100% - 2 * var(--hero-inset)));
+  margin-inline: auto;
+  padding: var(--hero-inset);
+}
+
+.title {
+  composes: heading from './ServiceHeroGlass.module.css';
+  margin: 0;
+}
+
+.map {
+  position: relative;
+  align-self: center;
+  min-inline-size: 0;
+  margin-inline: calc(var(--space-1) - var(--hero-inset));
+}
+
+.atlas { display: block; inline-size: 100%; }
+
+.land { composes: land from './SettlementCustodyMapSection.module.css'; }
+.highlight { composes: highlight from './SettlementCustodyMapSection.module.css'; }
+.highlight[data-exchanges] { cursor: help; }
+
+.labels {
+  --market-label-size: 6.4px;
+  --market-label-halo: 1.45px;
+  --market-dot-radius: .92px;
+}
+
+.highlight:focus-visible {
+  outline: none;
+  fill: var(--map-navy);
+  stroke: var(--action-focus);
+  stroke-width: 2px;
+}
+
+.tooltip {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: min(15rem, 55%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, calc(-100% - var(--space-3)));
+  pointer-events: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-blue-100);
+}
+
+.caption {
+  flex: 1 1 34rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: calc(clamp(14px, 1.3cqi, 17px) + 2px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+@media (max-width: 599px) {
+  .layout { gap: var(--space-6); }
+}
+
+@container (max-width: 999px) {
+  .layout:has([data-market-list]) { grid-template-rows: auto auto auto auto; }
+
+  .labels {
+    --market-label-size: clamp(9px, calc(25px - 2cqi), 20px);
+    --market-label-halo: 2.8px;
+    --market-dot-radius: 2px;
+  }
+
+  .labels > :not([data-compact]) { display: none; }
+}

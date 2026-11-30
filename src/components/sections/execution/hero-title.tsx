@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { memo, useEffect, useState, useSyncExternalStore } from 'react';
 import { execution } from '@/content/execution';
 import styles from './page.module.css';
 
@@ -28,14 +28,11 @@ type ExecutionHeroTitleProps = {
   headlineClassName?: string;
 };
 
-export const ExecutionHeroTitle = ({
-  headlineId,
-  headline = execution.headline,
-  prefix = execution.heroTitle.prefix,
-  words = execution.heroTitle.words,
-  taglineClassName,
-  headlineClassName,
-}: ExecutionHeroTitleProps) => {
+const HeroTagline = ({ prefix, words, className }: {
+  prefix: string;
+  words: readonly string[];
+  className?: string;
+}) => {
   const reduced = useSyncExternalStore(subscribeToMotion, getReducedMotion, getServerMotion);
   const [frame, setFrame] = useState<Frame>({
     index: 0,
@@ -74,20 +71,35 @@ export const ExecutionHeroTitle = ({
   }, [frame, reduced, word.length, words.length]);
 
   return (
-    <>
-      <h1 id={headlineId} className={`${styles.headline} ${headlineClassName ?? ''}`}>{headline}</h1>
-      <p className={`${styles.strapline} ${taglineClassName ?? ''}`}>
-        <span className="sr-only">{words.map((text) => `${prefix} ${text}${text.endsWith('.') ? '' : '.'}`).join(' ')}</span>
-        {words.map((text) => (
-          <span key={text} className={styles.reserve} aria-hidden="true">{prefix} {text}</span>
-        ))}
-        <span className={styles.typed} aria-hidden="true">
-          {prefix}{' '}<span className={styles.typedWord}>
-            <span data-execution-hero-word>{reduced ? words[0] : word.slice(0, frame.chars)}</span>
-            {!reduced ? <span className={styles.cursor} /> : null}
-          </span>
+    <p className={`${styles.strapline} ${className ?? ''}`}>
+      <span className="sr-only">{words.map((text) => `${prefix} ${text}${text.endsWith('.') ? '' : '.'}`).join(' ')}</span>
+      {words.map((text) => (
+        <span key={text} className={styles.reserve} aria-hidden="true">
+          {prefix}{' '}<span className={styles.typedWord}>{text}</span>
         </span>
-      </p>
-    </>
+      ))}
+      <span className={styles.typed} aria-hidden="true">
+        {prefix}{' '}<span className={styles.typedWord}>
+          <span data-execution-hero-word>{reduced ? words[0] : word.slice(0, frame.chars)}</span>
+          {!reduced ? <span className={styles.cursor} /> : null}
+        </span>
+      </span>
+    </p>
   );
 };
+
+export const ExecutionHeroTagline = memo(HeroTagline);
+
+export const ExecutionHeroTitle = ({
+  headlineId,
+  headline = execution.headline,
+  prefix = execution.heroTitle.prefix,
+  words = execution.heroTitle.words,
+  taglineClassName,
+  headlineClassName,
+}: ExecutionHeroTitleProps) => (
+  <>
+    <h1 id={headlineId} className={`${styles.headline} ${headlineClassName ?? ''}`}>{headline}</h1>
+    <ExecutionHeroTagline prefix={prefix} words={words} className={taglineClassName} />
+  </>
+);

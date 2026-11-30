@@ -1,208 +1,361 @@
 'use client';
 
-import { useId, useState, type PointerEvent } from 'react';
-import { ArrowDown } from 'lucide-react';
-import countryOutlines from '@/content/world-map-paths.json';
+import { useEffect, useId, useMemo, useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { geoArea, geoPath } from 'd3-geo';
+import type { GeometryCollection } from 'geojson';
+import { ExecutionHeroTagline } from '@/components/sections/execution/hero-title';
 import type { SettlementCopy } from '@/lib/i18n/service-dictionaries';
+import {
+  initialSettlementGlobeView,
+  settlementGlobeBounds as globe,
+  settlementGlobeCountries,
+  settlementGlobeGrid,
+  settlementGlobeProjection,
+  type SettlementGlobeView,
+} from '@/lib/settlement-map-projection';
+import {
+  getSettlementMarketLabel, getSettlementMarketName, settlementMarkets, settlementSmallMarkets,
+} from '@/lib/settlement-markets';
 import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
+import { SettlementMarketList } from './SettlementMarketList';
+import { createSettlementGlobeLabels } from './settlement-globe-labels';
+import type { createSettlementGlobeRenderer } from './settlement-globe-renderer';
 import styles from './SettlementCustodyMapSection.module.css';
+import labelStyles from './SettlementMarketLabels.module.css';
 
-const projection = { width: 600, height: 290 };
-const world = { x: -8, y: 0, width: 616, height: 250 };
-
-const project = (longitude: number, latitude: number) => ({
-  x: ((longitude + 180) / 360) * projection.width,
-  y: ((90 - latitude) / 180) * projection.height,
-});
-
-const gridLines = (step: number) => [
-  ...Array.from({ length: 360 / step + 1 }, (_, index) => {
-    const { x } = project(index * step - 180, 0);
-    return `M${x},0V${projection.height}`;
-  }),
-  ...Array.from({ length: 180 / step + 1 }, (_, index) => {
-    const { y } = project(0, index * step - 90);
-    return `M0,${y}H${projection.width}`;
-  }),
-].join(' ');
-
-const worldGrid = gridLines(30);
-const countryPaths = new Map(countryOutlines.map(({ name, path }) => [name, path]));
-const countries = [
-  { id: 'AR', country: 'Argentina', point: project(-64, -35) },
-  { id: 'AU', country: 'Australia', point: project(134, -25) },
-  { id: 'BH', country: 'Bahrain', point: { x: 383.35, y: 105.35 } },
-  { id: 'BR', country: 'Brazil', point: project(-52, -12) },
-  { id: 'CL', country: 'Chile', point: project(-71, -34) },
-  { id: 'CO', country: 'Colombia', point: project(-74, 4) },
-  { id: 'CR', country: 'Costa Rica', point: project(-84, 10) },
-  { id: 'DK', country: 'Denmark', point: project(10, 56) },
-  { id: 'DE', country: 'Germany', point: project(10, 51) },
-  { id: 'GR', country: 'Greece', point: project(22, 39) },
-  { id: 'HK', country: 'Hong Kong', point: project(114.17, 22.31) },
-  { id: 'IL', country: 'Israel', point: project(35, 31) },
-  { id: 'IT', country: 'Italy', point: project(12, 43) },
-  { id: 'JP', country: 'Japan', point: project(138, 36) },
-  { id: 'KZ', country: 'Kazakhstan', point: project(67, 48) },
-  { id: 'KW', country: 'Kuwait', point: { x: 378.5, y: 100 } },
-  { id: 'MX', country: 'Mexico', point: project(-102, 24) },
-  { id: 'NL', country: 'Netherlands', point: project(5.4, 52.2) },
-  { id: 'NO', country: 'Norway', point: project(10, 62) },
-  { id: 'OM', country: 'Oman', point: project(57, 21) },
-  { id: 'PA', country: 'Panama', point: project(-80, 8.7) },
-  { id: 'PE', country: 'Peru', point: project(-75, -10) },
-  { id: 'PL', country: 'Poland', point: project(19, 52) },
-  { id: 'QA', country: 'Qatar', point: { x: 384.5, y: 106.4 } },
-  { id: 'SA', country: 'Saudi Arabia', point: project(45, 24) },
-  { id: 'ZA', country: 'South Africa', point: project(25, -29) },
-  { id: 'ES', country: 'Spain', point: project(-4, 40) },
-  { id: 'CH', country: 'Switzerland', point: project(8.2, 46.8) },
-  { id: 'TR', country: 'Turkey', point: project(35, 39) },
-  { id: 'GB', country: 'United Kingdom', point: project(-3, 54) },
-  { id: 'UY', country: 'Uruguay', point: project(-56, -33) },
-  { id: 'US', country: 'United States', point: project(-99, 39) },
-] as const;
-
-const exchanges = [
-  { id: 'ADX', point: project(54.38, 24.45), offset: { x: 9, y: 8 } },
-  { id: 'DFM', point: project(55.27, 25.20), offset: { x: 8, y: -4 } },
-] as const;
-
-const countryPinOffsets: Partial<Record<CountryMarket['id'], MapPoint>> = {
-  BH: { x: -2, y: -9 },
-  HK: { x: 0, y: 0 },
-  KW: { x: -5, y: -3 },
-  QA: { x: -4, y: 5 },
+const countriesByName = new Map(settlementGlobeCountries.map(({ name, geometry }) => [name, geometry]));
+const marketNames = new Set<string>(settlementMarkets.map(({ country }) => country));
+const baseLand: GeometryCollection = {
+  type: 'GeometryCollection',
+  geometries: settlementGlobeCountries.flatMap(({ name, geometry }) =>
+    marketNames.has(name) ? [] : [geometry]
+  ),
 };
-const settlementSystems = ['Clearstream', 'Euroclear'] as const;
+const initialPath = geoPath(settlementGlobeProjection(initialSettlementGlobeView)).digits(2);
+const initialGridOutline = initialPath(settlementGlobeGrid) ?? undefined;
+const initialLandOutline = initialPath(baseLand) ?? undefined;
+const marketShapes = settlementMarkets.flatMap((market) => {
+  const geometry = countriesByName.get(market.country);
+  return geometry ? [{ market, geometry, outline: initialPath(geometry) }] : [];
+});
+const labelMarkets = marketShapes.map(({ market, geometry }) => ({ market, area: geoArea(geometry) }))
+  .sort((a, b) => b.area - a.area);
+const keyboardStep = 15;
+const dragThreshold = 4;
+const rotationSpeed = 10;
+const keyboardRotation = {
+  ArrowLeft: [-keyboardStep, 0],
+  ArrowRight: [keyboardStep, 0],
+  ArrowUp: [0, keyboardStep],
+  ArrowDown: [0, -keyboardStep],
+} as const;
 
 type CustodyMapCopy = SettlementCopy['custodyMap'];
-type CountryMarket = (typeof countries)[number];
-type MapPoint = ReturnType<typeof project>;
-type MarketLabel = { name: string; point: MapPoint };
+type GlobeRenderer = NonNullable<ReturnType<typeof createSettlementGlobeRenderer>>;
+type Drag = {
+  id: number;
+  x: number;
+  y: number;
+  degreesPerPixel: number;
+  start: SettlementGlobeView;
+  moved: boolean;
+  pending?: SettlementGlobeView;
+};
 
-export const SettlementCustodyMapSection = ({ title, copy, cueLabel }: {
+const shiftView = (view: SettlementGlobeView, longitude: number, latitude: number): SettlementGlobeView => ({
+  longitude: ((view.longitude + longitude + 180) % 360 + 360) % 360 - 180,
+  latitude: Math.max(-89.9, Math.min(89.9, view.latitude + latitude)),
+});
+
+export const SettlementCustodyMapSection = ({ title, copy, tagline }: {
   title: string;
   copy: CustodyMapCopy;
-  cueLabel: string;
+  tagline: SettlementCopy['heroTypewriter'];
 }) => {
   const { locale } = useServiceLocale();
-  const countryNames = new Intl.DisplayNames(locale, { type: 'region' });
-  const [hoveredMarket, setHoveredMarket] = useState<MarketLabel | null>(null);
-  const [focusedMarket, setFocusedMarket] = useState<MarketLabel | null>(null);
-  const visibleMarket = hoveredMarket ?? focusedMarket;
+  const countryNames = useMemo(() => new Intl.DisplayNames(locale, { type: 'region' }), [locale]);
+  const marketLabels = labelMarkets.map(({ market }) => ({
+    id: market.id,
+    name: getSettlementMarketName(market, countryNames, locale, copy),
+  }));
+  const view = useRef(initialSettlementGlobeView);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const labelsRef = useRef<SVGSVGElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const gridRef = useRef<SVGPathElement>(null);
+  const landRef = useRef<SVGPathElement>(null);
+  const drawRef = useRef<((next: SettlementGlobeView) => void) | null>(null);
+  const drag = useRef<Drag | null>(null);
+  const animationFrame = useRef(0);
+  const hovering = useRef(false);
+  const keyboardFocused = useRef(false);
   const id = useId();
-  const landFillId = `${id}-land-fill`;
+  const oceanFillId = `${id}-ocean-fill`;
+  const coverageId = `${id}-market-coverage`;
 
-  const countryLabel = ({ id, country }: CountryMarket) => {
-    if (id === 'HK') return copy.hongKong;
-    return locale === 'en' ? country : countryNames.of(id) ?? country;
+  useEffect(() => {
+    const svg = svgRef.current;
+    const grid = gridRef.current;
+    const land = landRef.current;
+    const canvas = canvasRef.current;
+    const labels = labelsRef.current;
+    const map = svg?.parentElement;
+    if (!svg || !grid || !land || !canvas || !labels || !map) return;
+
+    const projection = settlementGlobeProjection(view.current);
+    const path = geoPath(projection).digits(2);
+    const labelLayer = createSettlementGlobeLabels(labels);
+    const outlines = Array.from(svg.querySelectorAll<SVGPathElement>('[data-globe-market]'));
+    const marketPaths = marketShapes.map(({ geometry }, index) => ({ geometry, element: outlines[index] }));
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let renderer: GlobeRenderer | null = null;
+    let disposed = false;
+    const draw = (next: SettlementGlobeView) => {
+      view.current = next;
+      projection.rotate([-next.longitude, -next.latitude]);
+      labelLayer.draw(next, projection);
+      if (renderer && (!motion.matches || drag.current?.moved) && (!hovering.current || drag.current?.moved)) {
+        renderer.draw(next);
+        if (!map.dataset.globeTexture) {
+          map.dataset.globeTexture = 'true';
+          svg.setAttribute('aria-describedby', coverageId);
+        }
+        return;
+      }
+
+      if (map.dataset.globeTexture) {
+        delete map.dataset.globeTexture;
+        svg.removeAttribute('aria-describedby');
+      }
+      grid.setAttribute('d', path(settlementGlobeGrid) ?? '');
+      land.setAttribute('d', path(baseLand) ?? '');
+
+      for (const { geometry, element } of marketPaths) {
+        const outline = path(geometry);
+        if (outline) {
+          element.setAttribute('d', outline);
+          if (element.hasAttribute('aria-hidden')) element.removeAttribute('aria-hidden');
+        } else if (element.hasAttribute('d')) {
+          element.removeAttribute('d');
+          element.setAttribute('aria-hidden', 'true');
+        }
+      }
+    };
+    drawRef.current = draw;
+
+    const resizeMap = () => {
+      const { width, height } = svg.getBoundingClientRect();
+      if (!width || !height) return;
+      labelLayer.resize(width);
+      renderer?.resize(width, height, window.devicePixelRatio);
+      draw(view.current);
+    };
+    const resizeObserver = new ResizeObserver(resizeMap);
+    resizeObserver.observe(svg);
+    const refreshLabelMeasurements = () => {
+      labelLayer.measure();
+      labelLayer.draw(view.current, projection);
+    };
+    document.fonts.addEventListener('loadingdone', refreshLabelMeasurements);
+    const handleContextLost = () => {
+      renderer?.dispose();
+      renderer = null;
+      draw(view.current);
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost);
+
+    void import('./settlement-globe-renderer').then(({ createSettlementGlobeRenderer }) => {
+      if (disposed) return;
+      const landStyle = getComputedStyle(land);
+      renderer = createSettlementGlobeRenderer(canvas, baseLand, marketShapes.map(({ market, geometry }) => ({
+        geometry,
+        small: settlementSmallMarkets.has(market.id),
+      })), {
+        land: landStyle.fill,
+        market: getComputedStyle(outlines[0]).fill,
+        border: landStyle.stroke,
+        grid: getComputedStyle(grid).stroke,
+      });
+      if (renderer) resizeMap();
+    }).catch(() => {
+      if (!disposed) handleContextLost();
+    });
+
+    let inView = false;
+    let previousTime: number | undefined;
+    let frame = 0;
+    const rotate = (now: number) => {
+      if (previousTime !== undefined && !drag.current && !hovering.current && !keyboardFocused.current) {
+        const degrees = Math.min(now - previousTime, 100) * rotationSpeed / 1000;
+        draw(shiftView(view.current, degrees, 0));
+      }
+      previousTime = now;
+      frame = requestAnimationFrame(rotate);
+    };
+    const updateRotation = () => {
+      cancelAnimationFrame(frame);
+      if (motion.matches && map.dataset.globeTexture) draw(view.current);
+      if (inView && !motion.matches) {
+        previousTime = undefined;
+        frame = requestAnimationFrame(rotate);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateRotation();
+    });
+
+    observer.observe(svg);
+    motion.addEventListener('change', updateRotation);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      resizeObserver.disconnect();
+      document.fonts.removeEventListener('loadingdone', refreshLabelMeasurements);
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
+      motion.removeEventListener('change', updateRotation);
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(animationFrame.current);
+      renderer?.dispose();
+      delete map.dataset.globeTexture;
+      svg.removeAttribute('aria-describedby');
+      drawRef.current = null;
+    };
+  }, [coverageId, locale]);
+
+  const handleKeyDown = (event: KeyboardEvent<SVGSVGElement>) => {
+    if (!Object.hasOwn(keyboardRotation, event.key)) return;
+    const [longitude, latitude] = keyboardRotation[event.key as keyof typeof keyboardRotation];
+    event.preventDefault();
+    keyboardFocused.current = true;
+    cancelAnimationFrame(animationFrame.current);
+    drawRef.current?.(shiftView(view.current, longitude, latitude));
   };
 
-  const marketEvents = (name: string, point: MapPoint) => ({
-    role: 'img',
-    tabIndex: 0,
-    'aria-label': name,
-    onPointerEnter: (event: PointerEvent<SVGElement>) => {
-      if (event.pointerType !== 'touch') setHoveredMarket({ name, point });
-    },
-    onPointerLeave: () => setHoveredMarket(null),
-    onFocus: () => setFocusedMarket({ name, point }),
-    onBlur: () => setFocusedMarket(null),
-    onClick: () => setFocusedMarket({ name, point }),
-  });
+  const startDrag = (event: PointerEvent<SVGSVGElement>) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      degreesPerPixel: 150 / event.currentTarget.getBoundingClientRect().width,
+      start: view.current,
+      moved: false,
+    };
+  };
 
-  const renderPin = (key: string, name: string, point: MapPoint, offset: MapPoint) => {
-    const pin = { x: point.x + offset.x, y: point.y + offset.y };
-    return (
-      <g key={key} className={styles.pin} {...marketEvents(name, pin)}>
-        <line x1={point.x} y1={point.y} x2={pin.x} y2={pin.y} vectorEffect="non-scaling-stroke" />
-        <circle cx={pin.x} cy={pin.y} r={3} vectorEffect="non-scaling-stroke" />
-      </g>
-    );
+  const moveDrag = (event: PointerEvent<SVGSVGElement>) => {
+    const gesture = drag.current;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const x = event.clientX - gesture.x;
+    const y = event.clientY - gesture.y;
+    if (!gesture.moved) {
+      if (Math.hypot(x, y) < dragThreshold) return;
+      gesture.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.dragging = 'true';
+    }
+
+    gesture.pending = shiftView(gesture.start, -x * gesture.degreesPerPixel, y * gesture.degreesPerPixel);
+    cancelAnimationFrame(animationFrame.current);
+    animationFrame.current = requestAnimationFrame(() => {
+      if (gesture.pending) drawRef.current?.(gesture.pending);
+      gesture.pending = undefined;
+    });
+  };
+
+  const endDrag = (event: PointerEvent<SVGSVGElement>) => {
+    const gesture = drag.current;
+    if (gesture?.id !== event.pointerId) return;
+    cancelAnimationFrame(animationFrame.current);
+    if (gesture.pending) drawRef.current?.(gesture.pending);
+    drag.current = null;
+    delete event.currentTarget.dataset.dragging;
+    if (gesture.moved) drawRef.current?.(view.current);
   };
 
   return (
-    <section id="custody-coverage" className={styles.section} aria-labelledby="custody-coverage-heading">
+    <section id="custody-coverage" className={styles.section} data-settlement-map="globe" aria-labelledby="custody-coverage-heading">
       <div className={styles.layout}>
-        <h1 id="custody-coverage-heading" className={styles.title}>{title}</h1>
+        <div className={styles.intro}>
+          <h1 id="custody-coverage-heading" className={styles.title}>{title}</h1>
+          <footer className={styles.caption}>
+            <ExecutionHeroTagline key={locale} {...tagline} className={styles.tagline} />
+          </footer>
+        </div>
 
         <div className={styles.map}>
           <svg
+            ref={svgRef}
             className={styles.atlas}
-            viewBox={`${world.x} ${world.y} ${world.width} ${world.height}`}
+            viewBox={`0 0 ${globe.size} ${globe.size}`}
             role="group"
             aria-label={copy.marketSelection}
+            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+            tabIndex={0}
+            onFocus={(event) => {
+              keyboardFocused.current = event.currentTarget.matches(':focus-visible');
+            }}
+            onBlur={() => { keyboardFocused.current = false; }}
+            onKeyDown={handleKeyDown}
+            onPointerEnter={(event) => {
+              hovering.current = event.pointerType === 'mouse';
+              if (hovering.current) drawRef.current?.(view.current);
+            }}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onLostPointerCapture={endDrag}
+            onPointerLeave={(event) => {
+              hovering.current = false;
+              if (!drag.current?.moved) endDrag(event);
+              drawRef.current?.(view.current);
+            }}
           >
             <defs>
-              <linearGradient id={landFillId} x1="80" x2="460" y1="20" y2="235" gradientUnits="userSpaceOnUse">
-                <stop stopColor="var(--land-north)" />
-                <stop offset=".55" stopColor="var(--land-middle)" />
-                <stop offset="1" stopColor="var(--land-south)" />
-              </linearGradient>
+              <radialGradient id={oceanFillId} cx="35%" cy="26%" r="75%">
+                <stop stopColor="var(--color-white)" />
+                <stop offset=".69" stopColor="var(--color-blue-25)" />
+                <stop offset="1" stopColor="var(--ocean-rim)" />
+              </radialGradient>
             </defs>
-            <path className={styles.graticule} d={worldGrid} aria-hidden="true" />
-            <g className={styles.land} fill={`url(#${landFillId})`} fillRule="evenodd" aria-hidden="true">
-              {countryOutlines.map(({ name, path }) => (
-                <path key={name} d={path} vectorEffect="non-scaling-stroke" />
-              ))}
-            </g>
-            <path d={countryPaths.get('United Arab Emirates')} className={styles.highlight}
-              aria-hidden="true" fillRule="evenodd" vectorEffect="non-scaling-stroke" />
-            {countries.map((option) => {
-              const path = countryPaths.get(option.country);
-              if (!path) return null;
-              return (
+            <circle className={styles.ocean} cx={globe.center} cy={globe.center} r={globe.radius}
+              fill={`url(#${oceanFillId})`} vectorEffect="non-scaling-stroke" aria-hidden="true" />
+            <desc id={coverageId}>{settlementMarkets.map((market) => getSettlementMarketLabel(market, countryNames, locale, copy)).join(', ')}</desc>
+            <g className={styles.geography}>
+              <path ref={gridRef} className={styles.graticule} d={initialGridOutline} aria-hidden="true" />
+              <path ref={landRef} className={styles.land} d={initialLandOutline}
+                vectorEffect="non-scaling-stroke" aria-hidden="true" />
+              {marketShapes.map(({ market, outline }) => (
                 <path
-                  key={option.id}
-                  d={path}
+                  key={market.id}
+                  d={outline ?? undefined}
                   className={styles.highlight}
+                  data-globe-market={market.id}
+                  data-small-market={settlementSmallMarkets.has(market.id) || undefined}
                   fillRule="evenodd"
                   vectorEffect="non-scaling-stroke"
-                  {...(countryPinOffsets[option.id] ? { 'aria-hidden': true } : marketEvents(countryLabel(option), option.point))}
+                  role="img"
+                  aria-hidden={!outline || undefined}
+                  aria-label={getSettlementMarketLabel(market, countryNames, locale, copy)}
                 />
-              );
-            })}
-            {countries.map((option) => {
-              const offset = countryPinOffsets[option.id];
-              return offset && renderPin(option.id, countryLabel(option), option.point, offset);
-            })}
-            {exchanges.map(({ id, point, offset }) => renderPin(id, copy.exchanges[id], point, offset))}
+              ))}
+            </g>
           </svg>
-          {visibleMarket && (
-            <span
-              className={styles.mapLabel}
-              style={{
-                left: `${((visibleMarket.point.x - world.x) / world.width) * 100}%`,
-                top: `${((visibleMarket.point.y - world.y) / world.height) * 100}%`,
-              }}
-              aria-hidden="true"
-            >
-              {visibleMarket.name}
-            </span>
-          )}
+          <canvas ref={canvasRef} className={styles.globeTexture} aria-hidden="true" />
+          <svg ref={labelsRef} className={`${styles.globeLabels} ${labelStyles.labels}`} aria-hidden="true"
+            viewBox={`0 0 ${globe.size} ${globe.size}`}>
+            {marketLabels.map(({ id: marketId, name }) => (
+              <g key={marketId} data-market-label={marketId} visibility="hidden">
+                <line className={labelStyles.leader} />
+                <circle className={labelStyles.anchor} />
+                <text className={labelStyles.label}>{name}</text>
+              </g>
+            ))}
+          </svg>
         </div>
-        <div className={styles.legend}>
-          <div className={styles.legendGroup}>
-            <span id={`${id}-exchange-label`} className={styles.legendLabel}>{copy.exchangeLabel}</span>
-            <ul aria-labelledby={`${id}-exchange-label`}>
-              {exchanges.map(({ id }) => <li key={id}>{copy.exchanges[id]}</li>)}
-            </ul>
-          </div>
-          <div className={styles.legendGroup}>
-            <span id={`${id}-systems-label`} className={styles.legendLabel}>{copy.systemsLabel}</span>
-            <ul aria-labelledby={`${id}-systems-label`}>
-              {settlementSystems.map((system) => <li key={system}>{system}</li>)}
-            </ul>
-          </div>
-        </div>
-        <footer className={styles.caption}>
-          <p className={styles.description}>{copy.description}</p>
-          <a className={styles.cue} href="#settlement">
-            {cueLabel}
-            <ArrowDown size={16} aria-hidden="true" />
-          </a>
-        </footer>
+        <SettlementMarketList title={copy.marketSelection} markets={marketLabels} className={styles.marketList} />
       </div>
     </section>
   );

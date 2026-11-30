@@ -1,0 +1,68 @@
+.labels {
+  direction: ltr;
+  pointer-events: none;
+  user-select: none;
+}
+
+.label {
+  fill: var(--text-primary);
+  stroke: var(--color-blue-25);
+  stroke-width: var(--market-label-halo, 2.75px);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: var(--market-label-size, 13px);
+  font-weight: 650;
+  dominant-baseline: central;
+}
+
+.labels [data-inside] > .label {
+  fill: var(--color-white);
+  stroke: var(--map-market);
+}
+
+.labels [data-inside] > :is(line, circle) { display: none; }
+
+.leader {
+  stroke: color-mix(in srgb, var(--map-navy) 55%, transparent);
+  stroke-width: .85px;
+  vector-effect: non-scaling-stroke;
+}
+
+.anchor {
+  fill: var(--map-navy);
+  r: var(--market-dot-radius, 1.65px);
+  stroke: var(--color-white);
+  stroke-width: .65px;
+  vector-effect: non-scaling-stroke;
+}
+
+.list {
+  display: none;
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--color-blue-100);
+  padding-block-start: var(--space-4);
+}
+
+.listTitle {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.listItems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  list-style: none;
+}
+
+@container (max-width: 999px) {
+  .list { display: block; }
+}

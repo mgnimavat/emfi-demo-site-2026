@@ -318,7 +318,7 @@
       "id": "linked-settlement",
       "titleLines": [
         "Mind the",
-        "(Settlement) Gap."
+        "(Settlement)\nGap."
       ],
       "lead": "When your buy settles but your corresponding sell fails to settle, you can be left financing the position and paying interest while you wait.",
       "panels": [

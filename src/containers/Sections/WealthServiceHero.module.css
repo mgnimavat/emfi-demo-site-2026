@@ -39,38 +39,6 @@
   padding-block: clamp(var(--space-4), 3svh, var(--space-6));
 }
 
-:global([data-wealth-variant='current']) .glassSection:not([data-appearance='dark']) {
-  background:
-    radial-gradient(
-      ellipse 108% 122% at 76% 147%,
-      transparent 72%,
-      color-mix(in srgb, var(--color-blue-500) 6%, transparent) 77%,
-      color-mix(in srgb, var(--color-blue-500) 15%, transparent) 83%,
-      transparent 91%
-    ),
-    radial-gradient(
-      ellipse 94% 83% at 18% -41%,
-      transparent 74%,
-      color-mix(in srgb, var(--color-blue-500) 12%, transparent) 82%,
-      color-mix(in srgb, var(--color-blue-500) 5%, transparent) 88%,
-      transparent 94%
-    ),
-    radial-gradient(
-      ellipse 128% 79% at 8% 147%,
-      transparent 74%,
-      color-mix(in srgb, var(--color-blue-500) 5%, transparent) 81%,
-      color-mix(in srgb, var(--color-blue-500) 13%, transparent) 88%,
-      transparent 97%
-    ),
-    radial-gradient(ellipse clamp(110px, 13vw, 220px) clamp(90px, 15vh, 150px)
-      at max(var(--hero-inset), calc(50% - 660px)) 19%,
-      color-mix(in srgb, var(--flow-from) 32%, transparent), transparent),
-    radial-gradient(ellipse clamp(100px, 12vw, 200px) clamp(85px, 14vh, 140px)
-      at min(calc(100% - var(--hero-inset)), calc(50% + 660px)) 80%,
-      color-mix(in srgb, var(--flow-to) 14%, transparent), transparent),
-    var(--bg-soft);
-}
-
 .glassSection .stage {
   position: relative;
   border-radius: clamp(var(--radius-card), 2.4vw, var(--radius-surface));
@@ -81,15 +49,6 @@
     inset 0 1px 2px rgb(255 255 255 / .95),
     inset 0 0 0 1px rgb(255 255 255 / .52),
     0 12px 36px -18px color-mix(in srgb, var(--color-blue-550) 32%, transparent);
-}
-
-:global([data-wealth-variant='current']) .glassSection:not([data-appearance='dark']) .stage {
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--color-white) 30%, transparent), transparent 24%),
-    linear-gradient(145deg, transparent 42%,
-      color-mix(in srgb, var(--flow-from) 12%, transparent));
-  -webkit-backdrop-filter: blur(12px) saturate(135%);
-  backdrop-filter: blur(12px) saturate(135%);
 }
 
 .glassSection[data-appearance='dark'] {
@@ -200,6 +159,8 @@
   padding: var(--space-3) var(--hero-inset) var(--space-5);
 }
 
+:global([data-wealth-variant='current']) .fund { --accent: var(--color-blue-500); }
+
 .ranges {
   display: flex;
   flex: none;
@@ -280,7 +241,7 @@
 :global([data-wealth-variant='current']) .liquidInnerEdge {
   display: inline;
   fill: none;
-  stroke: color-mix(in srgb, var(--accent) 32%, transparent);
+  stroke: color-mix(in srgb, var(--color-blue-500) 32%, transparent);
   stroke-width: 4px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
