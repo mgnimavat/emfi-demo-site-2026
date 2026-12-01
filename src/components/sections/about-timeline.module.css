@@ -62,7 +62,6 @@
 .timeline[data-static="true"] .listTitle { grid-area: title; grid-column: auto; }
 .timeline[data-static="true"] .listDescription { position: static; grid-area: desc; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; color: #c9d4e5; font-size: 16px; line-height: 1.6; }
 @media (max-height: 800px) and (min-height: 561px) {
-  .year { font-size: clamp(72px,12vh,160px); }
   .rule { margin-block: 12px; }
   .achievement { font-size: 16px; }
   .counter { margin-top: 12px; }

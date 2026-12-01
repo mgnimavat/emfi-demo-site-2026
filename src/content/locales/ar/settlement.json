@@ -731,28 +731,28 @@
     "people": [
       {
         "name": "Atif Rashid",
-        "role": "المالية والامتثال",
+        "role": "مسؤول MLRO",
         "photo": "/people/atif-rashid-5.jpg",
         "description": "يحافظ على الضوابط المالية والامتثال التنظيمي والمساءلة في جميع أعمال الشركة.",
         "inset": true
       },
       {
         "name": "Gustavo Rodrigues",
-        "role": "انضمام العملاء وإجراءات اعرف عميلك",
+        "role": "مسؤول انضمام العملاء",
         "photo": "/people/gustavo-rodrigues-6.jpg",
         "description": "يقود انضمام العملاء وإجراءات اعرف عميلك والعناية الواجبة لإرساء العلاقات المناسبة.",
         "inset": true
       },
       {
         "name": "Shamroz Bashir",
-        "role": "المخاطر والتقارير",
+        "role": "مسؤول تقارير المخاطر",
         "photo": "/people/shamroz-bashir-10.jpg",
         "description": "يشرف على المخاطر والتعرضات والضوابط لدعم اتخاذ قرارات مستنيرة.",
         "inset": true
       },
       {
         "name": "Joe Denney",
-        "role": "الامتثال",
+        "role": "الامتثال، المملكة المتحدة",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
         "description": "يتمتع بخبرة 20 عامًا في مجال الامتثال، منها أكثر من تسع سنوات لدى الجهة التنظيمية في المملكة المتحدة (FSA/FCA)، عمل خلالها مع مديرين ومستشارين ومتداولين وأمناء حفظ."

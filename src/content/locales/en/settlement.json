@@ -731,28 +731,28 @@
     "people": [
       {
         "name": "Atif Rashid",
-        "role": "Finance & Compliance",
+        "role": "MLRO Officer",
         "photo": "/people/atif-rashid-5.jpg",
         "description": "Maintains financial controls, regulatory compliance and accountability across the business.",
         "inset": true
       },
       {
         "name": "Gustavo Rodrigues",
-        "role": "Onboarding & KYC",
+        "role": "Onboarding Officer",
         "photo": "/people/gustavo-rodrigues-6.jpg",
         "description": "Leads client onboarding, KYC and due diligence to establish the right relationships.",
         "inset": true
       },
       {
         "name": "Shamroz Bashir",
-        "role": "Risk & Reporting",
+        "role": "Risk Reporting Officer",
         "photo": "/people/shamroz-bashir-10.jpg",
         "description": "Oversees risk, exposures and controls to support informed decision-making.",
         "inset": true
       },
       {
         "name": "Joe Denney",
-        "role": "Compliance",
+        "role": "Compliance, UK",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
         "description": "Brings 20 years’ compliance experience, including over nine years at the UK regulator (FSA/FCA), working with managers, advisers, traders and custodians."

@@ -731,28 +731,28 @@
     "people": [
       {
         "name": "Atif Rashid",
-        "role": "Finanzas y cumplimiento",
+        "role": "Oficial MLRO",
         "photo": "/people/atif-rashid-5.jpg",
         "description": "Mantiene los controles financieros, el cumplimiento normativo y la responsabilidad en toda la empresa.",
         "inset": true
       },
       {
         "name": "Gustavo Rodrigues",
-        "role": "Incorporación y KYC",
+        "role": "Oficial de incorporación",
         "photo": "/people/gustavo-rodrigues-6.jpg",
         "description": "Dirige la incorporación de clientes, el proceso KYC y la diligencia debida para establecer las relaciones adecuadas.",
         "inset": true
       },
       {
         "name": "Shamroz Bashir",
-        "role": "Riesgo e informes",
+        "role": "Oficial de informes de riesgo",
         "photo": "/people/shamroz-bashir-10.jpg",
         "description": "Supervisa los riesgos, las exposiciones y los controles para facilitar decisiones informadas.",
         "inset": true
       },
       {
         "name": "Joe Denney",
-        "role": "Cumplimiento",
+        "role": "Cumplimiento, Reino Unido",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
         "description": "Aporta 20 años de experiencia en cumplimiento normativo, incluidos más de nueve años en el regulador británico (FSA/FCA), trabajando con gestores, asesores, operadores y custodios."
