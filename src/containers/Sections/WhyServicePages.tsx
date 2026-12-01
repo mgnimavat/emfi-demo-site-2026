@@ -15,9 +15,15 @@ import { ResponsiveSection } from '@/components/home/emfi-sections/responsive-se
 import homeSections from '@/components/home/emfi-sections/sections.module.css';
 import { WhySplitFrame } from '@/components/home/emfi-sections/why-flow';
 import '@/app/home.css';
-import { RelationshipCarousel } from './RelationshipCarousel';
 import { TeaserCarousel, TeaserControls, TeaserTrack } from './TeaserCarousel';
-import { HeroDependableAnimation, HeroDirectAnimation, HeroResponsiveAnimation } from './HeroDirectAnimation';
+import {
+  HeroDependableAnimation,
+  HeroDependableAnimationV1,
+  HeroDirectAnimation,
+  HeroDirectAnimationV1,
+  HeroResponsiveAnimation,
+  HeroResponsiveAnimationV1,
+} from './HeroDirectAnimation';
 import styles from './WhyServicePages.module.css';
 
 type Intro = { titleLines: string[]; lead?: string; body?: string; callout?: string; note?: string };
@@ -83,14 +89,20 @@ const relationshipHrefs: Readonly<Partial<Record<string, string>>> = {
   GlobalCapital: 'https://www.globalcapital.com',
   Zignox: 'https://app.zignox.com/investment-banks/emfi',
 };
-const WhyHero = ({ headline, prefix, words, spacedLines, children }: {
+const WhyHero = ({ headline, prefix, words, spacedLines, atmosphere, children }: {
   headline: string;
   prefix: string;
   words: readonly string[];
   spacedLines?: boolean;
+  /** Same top-left / bottom-right light-blue wash as `/home-6`. */
+  atmosphere?: boolean;
   children: ReactNode;
 }) => (
-  <section className={`${hero.hero} ${styles.hero}`} aria-labelledby="why-page-heading">
+  <section
+    className={`${hero.hero} ${styles.hero}`}
+    data-atmosphere={atmosphere ? 'corners' : undefined}
+    aria-labelledby="why-page-heading"
+  >
     <div className={hero.container}>
       <div className={hero.heroGrid}>
         <ExecutionReveal className={hero.heroCopy}>
@@ -398,34 +410,26 @@ const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
   );
 };
 
-const RelationshipCarouselProviders = ({ items }: { items: readonly Detail[] }) => {
-  const entries = items
-    .filter(({ title }) => visibleRelationshipTitles.has(title))
-    .map(({ title, body }) => ({
-      name: title,
-      body: body || undefined,
-      href: relationshipHrefs[title],
-      logo: relationshipLogos[title],
-    }));
-
-  return (
-    <ExecutionReveal className={styles.relationshipProviders}>
-      <RelationshipCarousel items={entries} />
-    </ExecutionReveal>
-  );
-};
-
 const directBenefitIcons = [
   <Layers key="overlap" size={22} strokeWidth={1.6} />,
   <Workflow key="complexity" size={22} strokeWidth={1.6} />,
   <ShieldCheck key="exposure" size={22} strokeWidth={1.6} />,
 ];
 
-export const DirectContentPage = ({ copy, heroCopy, locale }: {
+export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['direct']; heroCopy: Pick<DirectCopy, 'headline' | 'heroTitle'>; locale: Locale;
+  /** `v1` is the review page with its own hero animation and a fixed "infrastructure" tagline. */
+  variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="direct">
-    <WhyHero headline={heroCopy.headline} {...heroCopy.heroTitle}><HeroDirectAnimation /></WhyHero>
+    <WhyHero
+      headline={heroCopy.headline}
+      {...heroCopy.heroTitle}
+      words={variant === 'v1' ? [heroCopy.heroTitle.words[1]] : heroCopy.heroTitle.words}
+      atmosphere={variant === 'v1'}
+    >
+      {variant === 'v1' ? <HeroDirectAnimationV1 /> : <HeroDirectAnimation />}
+    </WhyHero>
     <ContentBand
       id="direct-benefits"
       copy={copy.benefits}
@@ -484,12 +488,20 @@ const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
   </ExecutionReveal>
 );
 
-export const ResponsiveContentPage = ({ copy, heroCopy }: {
+export const ResponsiveContentPage = ({ copy, heroCopy, variant }: {
   copy: WhyPageCopy['responsive']; heroCopy: Pick<ResponsiveCopy, 'headline' | 'fixed' | 'phrases'>;
+  /** `v1` is the review page with the wave hero ending on a processor. */
+  variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="responsive">
-    <WhyHero headline={heroCopy.headline} prefix={heroCopy.fixed} words={heroCopy.phrases} spacedLines>
-      <HeroResponsiveAnimation />
+    <WhyHero
+      headline={heroCopy.headline}
+      prefix={heroCopy.fixed}
+      words={variant === 'v1' ? ['the people.'] : heroCopy.phrases}
+      spacedLines
+      atmosphere={variant === 'v1'}
+    >
+      {variant === 'v1' ? <HeroResponsiveAnimationV1 /> : <HeroResponsiveAnimation />}
     </WhyHero>
     <div id="workstation" className={`home-page ${homeSections.chapter}`}>
       <div className={homeSections.whySplit} data-why-split>
@@ -535,12 +547,18 @@ export const ResponsiveContentPage = ({ copy, heroCopy }: {
 
 export const DependableContentPage = ({ copy, heroCopy, variant }: {
   copy: WhyPageCopy['dependable']; heroCopy: Pick<DependableCopy, 'headline' | 'fixed' | 'phrases'>;
-  /** `v1` shows the Regulated / Audited / Connected logos in a carousel. */
+  /** `v1` is the review page: wave hero ending on a shield, static accountability tagline. */
   variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="dependable">
-    <WhyHero headline={heroCopy.headline} prefix={heroCopy.fixed} words={heroCopy.phrases} spacedLines>
-      <HeroDependableAnimation />
+    <WhyHero
+      headline={heroCopy.headline}
+      prefix={heroCopy.fixed}
+      words={variant === 'v1' ? ['accountability.'] : heroCopy.phrases}
+      spacedLines
+      atmosphere={variant === 'v1'}
+    >
+      {variant === 'v1' ? <HeroDependableAnimationV1 /> : <HeroDependableAnimation />}
     </WhyHero>
     <TeaserCarousel items={copy.assets.items}>
       <ContentBand
@@ -552,11 +570,8 @@ export const DependableContentPage = ({ copy, heroCopy, variant }: {
         <TeaserTrack label={copy.assets.titleLines.join(' ')} />
       </ContentBand>
     </TeaserCarousel>
-    <ContentBand id="regulation" copy={copy.relationships} tone="white"
-      variant={variant === 'v1' ? 'carousel' : undefined}>
-      {variant === 'v1'
-        ? <RelationshipCarouselProviders items={copy.relationships.items} />
-        : <RelationshipProviders items={copy.relationships.items} />}
+    <ContentBand id="regulation" copy={copy.relationships} tone="white">
+      <RelationshipProviders items={copy.relationships.items} />
     </ContentBand>
     <ContentBand
       id="fees"

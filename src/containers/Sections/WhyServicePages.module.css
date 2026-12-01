@@ -9,6 +9,24 @@
 .page .hero {
   background: var(--bg-page);
 }
+/* Same corner wash as /home-6, but without the full-width bottom tint so heroes
+   don't blend into the soft blue band below. */
+.page .hero[data-atmosphere='corners'] {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 100% 100%,
+      color-mix(in srgb, var(--color-blue-100) 18%, var(--color-blue-25)) 0%,
+      color-mix(in srgb, var(--color-blue-50) 40%, transparent) 38%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 58% 52% at 0% 0%,
+      color-mix(in srgb, var(--color-blue-100) 32%, var(--color-blue-25)) 0%,
+      color-mix(in srgb, var(--color-blue-25) 70%, transparent) 42%,
+      transparent 72%
+    ),
+    var(--color-white);
+}
 .heroVisual { min-width: 0; }
 .contentBand {
   box-sizing: border-box;

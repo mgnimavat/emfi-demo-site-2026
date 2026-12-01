@@ -27,3 +27,10 @@
 
   .still { opacity: 1; }
 }
+
+.waveMark { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .waveLine { display: none; }
+  .waveMark { display: block; }
+}

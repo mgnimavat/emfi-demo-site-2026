@@ -18,9 +18,18 @@ const isWhyPage = (value: string): value is WhyPage => Object.hasOwn(whyPages, v
 export const whySlugs = Object.keys(whyPages).flatMap((page) => [page, `${page}-old`]);
 
 export const resolveWhyPage = (slug: string) => {
+  if (slug === 'direct-access-v1') {
+    return { page: 'direct-access' as WhyPage, archived: false, variant: 'v1' as const };
+  }
+  if (slug === 'responsive-technology-v1') {
+    return { page: 'responsive-technology' as WhyPage, archived: false, variant: 'v1' as const };
+  }
+  if (slug === 'dependable-operations-v1') {
+    return { page: 'dependable-operations' as WhyPage, archived: false, variant: 'v1' as const };
+  }
   const archived = slug.endsWith('-old');
   const page = archived ? slug.slice(0, -'-old'.length) : slug;
-  return isWhyPage(page) ? { page, archived } : null;
+  return isWhyPage(page) ? { page, archived, variant: undefined } : null;
 };
 
 export const getWhyPageMetadata = (page: WhyPage, locale: Locale = 'en', archived = false) => {
@@ -32,7 +41,7 @@ export const LocalizedWhyPageSection = ({ page, locale = 'en', archived = false,
   page: WhyPage;
   locale?: Locale;
   archived?: boolean;
-  /** Review variant of the Dependable page (logo carousel). */
+  /** Review variant of the Dependable page (wave shield hero). */
   variant?: 'v1';
 }) => {
   const previous = marketingDictionaries[locale];
@@ -42,11 +51,11 @@ export const LocalizedWhyPageSection = ({ page, locale = 'en', archived = false,
       <div data-why-page={page} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={styles.page}>
         {page === 'direct-access' ? (
           archived ? <DirectAccessPageSection copy={previous.direct} /> : (
-            <DirectContentPage copy={current.direct} heroCopy={previous.direct} locale={locale} />
+            <DirectContentPage copy={current.direct} heroCopy={previous.direct} locale={locale} variant={variant} />
           )
         ) : page === 'responsive-technology' ? (
           archived ? <ResponsiveTechnologyPageSection copy={previous.responsive} /> : (
-            <ResponsiveContentPage copy={current.responsive} heroCopy={previous.responsive} />
+            <ResponsiveContentPage copy={current.responsive} heroCopy={previous.responsive} variant={variant} />
           )
         ) : archived ? <DependableOperationsPageSection copy={previous.dependable} /> : (
           <DependableContentPage copy={current.dependable} heroCopy={previous.dependable} variant={variant} />

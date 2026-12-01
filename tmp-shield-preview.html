@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Shield preview</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f0f0f0; font: 14px system-ui; }
+      .row { display: flex; gap: 32px; align-items: end; }
+      figure { margin: 0; text-align: center; }
+      svg { display: block; background: #fff; border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <figure>
+        <svg viewBox="0 0 600 600" width="360" height="360">
+          <!-- Reference-like crest: shallow top dip, corner peaks, pointed base -->
+          <g transform="translate(300 300) scale(0.55) translate(-382 -375)" fill="none" stroke="#071932" stroke-width="80" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M382 178L265 152H205C165 152 150 190 150 245V325C150 425 250 515 382 600C514 515 614 425 614 325V245C614 190 599 152 559 152H499L382 178" />
+            <path d="M250 330L355 485L590 195" />
+          </g>
+        </svg>
+        <figcaption>candidate A</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 600 600" width="360" height="360">
+          <g transform="translate(300 300) scale(0.55) translate(-382 -375)" fill="none" stroke="#071932" stroke-width="80" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M382 172L275 148H215C170 148 155 185 155 240V310C155 415 255 515 382 598C509 515 609 415 609 310V240C609 185 594 148 549 148H489L382 172" />
+            <path d="M248 328L352 488L582 205" />
+          </g>
+        </svg>
+        <figcaption>candidate B</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

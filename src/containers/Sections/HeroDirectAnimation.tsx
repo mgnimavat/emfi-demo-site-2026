@@ -194,19 +194,27 @@ const HeroStrokeAnimation = ({ motion }: { motion: StrokeMotion }) => {
   );
 };
 
+const directMotion: StrokeMotion = {
+  cycle: directCycle,
+  viewBox: directViewBox,
+  markPath: directMarkPath,
+  stillTransform: directStillTransform,
+  keyTimes: directKeyTimes,
+  frames: directThreadFrames,
+  widths: directThreadWidth,
+  strokeWidth: 81,
+  label: 'The EMFI mark unfolds as one wrapping line into a forward arrow',
+};
+
 export const HeroDirectAnimation = () => (
-  <HeroStrokeAnimation motion={{
-    cycle: directCycle,
-    viewBox: directViewBox,
-    markPath: directMarkPath,
-    stillTransform: directStillTransform,
-    keyTimes: directKeyTimes,
-    frames: directThreadFrames,
-    widths: directThreadWidth,
-    strokeWidth: 81,
-    label: 'The EMFI mark unfolds as one wrapping line into a forward arrow',
-  }} />
+  <HeroStrokeAnimation motion={directMotion} />
 );
+
+export {
+  HeroDirectWaveAnimation as HeroDirectAnimationV1,
+  HeroResponsiveWaveAnimation as HeroResponsiveAnimationV1,
+  HeroDependableWaveAnimation as HeroDependableAnimationV1,
+} from './HeroDirectWaveAnimation';
 
 export const HeroResponsiveAnimation = () => (
   <HeroStrokeAnimation motion={{

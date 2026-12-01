@@ -34,6 +34,7 @@ const HeroTagline = ({ prefix, words, className }: {
   className?: string;
 }) => {
   const reduced = useSyncExternalStore(subscribeToMotion, getReducedMotion, getServerMotion);
+  const still = reduced || words.length < 2;
   const [frame, setFrame] = useState<Frame>({
     index: 0,
     chars: words[0].length,
@@ -42,7 +43,7 @@ const HeroTagline = ({ prefix, words, className }: {
   const word = words[frame.index];
 
   useEffect(() => {
-    if (reduced) return;
+    if (still) return;
 
     const delay =
       frame.phase === 'initial'
@@ -68,7 +69,7 @@ const HeroTagline = ({ prefix, words, className }: {
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [frame, reduced, word.length, words.length]);
+  }, [frame, still, word.length, words.length]);
 
   return (
     <p className={`${styles.strapline} ${className ?? ''}`}>
@@ -80,8 +81,8 @@ const HeroTagline = ({ prefix, words, className }: {
       ))}
       <span className={styles.typed} aria-hidden="true">
         {prefix}{' '}<span className={styles.typedWord}>
-          <span data-execution-hero-word>{reduced ? words[0] : word.slice(0, frame.chars)}</span>
-          {!reduced ? <span className={styles.cursor} /> : null}
+          <span data-execution-hero-word>{still ? words[0] : word.slice(0, frame.chars)}</span>
+          {!still ? <span className={styles.cursor} /> : null}
         </span>
       </span>
     </p>
