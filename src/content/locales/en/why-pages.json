@@ -84,7 +84,8 @@
         "Account size and trading activity criteria",
         "Supported instruments and trading venues",
         "Operational, credit and risk controls"
-      ]
+      ],
+      "action": "Discuss your requirement"
     }
   },
   "responsive": {
@@ -154,10 +155,22 @@
         "Not Everything",
         "Fits a Dropdown."
       ],
-      "lead": "Markets are not always standard. Client requirements are not always standard either.",
-      "body": "A particular security, a cross-depository settlement route, a specific account structure or a time-sensitive instruction can require more than a standard workflow. EMFI starts by understanding the requirement, then assesses the available infrastructure, permissions, counterparties and operational constraints. Where a workable route exists, our people coordinate the details with you and the relevant providers.",
-      "callout": "Technology handles repeatable steps. Experienced people deal with exceptions, judgement and follow-through.",
-      "note": "Every solution remains subject to applicable regulatory permissions, client eligibility, due diligence, sanctions screening, risk controls, market rules and third-party capabilities. EMFI does not undertake activity where those requirements cannot be met."
+      "lead": "Technology handles the repeatable steps. Experienced people handle exceptions, judgement and follow-through.",
+      "items": [
+        {
+          "title": "Understand",
+          "body": "A particular security, a cross-depository route, an account structure or a time-sensitive instruction."
+        },
+        {
+          "title": "Assess",
+          "body": "Infrastructure, permissions, counterparties and operational constraints."
+        },
+        {
+          "title": "Coordinate",
+          "body": "Where a workable route exists, our people align the details with you and the providers."
+        }
+      ],
+      "action": "Discuss your requirement"
     }
   },
   "dependable": {
@@ -258,7 +271,7 @@
       ],
       "lead": "A fee schedule should make the economics of the relationship understandable before you transact.",
       "body": "EMFI’s commercial arrangements can include custody fees, monthly minimums, execution and ticket charges, account or service fees and third-party infrastructure costs. The applicable schedule should identify the charging basis, relevant thresholds, currency, minimums and any pass-through items so you can understand what you are paying and why.",
-      "action": "Contact",
+      "action": "Discuss your requirement",
       "items": [
         {
           "title": "Custody",

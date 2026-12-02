@@ -1264,6 +1264,8 @@ a.provider:focus-visible {
   .teaserTrack[data-animate] { transition: none; }
 }
 .contentBand[id='direct-benefits'] .action,
+.contentBand[id='dma'] .action,
+.contentBand[id='specialist'] .action,
 .page[data-pillar='dependable'] .contentBand:is([id='client-assets'], [id='fees']) .action {
   justify-self: start;
   width: fit-content;
@@ -1271,10 +1273,14 @@ a.provider:focus-visible {
   margin-block-start: var(--space-2);
 }
 .contentBand[id='direct-benefits'] .action :global(.emfi-circle-btn),
+.contentBand[id='dma'] .action :global(.emfi-circle-btn),
+.contentBand[id='specialist'] .action :global(.emfi-circle-btn),
 .page[data-pillar='dependable'] .contentBand:is([id='client-assets'], [id='fees']) .action :global(.emfi-circle-btn) {
   font-size: 16px;
 }
 .contentBand[id='direct-benefits'] .action :global(.emfi-circle-btn-mark),
+.contentBand[id='dma'] .action :global(.emfi-circle-btn-mark),
+.contentBand[id='specialist'] .action :global(.emfi-circle-btn-mark),
 .page[data-pillar='dependable'] .contentBand:is([id='client-assets'], [id='fees']) .action :global(.emfi-circle-btn-mark) {
   border-color: rgb(7 24 50 / 32%);
 }
@@ -1432,9 +1438,17 @@ a.provider:focus-visible {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
     gap: clamp(40px, 5.5vw, 88px);
   }
-  .contentBand[id='specialist'][data-layout='product'] .bandContainer {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: clamp(32px, 5vw, 80px);
+  .page[data-pillar='responsive'] .contentBand[id='specialist'][data-layout='product'] .bandContainer {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  .page[data-pillar='responsive'] .contentBand[id='specialist'] .bandIntro {
+    margin-bottom: 0;
+  }
+  .page[data-pillar='responsive'] .contentBand[id='specialist'] .details[data-layout='benefits'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
   .page[data-pillar='responsive'] .contentBand:is([id='workstation'], [id='dashboard'], [id='mobile']) {
     overflow: visible;

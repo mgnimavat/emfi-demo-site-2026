@@ -85,7 +85,8 @@
         "Criterios de tamaño de cuenta y actividad de negociación",
         "Instrumentos y centros de negociación admitidos",
         "Controles operativos, de crédito y de riesgo"
-      ]
+      ],
+      "action": "Comente su necesidad"
     }
   },
   "responsive": {
@@ -155,10 +156,22 @@
         "No todo cabe",
         "en un menú."
       ],
-      "lead": "Los mercados y las necesidades de los clientes no siempre siguen un proceso estándar.",
-      "body": "Un valor concreto, una ruta de liquidación entre depositarios, una estructura de cuenta específica o una instrucción urgente pueden requerir más que un flujo estándar. EMFI comienza por entender la necesidad y luego evalúa la infraestructura disponible, los permisos, las contrapartes y las restricciones operativas. Si existe una vía viable, nuestro equipo coordina los detalles con usted y los proveedores correspondientes.",
-      "callout": "La tecnología se ocupa de las tareas repetibles. Los especialistas aportan criterio, gestionan las excepciones y hacen el seguimiento.",
-      "note": "Cada solución está sujeta a los permisos regulatorios aplicables, la elegibilidad, la diligencia debida, la revisión de sanciones, los controles de riesgo, las normas de mercado y las capacidades de terceros. EMFI no emprende actividades que no cumplan estos requisitos."
+      "lead": "La tecnología se ocupa de los pasos repetibles. Personas con experiencia gestionan excepciones, criterio y seguimiento.",
+      "items": [
+        {
+          "title": "Entender",
+          "body": "Un valor concreto, una ruta entre depositarios, una estructura de cuenta o una instrucción urgente."
+        },
+        {
+          "title": "Evaluar",
+          "body": "Infraestructura, permisos, contrapartes y restricciones operativas."
+        },
+        {
+          "title": "Coordinar",
+          "body": "Cuando existe una vía viable, nuestro equipo alinea los detalles con usted y los proveedores."
+        }
+      ],
+      "action": "Comente su necesidad"
     }
   },
   "dependable": {
@@ -259,7 +272,7 @@
       ],
       "lead": "El cuadro de comisiones debe permitirle entender el coste de la relación antes de operar.",
       "body": "Los acuerdos comerciales de EMFI pueden incluir comisiones de custodia, mínimos mensuales, cargos de ejecución y por operación, cargos por cuenta o servicio y costes de infraestructura de terceros. El cuadro aplicable debe identificar la base de cálculo, los umbrales, la moneda, los mínimos y los costes repercutidos.",
-      "action": "Contacto",
+      "action": "Comente su necesidad",
       "items": [
         {
           "title": "Custodia",

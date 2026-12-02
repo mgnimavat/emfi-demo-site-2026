@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowUpRight, Check, Layers, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowUpRight, Check, Layers, Search, ShieldCheck, Unlock, Users, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ExecutionHeroTitle } from '@/components/sections/execution/hero-title';
 import { ExecutionReveal } from '@/components/sections/execution/reveal';
@@ -416,6 +416,12 @@ const directBenefitIcons = [
   <ShieldCheck key="exposure" size={22} strokeWidth={1.6} />,
 ];
 
+const specialistStepIcons = [
+  <Search key="understand" size={22} strokeWidth={1.6} />,
+  <Unlock key="assess" size={22} strokeWidth={1.6} />,
+  <Users key="coordinate" size={22} strokeWidth={1.6} />,
+];
+
 export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['direct']; heroCopy: Pick<DirectCopy, 'headline' | 'heroTitle'>; locale: Locale;
   /** `v1` is the review page with its own hero animation and a fixed "infrastructure" tagline. */
@@ -455,6 +461,11 @@ export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
         lead: copy.execution.lead,
       }}
       tone="soft"
+      action={(
+        <Button href={localizeHref('/contact', locale)} variant="circle">
+          {copy.execution.action}
+        </Button>
+      )}
     >
       <div className={styles.conditions}>
         <h3>{copy.execution.conditionsTitle}</h3>
@@ -488,8 +499,9 @@ const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
   </ExecutionReveal>
 );
 
-export const ResponsiveContentPage = ({ copy, heroCopy, variant }: {
+export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['responsive']; heroCopy: Pick<ResponsiveCopy, 'headline' | 'fixed' | 'phrases'>;
+  locale: Locale;
   /** `v1` is the review page with the wave hero ending on a processor. */
   variant?: 'v1';
 }) => (
@@ -542,11 +554,28 @@ export const ResponsiveContentPage = ({ copy, heroCopy, variant }: {
     <ContentBand id="partners" copy={copy.partners} tone="white">
       <TechnologyPartners items={copy.partners.items} />
     </ContentBand>
+    <ContentBand
+      id="specialist"
+      layout="product"
+      tone="white"
+      copy={{
+        titleLines: copy.specialist.titleLines,
+        lead: copy.specialist.lead,
+      }}
+      action={(
+        <Button href={localizeHref('/contact', locale)} variant="circle">
+          {copy.specialist.action}
+        </Button>
+      )}
+    >
+      <Details items={copy.specialist.items} layout="benefits" icons={specialistStepIcons} />
+    </ContentBand>
   </div>
 );
 
-export const DependableContentPage = ({ copy, heroCopy, variant }: {
+export const DependableContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['dependable']; heroCopy: Pick<DependableCopy, 'headline' | 'fixed' | 'phrases'>;
+  locale: Locale;
   /** `v1` is the review page: wave hero ending on a shield, static accountability tagline. */
   variant?: 'v1';
 }) => (
@@ -577,6 +606,11 @@ export const DependableContentPage = ({ copy, heroCopy, variant }: {
       id="fees"
       copy={{ titleLines: copy.fees.titleLines, lead: copy.fees.lead }}
       tone="soft"
+      action={(
+        <Button href={localizeHref('/contact', locale)} variant="circle">
+          {copy.fees.action}
+        </Button>
+      )}
     >
       <Details items={copy.fees.items} layout="benefits" />
     </ContentBand>

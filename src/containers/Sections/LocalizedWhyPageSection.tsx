@@ -55,10 +55,10 @@ export const LocalizedWhyPageSection = ({ page, locale = 'en', archived = false,
           )
         ) : page === 'responsive-technology' ? (
           archived ? <ResponsiveTechnologyPageSection copy={previous.responsive} /> : (
-            <ResponsiveContentPage copy={current.responsive} heroCopy={previous.responsive} variant={variant} />
+            <ResponsiveContentPage copy={current.responsive} heroCopy={previous.responsive} locale={locale} variant={variant} />
           )
         ) : archived ? <DependableOperationsPageSection copy={previous.dependable} /> : (
-          <DependableContentPage copy={current.dependable} heroCopy={previous.dependable} variant={variant} />
+          <DependableContentPage copy={current.dependable} heroCopy={previous.dependable} locale={locale} variant={variant} />
         )}
       </div>
     </ServiceLocaleProvider>
