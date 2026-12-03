@@ -4,13 +4,14 @@ import styles from "./person-card.module.css";
 
 const placeholderPhoto = "/people/placeholder-draw-sky.jpg";
 
-export const PersonCard = ({ person, boardLabel = dictionaries.en.about.boardLabel }: { person: Omit<AboutCopy["people"][number], 'description'> & { description?: string }; boardLabel?: string }) => {
+export const PersonCard = ({ person, boardLabel = dictionaries.en.about.boardLabel }: { person: Omit<AboutCopy["people"][number], 'description'> & { description?: string; qualification?: string }; boardLabel?: string }) => {
   const headingId = `person-${person.name.toLowerCase().replace(/\s+/g, "-")}`;
   const isBoard = "board" in person && person.board;
   const inset = "inset" in person && person.inset;
   const raised = "raised" in person && person.raised;
   const photo = "photo" in person && person.photo ? person.photo : placeholderPhoto;
   const label = "label" in person && person.label ? person.label : isBoard ? boardLabel : null;
+  const qualification = "qualification" in person && person.qualification ? person.qualification : null;
 
   return (
     <article className={[styles.card, isBoard && styles.boardCard, inset && styles.inset, raised && styles.raised].filter(Boolean).join(" ")} aria-labelledby={headingId} aria-describedby={person.description ? `${headingId}-details` : undefined} tabIndex={0}>
@@ -25,7 +26,10 @@ export const PersonCard = ({ person, boardLabel = dictionaries.en.about.boardLab
         />
       </div>
       <div className={styles.body}>
-        <h3 id={headingId} className={styles.name}>{person.name}</h3>
+        <h3 id={headingId} className={styles.name}>
+          {person.name}
+          {qualification ? <span className={styles.qualification}>{qualification}</span> : null}
+        </h3>
         <p className={styles.role}>{person.role}</p>
         <div className={styles.details}>
           <div className={styles.detailsInner}>

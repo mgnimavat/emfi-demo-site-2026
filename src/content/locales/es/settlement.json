@@ -731,7 +731,8 @@
     "people": [
       {
         "name": "Atif Rashid",
-        "role": "Oficial MLRO",
+        "role": "Finanzas y Oficial MLRO",
+        "qualification": "FCCA, Chartered MCSI",
         "photo": "/people/atif-rashid-5.jpg",
         "description": "Mantiene los controles financieros, el cumplimiento normativo y la responsabilidad en toda la empresa.",
         "inset": true
@@ -739,6 +740,7 @@
       {
         "name": "Gustavo Rodrigues",
         "role": "Oficial de incorporación",
+        "qualification": "CISI Level 3, CISI Affiliate",
         "photo": "/people/gustavo-rodrigues-6.jpg",
         "description": "Dirige la incorporación de clientes, el proceso KYC y la diligencia debida para establecer las relaciones adecuadas.",
         "inset": true
@@ -746,13 +748,15 @@
       {
         "name": "Shamroz Bashir",
         "role": "Oficial de informes de riesgo",
+        "qualification": "ACCA, Chartered MCSI",
         "photo": "/people/shamroz-bashir-10.jpg",
         "description": "Supervisa los riesgos, las exposiciones y los controles para facilitar decisiones informadas.",
         "inset": true
       },
       {
         "name": "Joe Denney",
-        "role": "Cumplimiento, Reino Unido",
+        "role": "Director de Cumplimiento",
+        "qualification": "CISI Level 6, CISI Level 3",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
         "description": "Aporta 20 años de experiencia en cumplimiento normativo, incluidos más de nueve años en el regulador británico (FSA/FCA), trabajando con gestores, asesores, operadores y custodios."
@@ -760,6 +764,7 @@
       {
         "name": "Peter Timson",
         "role": "Cumplimiento, Reino Unido",
+        "qualification": "CISI Level 3",
         "photo": "/people/peter-timson-6.jpg",
         "inset": true,
         "description": "Supervisa el cumplimiento normativo y los controles en las entidades autorizadas de EMFI en el Reino Unido."
@@ -767,6 +772,7 @@
       {
         "name": "Kristian Sotiriou",
         "role": "Cumplimiento, Reino Unido",
+        "qualification": "CISI Securities & Investment",
         "photo": "/people/kristian-sotiriou-3.jpg",
         "inset": true,
         "description": "Aporta una década en servicios financieros y ocho años en funciones de cumplimiento, incluido su trabajo como consultor de cumplimiento en Kroll, asesorando a entidades anfitrionas reguladas y representantes designados."
@@ -774,6 +780,7 @@
       {
         "name": "Hitesh Bilochi",
         "role": "Cumplimiento, DIFC",
+        "qualification": "CISI Level 3, C3O",
         "photo": "/people/hitesh-bilochi-13.jpg",
         "inset": true,
         "description": "Supervisa el cumplimiento normativo del DIFC y los requisitos de la DFSA en las operaciones de EMFI en Dubái."
@@ -781,6 +788,7 @@
       {
         "name": "Hitesh Ramchandani",
         "role": "Cumplimiento, DIFC",
+        "qualification": "CISI Level 3",
         "photo": "/people/hitesh-ramchandani-1.jpg",
         "description": "Profesional de AML certificado como CAMS, con seis años de experiencia en la prevención del blanqueo de capitales.",
         "inset": true
