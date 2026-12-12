@@ -477,7 +477,7 @@ export function AccountableSection({
   );
 
   return (
-    <section id="accountable" data-screen-label="05 Dependable" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: solidLight ? "#ffffff" : light ? "transparent" : "radial-gradient(55% 60% at 0% 100%,rgba(128,152,204,.14),transparent 70%)", zIndex: light || raiseContent ? undefined : 1, color: light ? "#071832" : "#FFFFFF" }}>
+    <section id="accountable" data-screen-label="05 Dependable" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: solidLight ? "#ffffff" : light ? "transparent" : "radial-gradient(55% 60% at 0% 100%,rgba(128,152,204,.14),transparent 70%)", zIndex: light || raiseContent ? undefined : 1, color: light ? "#071932" : "#FFFFFF" }}>
       {marked && step && !split ? <WhyMarker n={step} active={active} /> : null}
       <div
         className={[light ? chapterStyles.lightCopy : "", pinned ? chapterStyles.pinStack : "", split ? chapterStyles.splitDirect : ""].filter(Boolean).join(" ") || undefined}
@@ -487,7 +487,7 @@ export function AccountableSection({
           maxWidth: split ? 1440 : 1320,
           margin: "0 auto",
           padding: split ? "0 clamp(20px, 4vw, 56px)" : sectionPad(marked, !light, pinned),
-          borderTop: pinned ? "none" : light ? "1px solid rgba(7,24,50,.08)" : "1px solid rgba(162,194,253,.16)",
+          borderTop: pinned ? "none" : light ? "1px solid rgba(7,25,50,.08)" : "1px solid rgba(162,194,253,.16)",
           ...sectionFrame(pinned, centered, cols),
           ...(split ? { alignItems: "flex-start", justifyContent: "flex-start", gap: 0 } : null),
         }}

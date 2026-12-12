@@ -63,7 +63,7 @@ export function SectionCopy({
 }) {
   const light = tone === "light";
   const centered = align === "center";
-  const titleColor = light ? "#071832" : "#FFFFFF";
+  const titleColor = light ? "#071932" : "#FFFFFF";
   const bodyColor = light ? "#24344b" : "#CBD2E8";
 
   return (

@@ -69,7 +69,7 @@ export function ResponsiveSection({
     "Technology should make the routine easier. Experienced people step in when it does not. EMFI combines both within defined regulatory and risk controls.";
 
   return (
-    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: solidLight ? "#e6effb" : light ? "transparent" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071832" : "#FFFFFF" }}>
+    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: solidLight ? "#e6effb" : light ? "transparent" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071932" : "#FFFFFF" }}>
       {marked && step && !split ? <WhyMarker n={step} active={active} /> : null}
       <div
         className={[
@@ -85,7 +85,7 @@ export function ResponsiveSection({
           maxWidth: split ? 1440 : 1320,
           margin: "0 auto",
           padding: split ? "0 clamp(20px, 4vw, 56px)" : sectionPad(marked, !light, pinned),
-          borderTop: pinned ? "none" : light ? "1px solid rgba(7,24,50,.08)" : "1px solid rgba(162,194,253,.16)",
+          borderTop: pinned ? "none" : light ? "1px solid rgba(7,25,50,.08)" : "1px solid rgba(162,194,253,.16)",
           ...sectionFrame(pinned, centered, cols),
           ...(split ? { alignItems: "flex-start", justifyContent: "flex-start", gap: 0 } : null),
         }}
@@ -119,7 +119,7 @@ export function ResponsiveSection({
                     : styles.pinStackMedia
                   : "",
             ].filter(Boolean).join(" ") || undefined}
-            style={{ minWidth: 0, width: split ? undefined : centered && !pinned ? "100%" : undefined, color: "#071832", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}
+            style={{ minWidth: 0, width: split ? undefined : centered && !pinned ? "100%" : undefined, color: "#071932", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}
           >
             {!pinned || showing || split ? (
               <ResearchExecutionHeroMockup square={floatingPhones} quietFrame={floatingPhones} trimChrome={trimChrome} appBar={appBar} home15Trade={home15Trade} views={homeSlides ? (home15Trade ? (settlementDash ? homeSettlementResponsiveSlides : homeDeskResponsiveSlides) : floatingPhones ? homeV5ResponsiveSlides : perspectivePhones ? home16ResponsiveSlides : omitSecondSlide ? home12ResponsiveSlides : home10ResponsiveSlides) : highlightSlides ? responsiveHighlightSlides : undefined} />

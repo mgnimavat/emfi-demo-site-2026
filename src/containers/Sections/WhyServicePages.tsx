@@ -24,6 +24,7 @@ import {
   HeroResponsiveAnimation,
   HeroResponsiveAnimationV1,
 } from './HeroDirectAnimation';
+import { TechnologyPartnerMark } from './TechnologyPartnerIcons';
 import styles from './WhyServicePages.module.css';
 
 type Intro = { titleLines: string[]; lead?: string; body?: string; callout?: string; note?: string };
@@ -265,7 +266,7 @@ const Details = ({ items, layout = 'cards', logos, emphasizeLead = false, icons 
             <filter id="why-logo-navy" colorInterpolationFilters="sRGB">
               <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.6378 -2.1456 -.2166 0 3" />
               <feComposite in2="SourceAlpha" operator="in" result="ink" />
-              <feFlood floodColor="var(--text-primary, #071832)" />
+              <feFlood floodColor="var(--text-primary, #071932)" />
               <feComposite in2="ink" operator="in" />
             </filter>
           </defs>
@@ -360,7 +361,7 @@ const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
           <filter id="why-relationship-navy" colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.6378 -2.1456 -.2166 0 3" />
             <feComposite in2="SourceAlpha" operator="in" result="ink" />
-            <feFlood floodColor="var(--text-primary, #071832)" />
+            <feFlood floodColor="var(--text-primary, #071932)" />
             <feComposite in2="ink" operator="in" />
           </filter>
         </defs>
@@ -491,6 +492,9 @@ const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
       {items.map((name) => (
         <li key={name}>
           <div className={styles.partnerCard}>
+            <span className={styles.partnerMark} data-mark={name}>
+              <TechnologyPartnerMark name={name} />
+            </span>
             <strong>{name}</strong>
           </div>
         </li>

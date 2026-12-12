@@ -31,7 +31,7 @@
 .phones :global(figure > div) {
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 16%),
-    0 8px 14px rgb(7 24 50 / 8%);
+    0 8px 14px rgb(7 25 50 / 8%);
 }
 
 @media (min-width: 900px) {

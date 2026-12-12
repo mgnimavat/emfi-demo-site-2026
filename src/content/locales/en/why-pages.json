@@ -38,7 +38,7 @@
         },
         {
           "title": "Euroclear",
-          "body": "Securities Settlement Infrastructure"
+          "body": "Securities Settlement"
         },
         {
           "title": "FundSettle",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Allfunds",
-          "body": "Fund Distribution, Dealing and Technology"
+          "body": "Fund Distribution"
         }
       ]
     },
@@ -141,13 +141,13 @@
       "lead": "Our partners help scale our platform architecture and expand our creative potential. We’re early adopters of emerging technologies.",
       "items": [
         ".NET Core",
-        "Python",
-        "Node.js",
-        "React",
         "PHP",
         "Laravel",
+        "WebSocket",
+        "Node.js",
         "NestJS",
-        "WebSocket"
+        "React",
+        "Python"
       ]
     },
     "specialist": {

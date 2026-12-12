@@ -1,4 +1,4 @@
-.page { --ink: #071832; --navy: #071932; --glyph: #001a34; --body: #24344b; color: var(--ink); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #071932; }
+.page { --ink: #071932; --navy: #071932; --glyph: #071932; --body: #24344b; color: var(--ink); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #071932; }
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .page h1, .page h2, .page h3 { font-family: inherit; font-weight: 800; }
@@ -20,7 +20,7 @@
   padding-bottom: var(--home-12-header-h, 77.36px);
   background:
     radial-gradient(60% 120% at 50% 0%, rgb(162 194 253 / 16%), transparent 70%),
-    #071832 !important;
+    #071932 !important;
 }
 .fullHero :global(#expect) > div:first-child {
   width: 100%;
@@ -29,7 +29,7 @@
 }
 .page :global(#accountable) {
   background: #ffffff !important;
-  color: #071832;
+  color: #071932;
 }
 .page :global(#expect) > div:first-child > p:first-of-type { display: none; }
 .page :global(#expect)::after {

@@ -135,7 +135,7 @@
 
 .kicker {
   margin: 0;
-  color: #071832;
+  color: #071932;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
@@ -203,7 +203,7 @@
   pointer-events: auto;
 }
 
-.contacts a:hover { color: #071832; }
+.contacts a:hover { color: #071932; }
 
 .contacts a:focus-visible {
   outline: 2px solid var(--action-focus);

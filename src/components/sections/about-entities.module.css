@@ -125,7 +125,7 @@
   isolation: isolate;
   background: #071932;
   border: 0;
-  box-shadow: 0 28px 58px -30px rgb(7 24 50 / 70%);
+  box-shadow: 0 28px 58px -30px rgb(7 25 50 / 70%);
 }
 
 .holdingGlow {
@@ -133,7 +133,7 @@
 }
 
 .holding:hover {
-  box-shadow: 0 34px 64px -28px rgb(7 24 50 / 74%);
+  box-shadow: 0 34px 64px -28px rgb(7 25 50 / 74%);
 }
 
 .children {
@@ -159,7 +159,7 @@
   border: 1px solid rgb(176 193 216 / 42%);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 95%) inset,
-    0 16px 36px -28px rgb(7 24 50 / 32%);
+    0 16px 36px -28px rgb(7 25 50 / 32%);
 }
 
 .childTop {
@@ -173,7 +173,7 @@
   border-color: rgb(122 156 195 / 58%);
   box-shadow:
     0 1px 0 #fff inset,
-    0 24px 48px -26px rgb(7 24 50 / 40%);
+    0 24px 48px -26px rgb(7 25 50 / 40%);
 }
 
 .badge {
@@ -243,7 +243,7 @@
 .meta {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid rgb(7 24 50 / 8%);
+  border-top: 1px solid rgb(7 25 50 / 8%);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .08em;

@@ -52,9 +52,9 @@ export function ResponsiveSection({
   const reduceMotion = useReducedMotion();
   const home17Mockup = trimChrome || appBar || home15Trade;
   return (
-    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: pinned && light && !reduceMotion ? "transparent" : light ? "#e6effb" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071832" : "#FFFFFF" }}>
+    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: pinned && light && !reduceMotion ? "transparent" : light ? "#e6effb" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071932" : "#FFFFFF" }}>
       {marked && step ? <WhyMarker n={step} active={active} /> : null}
-      <div className={[light ? styles.lightCopy : "", pinned ? (home17Mockup ? styles.responsivePin : styles.pinStack) : "", pinned && home17Mockup ? styles.responsiveStack : ""].filter(Boolean).join(" ") || undefined} style={{ position: "relative", zIndex: light ? 2 : undefined, maxWidth: 1320, margin: "0 auto", padding: sectionPad(marked, !light, pinned), borderTop: pinned ? "none" : light ? "1px solid rgba(7,24,50,.08)" : "1px solid rgba(162,194,253,.16)", ...sectionFrame(pinned, centered, cols) }}>
+      <div className={[light ? styles.lightCopy : "", pinned ? (home17Mockup ? styles.responsivePin : styles.pinStack) : "", pinned && home17Mockup ? styles.responsiveStack : ""].filter(Boolean).join(" ") || undefined} style={{ position: "relative", zIndex: light ? 2 : undefined, maxWidth: 1320, margin: "0 auto", padding: sectionPad(marked, !light, pinned), borderTop: pinned ? "none" : light ? "1px solid rgba(7,25,50,.08)" : "1px solid rgba(162,194,253,.16)", ...sectionFrame(pinned, centered, cols) }}>
         <div style={{ position: "relative", minWidth: home17Mockup && pinned ? "auto" : 0, width: pinned ? (home17Mockup ? "100%" : "min(100%, 560px)") : undefined, flexShrink: home17Mockup && pinned ? 0 : undefined, order: pinned || centered ? undefined : textOrder }}>
           <SectionCopy
             title="Responsive."
@@ -66,7 +66,7 @@ export function ResponsiveSection({
             align={centered || pinned ? "center" : "start"}
           />
         </div>
-        <div className={pinned ? (home17Mockup ? styles.responsivePinMedia : styles.pinStackMedia) : undefined} style={{ minWidth: 0, width: centered && !pinned ? "100%" : undefined, color: "#071832", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}>
+        <div className={pinned ? (home17Mockup ? styles.responsivePinMedia : styles.pinStackMedia) : undefined} style={{ minWidth: 0, width: centered && !pinned ? "100%" : undefined, color: "#071932", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}>
           {!pinned || showing ? (
             <ResearchExecutionHeroMockup square={floatingPhones} quietFrame={floatingPhones} trimChrome={trimChrome} appBar={appBar} home15Trade={home15Trade} views={homeSlides ? (home15Trade ? homeDeskResponsiveSlides : floatingPhones ? homeV5ResponsiveSlides : perspectivePhones ? home16ResponsiveSlides : omitSecondSlide ? home12ResponsiveSlides : home10ResponsiveSlides) : highlightSlides ? responsiveHighlightSlides : undefined} />
           ) : null}

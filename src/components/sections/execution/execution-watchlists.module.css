@@ -1,6 +1,6 @@
 .watchlists { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dce0e6; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px rgb(7 25 50 / 6%); }
 .categoryPanel { flex: 1; min-width: 0; }
-.panel { min-width: 0; min-height: 366px; overflow: hidden; background: #fff; color: #071832; }
+.panel { min-width: 0; min-height: 366px; overflow: hidden; background: #fff; color: #071932; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 12px; border-bottom: 1px solid #dce0e6; background: #eef0f2; }
 .title { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .title svg { flex: none; color: #c4cbd2; }
@@ -28,7 +28,7 @@
 .removeCell button { width: 26px; color: #80909d; }
 .removeCell button:hover { color: #dc3636; background: #feeeee; }
 .addForm { display: flex; align-items: center; gap: 6px; padding: 10px 8px; border-bottom: 1px solid #dce0e6; background: #f7f9fc; }
-.addForm select { flex: 1; width: 100%; min-width: 0; min-height: 34px; padding: 6px 8px; border: 1px solid #cdd2da; border-radius: 6px; background: #fff; color: #071832; font-family: inherit; font-size: 12px; }
+.addForm select { flex: 1; width: 100%; min-width: 0; min-height: 34px; padding: 6px 8px; border: 1px solid #cdd2da; border-radius: 6px; background: #fff; color: #071932; font-family: inherit; font-size: 12px; }
 .addConfirm { min-height: 34px; padding: 6px 12px; border: 0; border-radius: 6px; background: #071932; color: #fff; font: 600 12px/1.3 var(--font-inter),Arial,sans-serif; cursor: pointer; }
 .cancel { width: 24px; }
 .empty { padding: 28px 16px; color: #718096; text-align: center; font-size: 12px; line-height: 1.6; }

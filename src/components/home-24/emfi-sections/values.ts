@@ -92,17 +92,17 @@ export function lab(pos: string, sz: number, wrap?: boolean) {
 
 function dot(kind: string, on?: boolean, dark = true, fillOverride?: string) {
   const bd = dark ? "#B1C0E2" : "#8098CC";
-  const fill = fillOverride ?? (dark ? "#A2C2FD" : "#071832");
+  const fill = fillOverride ?? (dark ? "#A2C2FD" : "#071932");
   const edge = on && fillOverride ? fill : bd;
   const bg = dark ? "#0E2242" : "#E6EFFB";
-  if (kind === "c") return `width:18px;height:18px;border-radius:50%;background:${dark ? "#FFFFFF" : "#071832"}`;
+  if (kind === "c") return `width:18px;height:18px;border-radius:50%;background:${dark ? "#FFFFFF" : "#071932"}`;
   if (kind === "i") return `width:18px;height:18px;border-radius:4px;border:2px solid ${edge};background:${on ? fill : bg}`;
   if (kind === "r") return `width:16px;height:16px;border-radius:50%;border:2px solid #8098CC;background:${on ? "#8098CC" : bg}`;
   return `width:16px;height:16px;border-radius:50%;border:2px solid ${edge};background:${on ? fill : bg}`;
 }
 
 function swDot(sz: number, k: number, _ring: string, bump = 0) {
-  return `width:${sz}px;height:${sz}px;border-radius:50%;background:#071832;border:1px solid ${k > 0.99 ? "#8098CC" : "#3A4A66"};box-shadow:0 0 ${Math.round(sz * (0.45 * bump + 0.17 * k))}px rgba(0,201,167,.45)`;
+  return `width:${sz}px;height:${sz}px;border-radius:50%;background:#071932;border:1px solid ${k > 0.99 ? "#8098CC" : "#3A4A66"};box-shadow:0 0 ${Math.round(sz * (0.45 * bump + 0.17 * k))}px rgba(0,201,167,.45)`;
 }
 
 function node(pt: RoutePt, o: NodeOpts): RouteNode {
@@ -192,7 +192,7 @@ export function dirVals(t: number, V: boolean, routeTitles?: { conventional: str
   const pos = V ? "r" : "b";
   const ap = (i: number) => sg(t, ws(i), ws(i) + 0.02);
   const arr = (i: number) => t >= ws(i) + 0.065;
-  const labelNc = light ? "#071832" : "#FFFFFF";
+  const labelNc = light ? "#071932" : "#FFFFFF";
   const labelSub = light ? "#52647c" : "#B1C0E2";
   let tokA = P0[0];
   let trav = -1;
@@ -319,7 +319,7 @@ export function infraRouteVals(
   const rightStart = P0[1] + clear;
   const S = (a: number): RoutePt => (V ? [14, a] : [a, "calc(46% - 10px)"]);
   const pos = V ? "r" : "b";
-  const labelNc = "#071832";
+  const labelNc = "#071932";
   const labelSub = "#52647c";
   const routeGradient = `linear-gradient(${V ? "180deg" : "90deg"},#A2C2FD,#8098CC,#00C9A7)`;
   const mark = ez(sg(t, 0.08, 0.22));

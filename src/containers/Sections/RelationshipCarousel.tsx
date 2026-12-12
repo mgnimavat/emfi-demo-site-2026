@@ -121,7 +121,7 @@ export const RelationshipCarousel = ({ items }: { items: readonly RelationshipCa
           <filter id="why-relationship-navy" colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.6378 -2.1456 -.2166 0 3" />
             <feComposite in2="SourceAlpha" operator="in" result="ink" />
-            <feFlood floodColor="var(--text-primary, #071832)" />
+            <feFlood floodColor="var(--text-primary, #071932)" />
             <feComposite in2="ink" operator="in" />
           </filter>
         </defs>

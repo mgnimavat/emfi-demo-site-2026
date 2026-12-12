@@ -242,7 +242,7 @@
 }
 
 .lightCopy :global(.emfi-circle-btn-mark) {
-  border-color: rgb(7 24 50 / 32%);
+  border-color: rgb(7 25 50 / 32%);
 }
 
 .chapter h1,
@@ -331,7 +331,7 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 24px;
-  background: rgb(7 24 50 / 28%);
+  background: rgb(7 25 50 / 28%);
   box-shadow:
     0 8px 22px rgb(0 0 0 / 16%),
     inset 0 1px 0 rgb(255 255 255 / 8%);

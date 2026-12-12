@@ -1,4 +1,4 @@
-.hero { display: flex; align-items: center; min-height: calc(100dvh - 77.36px); color: #071832; background: var(--hero-page-background); }
+.hero { display: flex; align-items: center; min-height: calc(100dvh - 77.36px); color: #071932; background: var(--hero-page-background); }
 .heroLayout { display: grid; grid-template-columns: minmax(0,1fr) clamp(400px,calc(50vw - 180px),640px); align-items: center; gap: clamp(32px,4vw,64px); width: 100%; max-width: 1440px; margin: auto; padding: clamp(56px,8vh,104px) clamp(20px,4vw,56px) clamp(80px,10vh,112px); }
 .heroCopy { min-width: 0; container-type: inline-size; }
 .heroCopy h1 { margin: 0; font-size: clamp(44px,18.4cqw,132px); font-weight: 800; line-height: .94; letter-spacing: -.045em; white-space: nowrap; -webkit-text-stroke: .006em currentColor; paint-order: stroke fill; }
@@ -11,7 +11,7 @@
 .evidenceConnections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .shieldOutline { fill: rgb(231 239 250 / 16%); }
 .evidenceHub { position: absolute; top: 40%; left: 50%; display: grid; place-items: center; width: 25%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(ellipse,#f4f7fb 55%,transparent 72%); }
-.evidenceMark { width: 90%; height: 90%; color: #001a34; translate: 1% 1%; }
+.evidenceMark { width: 90%; height: 90%; color: #071932; translate: 1% 1%; }
 .oversightNodes { position: absolute; inset: 0; }
 .oversightNode { --node-delay: .45s; --node-from-x: 30cqw; --node-from-y: 11.667cqw; transform-origin: 50% 0; position: absolute; top: 28.3333%; left: 20%; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 36%; padding-top: calc(clamp(36px,8.333cqw,50px) / 2 + 14px); translate: -50% 0; color: #071932; text-align: center; text-decoration: none; }
 .oversightNode:nth-child(2) { --node-delay: .6s; --node-from-x: -30cqw; left: 80%; }

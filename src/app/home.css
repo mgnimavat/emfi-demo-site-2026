@@ -58,7 +58,7 @@
 }
 
 .home-page [data-why-split] #direct [data-route-label] strong {
-  color: #071832 !important;
+  color: #071932 !important;
 }
 
 .home-page [data-why-split] #direct [data-route-label] span,
@@ -67,7 +67,7 @@
 }
 
 .home-page [data-why-split] #direct [class*="routeTitle"] {
-  color: #071832;
+  color: #071932;
   left: 0 !important;
   padding-left: 0;
   margin-left: 0;

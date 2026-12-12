@@ -128,7 +128,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fff;
-  color: #001a34;
+  color: #071932;
   border: 1.5px solid #e4eaf2;
 }
 
@@ -283,7 +283,7 @@
   background:
     linear-gradient(#fff, #fff) padding-box,
     linear-gradient(140deg, #A2C2FD, #8098CC) border-box;
-  color: #001a34;
+  color: #071932;
 }
 
 .mobileDisc svg {

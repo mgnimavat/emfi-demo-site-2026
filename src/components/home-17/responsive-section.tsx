@@ -49,9 +49,9 @@ export function ResponsiveSection({
   const stackView = trimChrome;
 
   return (
-    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: pinned && light && !reduceMotion ? "transparent" : light ? "#e6effb" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071832" : "#FFFFFF" }}>
+    <section id="responsive" data-screen-label="04 Responsive" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: pinned && light && !reduceMotion ? "transparent" : light ? "#e6effb" : "radial-gradient(50% 60% at 100% 50%,rgba(0,201,167,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071932" : "#FFFFFF" }}>
       {marked && step ? <WhyMarker n={step} active={active} /> : null}
-      <div className={`${light ? styles.lightCopy : ""} ${pinColumns ? styles.responsivePin : ""} ${stackView ? styles.responsiveStack : ""}`.trim()} style={{ position: "relative", zIndex: light ? 2 : undefined, maxWidth: 1320, margin: "0 auto", padding: sectionPad(marked, !light, pinned), borderTop: pinned ? "none" : light ? "1px solid rgba(7,24,50,.08)" : "1px solid rgba(162,194,253,.16)", display: centered || stackView ? "flex" : "grid", flexDirection: centered || stackView ? "column" : undefined, gridTemplateColumns: stackView ? undefined : pinColumns ? (stacked ? "minmax(0, 1fr)" : "minmax(0, 1.05fr) minmax(280px, 1.1fr)") : centered ? undefined : cols, gap: stackView ? 18 : centered ? 64 : "30px clamp(30px,5vw,30px)", alignItems: stackView ? "flex-start" : "center" }}>
+      <div className={`${light ? styles.lightCopy : ""} ${pinColumns ? styles.responsivePin : ""} ${stackView ? styles.responsiveStack : ""}`.trim()} style={{ position: "relative", zIndex: light ? 2 : undefined, maxWidth: 1320, margin: "0 auto", padding: sectionPad(marked, !light, pinned), borderTop: pinned ? "none" : light ? "1px solid rgba(7,25,50,.08)" : "1px solid rgba(162,194,253,.16)", display: centered || stackView ? "flex" : "grid", flexDirection: centered || stackView ? "column" : undefined, gridTemplateColumns: stackView ? undefined : pinColumns ? (stacked ? "minmax(0, 1fr)" : "minmax(0, 1.05fr) minmax(280px, 1.1fr)") : centered ? undefined : cols, gap: stackView ? 18 : centered ? 64 : "30px clamp(30px,5vw,30px)", alignItems: stackView ? "flex-start" : "center" }}>
         <div style={{ position: "relative", minWidth: stackView ? "auto" : 0, width: stackView ? "100%" : undefined, flexShrink: stackView ? 0 : undefined, order: centered || pinColumns ? undefined : textOrder }}>
           <SectionCopy
             title="Responsive."
@@ -63,7 +63,7 @@ export function ResponsiveSection({
             align={centered ? "center" : "start"}
           />
         </div>
-        <div className={pinColumns ? styles.responsivePinMedia : undefined} style={{ minWidth: 0, width: centered ? "100%" : undefined, color: "#071832", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}>
+        <div className={pinColumns ? styles.responsivePinMedia : undefined} style={{ minWidth: 0, width: centered ? "100%" : undefined, color: "#071932", fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}>
           <ResearchExecutionHeroMockup square={floatingPhones} quietFrame={floatingPhones} trimChrome={trimChrome} appBar={appBar} home15Trade={home15Trade} views={homeSlides ? (floatingPhones ? homeV5ResponsiveSlides : perspectivePhones ? home16ResponsiveSlides : omitSecondSlide ? home12ResponsiveSlides : home10ResponsiveSlides) : highlightSlides ? responsiveHighlightSlides : undefined} />
         </div>
         {stackView ? (

@@ -53,7 +53,7 @@
 }
 
 .glassSection[data-appearance='dark'] {
-  --bg-soft: #071832;
+  --bg-soft: #071932;
   --bg-subtle: color-mix(in srgb, var(--flow-from) 13%, var(--bg-soft));
   --text-primary: var(--color-blue-25);
   --text-secondary: var(--color-blue-100);

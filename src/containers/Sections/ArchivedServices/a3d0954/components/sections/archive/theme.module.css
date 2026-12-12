@@ -1,11 +1,11 @@
 /* Archive 10 typography, surfaces and spacing, scoped to refreshed pages. */
 .page {
   --bg-page: #fff; --bg-subtle: #f4f7fb; --bg-soft: #dce8f8; --bg-inverse: #071932;
-  --text-primary: #071832; --text-secondary: #24344b; --text-muted: #585c65;
+  --text-primary: #071932; --text-secondary: #24344b; --text-muted: #585c65;
   --text-inverse-muted: #c9d4e5; --border-default: #e4eaf2; --border-strong: #b8c5d5;
-  --action-primary: #071932; --action-hover: #001a34; --action-focus: #8098cc;
+  --action-primary: #071932; --action-hover: #071932; --action-focus: #8098cc;
   --radius-card: 20px; --radius-surface: 20px;
-  font-family: var(--font-inter), Inter, Arial, sans-serif; color: #071832;
+  font-family: var(--font-inter), Inter, Arial, sans-serif; color: #071932;
 }
 .page h1, .page h2, .page h3 { font-family: inherit; }
 .container { width: calc(100% - 64px); max-width: 1320px; margin-inline: auto; }
@@ -24,7 +24,7 @@
 .heroAccent { display: block; margin-top: 12px; font-weight: 300; letter-spacing: -.035em; }
 .heroGrid > :first-child > p { max-width: 54ch; margin-top: 26px; font-size: 18px; font-weight: 500; line-height: 1.6; color: #24344b; }
 .heroVisual { display: flex; justify-content: center; align-items: center; }
-.heroMark { width: 100%; max-width: 300px; height: auto; color: #001a34; filter: drop-shadow(0 16px 18px rgb(0 26 52 / 12%)); }
+.heroMark { width: 100%; max-width: 300px; height: auto; color: #071932; filter: drop-shadow(0 16px 18px rgb(7 25 50 / 12%)); }
 .section { padding-block: clamp(56px,6vw,88px); }
 .navyCurve { height: 72px; width: 100%; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: #071932; }
 .soft { background: #f4f7fb; }
@@ -42,11 +42,11 @@
 .cardInverse .entityDetails, .cardInverse .registerLinks { border-color: rgb(255 255 255 / 16%); }
 .card h3 + p { margin-top: 16px; }
 .card ul { margin-top: 22px; padding: 0; list-style: none; }
-.card li { padding-block: 12px; border-top: 1px solid rgb(7 24 50 / 12%); }
+.card li { padding-block: 12px; border-top: 1px solid rgb(7 25 50 / 12%); }
 .label { display: block; margin-bottom: 12px; font-size: 15px; font-weight: 600; line-height: 1.4; color: #585c65; }
 .routeCard { display: flex; flex-direction: column; }
 .routeVisual { flex: 1; display: flex; align-items: center; min-height: 260px; }
-.routeFoot { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgb(7 24 50 / 12%); }
+.routeFoot { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgb(7 25 50 / 12%); }
 .regulatorLogo { display: flex; align-items: center; height: 100px; margin-bottom: 28px; }
 .regulatorLogo img { max-height: 80px; max-width: 200px; width: auto; height: auto; object-fit: contain; }
 .card a, .textLink { color: #071932; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #8098cc; }
@@ -57,7 +57,7 @@
 .registerLinks a { display: inline-flex; align-items: center; gap: 6px; }
 .auditLogo { display: flex; align-items: center; justify-content: center; min-height: 160px; padding: 32px; }
 .auditLogo img { max-width: 100%; width: auto; max-height: 64px; object-fit: contain; }
-.entityDetails { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgb(7 24 50 / 12%); }
+.entityDetails { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgb(7 25 50 / 12%); }
 .entityDetails dt { margin-bottom: 6px; font-size: 14px; color: #585c65; }
 .entityDetails dd { font-size: 17px; font-weight: 600; }
 .entityRole { margin-top: 24px; }
@@ -66,7 +66,7 @@
 .ctaInner { display: flex; flex-direction: column; align-items: center; }
 .cta p { max-width: 64ch; margin: 24px 0 32px; font-size: 17px; font-weight: 500; line-height: 1.65; color: #24344b; }
 .button { min-height: 48px; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
-.button:hover { color: #fff; background: #001a34; }
+.button:hover { color: #fff; background: #071932; }
 /* Existing timeline, credentials and people interactions keep their behavior. */
 .legacy :global(section > .mx-auto) { width: calc(100% - 64px); max-width: 1320px; padding: clamp(72px,8vw,104px) 0; }
 .legacy h2 { font-size: clamp(32px,3.8vw,52px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
@@ -80,16 +80,16 @@
 .contactIntro h1 { font-size: clamp(48px,5.2vw,72px); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; }
 .contactIntro h1 span { display: block; }
 .contactIntro p { max-width: 46ch; margin: 26px auto 0; font-size: 17px; font-weight: 500; line-height: 1.65; color: #24344b; }
-.form { display: grid; gap: 20px; min-width: 0; padding: 36px; border-radius: 20px; background: #fff; box-shadow: 0 12px 36px rgb(0 26 52 / 5%); }
+.form { display: grid; gap: 20px; min-width: 0; padding: 36px; border-radius: 20px; background: #fff; box-shadow: 0 12px 36px rgb(7 25 50 / 5%); }
 .form h2 { margin-bottom: 4px; font-size: 24px; font-weight: 800; line-height: 1.18; letter-spacing: -.025em; }
 .formFields { display: grid; gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; }
-.field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 50px; padding: 12px 14px; border: 1px solid #b8c5d5; border-radius: 6px; background: #fff; font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; color: #071832; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 50px; padding: 12px 14px; border: 1px solid #b8c5d5; border-radius: 6px; background: #fff; font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.4; color: #071932; }
 .field textarea { min-height: 140px; resize: vertical; }
-.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: #071832; outline: 2px solid rgb(7 24 50 / 12%); outline-offset: 0; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: #071932; outline: 2px solid rgb(7 25 50 / 12%); outline-offset: 0; }
 .confirm { display: flex; align-items: start; gap: 10px; font-size: 14px; line-height: 1.6; color: #24344b; }
-.confirm input { flex: none; margin-top: 5px; width: 16px; height: 16px; accent-color: #071832; }
-.submit { justify-self: start; min-width: 140px; min-height: 50px; padding: 14px 24px; border: 0; border-radius: 6px; background: #071832; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.confirm input { flex: none; margin-top: 5px; width: 16px; height: 16px; accent-color: #071932; }
+.submit { justify-self: start; min-width: 140px; min-height: 50px; padding: 14px 24px; border: 0; border-radius: 6px; background: #071932; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .submit:hover { background: #183252; }
 .success { padding: 20px; border-radius: 12px; background: #dce8f8; font-size: 17px; line-height: 1.6; }
 .locationLines { margin-top: 20px; }

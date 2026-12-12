@@ -31,7 +31,7 @@
   z-index: 0;
   pointer-events: none;
   opacity: 0.35;
-  background-image: radial-gradient(rgb(7 24 50 / 6%) 0.55px, transparent 0.6px);
+  background-image: radial-gradient(rgb(7 25 50 / 6%) 0.55px, transparent 0.6px);
   background-size: 3px 3px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 75%);
 }
@@ -48,7 +48,7 @@
   aspect-ratio: 1;
   pointer-events: none;
   transform: translateX(12%);
-  background: rgb(7 24 50 / 16%);
+  background: rgb(7 25 50 / 16%);
   -webkit-mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
   mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
   animation: about-market-mark-spin 48s linear infinite;
@@ -124,7 +124,7 @@
 
   .mark {
     transform: translateX(22%);
-    background: rgb(7 24 50 / 12%);
+    background: rgb(7 25 50 / 12%);
     animation-name: about-market-mark-spin-mobile;
   }
 

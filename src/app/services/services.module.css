@@ -1,4 +1,4 @@
-.page { --text-primary: #071832; --text-secondary: #24344b; --action-primary: #071932; color: var(--text-primary); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #fff; }
+.page { --text-primary: #071932; --text-secondary: #24344b; --action-primary: #071932; color: var(--text-primary); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #fff; }
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .page section, .capabilities { scroll-margin-top: 88px; }
@@ -19,7 +19,7 @@
 .heroVisual { width: 100%; padding-block: 64px 0; }
 .heroOrbit { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; background: radial-gradient(circle,#dce8f880,transparent 70%); }
 .orbitConnections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.heroMark { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 27%; height: 27%; color: #001a34; pointer-events: none; animation: orbit-logo-turn 2s cubic-bezier(.45,0,.2,1) both; }
+.heroMark { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 27%; height: 27%; color: #071932; pointer-events: none; animation: orbit-logo-turn 2s cubic-bezier(.45,0,.2,1) both; }
 /* Center the 48-unit mark within its 50-unit SVG viewBox. */
 .heroMark path { transform: translate(1px,1px); }
 .orbitService { position: absolute; z-index: 1; left: var(--node-x); top: var(--node-y); display: block; width: 48px; height: 48px; transform: translate(-50%,-50%); color: #24344b; font-size: 18px; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; transition: color .2s; animation: orbit-node-emerge 1.65s cubic-bezier(.22,1,.36,1) var(--node-delay) both; }
@@ -54,7 +54,7 @@
 .serviceAction { margin-top: 32px; }
 .serviceAction :global(.emfi-btn-hit) { max-width: 100%; }
 .action { max-width: 100%; min-width: 0; min-height: 48px; padding: 14px 28px; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-align: center; }
-.action:hover { color: #fff; background: #001a34; }
+.action:hover { color: #fff; background: #071932; }
 .serviceCards > :nth-child(2) .action { color: #071932; background: #fff; }
 .serviceCards > :nth-child(2) .action:hover { color: #071932; background: var(--color-blue-25); }
 .contactCta { padding-block: clamp(64px,8vw,104px); background: #fff; }

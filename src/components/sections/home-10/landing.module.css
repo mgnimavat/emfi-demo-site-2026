@@ -1,4 +1,4 @@
-.page { --ink: #071832; --navy: #071932; --glyph: #001a34; --body: #24344b; color: var(--ink); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #fff; }
+.page { --ink: #071932; --navy: #071932; --glyph: #071932; --body: #24344b; color: var(--ink); font-family: var(--font-inter), Inter, Arial, sans-serif; background: #fff; }
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .page h1, .page h2, .page h3 { font-family: inherit; font-weight: 800; }

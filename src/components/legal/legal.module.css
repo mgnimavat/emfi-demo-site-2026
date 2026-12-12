@@ -3,7 +3,7 @@
 .inner { box-sizing: border-box; width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 56px); }
 .masthead .inner { padding-block: clamp(40px, 5vw, 72px); }
 .mastheadGrid { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.masthead h1 { margin: 0; flex: 1 1 auto; min-width: 0; color: #071832; font-size: clamp(32px, 5.8cqi, 72px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+.masthead h1 { margin: 0; flex: 1 1 auto; min-width: 0; color: #071932; font-size: clamp(32px, 5.8cqi, 72px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
 .copy { display: grid; gap: 28px; width: 100%; padding-block: clamp(36px, 5vw, 64px); }
 .lead, .section p, .lead :global(p), .section :global(p), .lead :global(li), .section :global(li) { margin: 0; color: var(--color-blue-500); font-size: 15px; font-weight: 400; line-height: 1.7; text-align: justify; hyphens: auto; }
 .lead + .lead, .lead :global(p + p), .section :global(p + p) { margin-top: 18px; }
@@ -34,7 +34,7 @@
 .cookieCard label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: var(--color-blue-500); font-size: clamp(24px, 1.9vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; cursor: pointer; }
 .cookieCard input { width: 18px; height: 18px; accent-color: #071932; }
 .cookies > button { justify-self: start; min-height: 48px; margin-top: 8px; padding: 12px 28px; border: 0; border-radius: 999px; background: #071932; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.cookies > button:hover { background: #001a34; }
+.cookies > button:hover { background: #071932; }
 .cookies > button:focus-visible { outline: 2px solid #8098cc; outline-offset: 3px; }
 .saved { color: #244f88; font-size: 14px; font-weight: 650; }
 @media (max-width: 799px) {

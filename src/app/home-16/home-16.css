@@ -11,7 +11,7 @@ body:has(.home-16-shell) > div {
 }
 
 body:has(.home-16-shell) header {
-  background-color: #071832;
+  background-color: #071932;
   background-image: radial-gradient(60% 120% at 50% 0%, rgb(162 194 253 / 16%), transparent 70%);
   background-repeat: no-repeat;
   background-attachment: fixed;

@@ -38,7 +38,7 @@
         },
         {
           "title": "Euroclear",
-          "body": "Infraestructura de Liquidación de Valores"
+          "body": "Liquidación de Valores"
         },
         {
           "title": "FundSettle",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Allfunds",
-          "body": "Distribución, Negociación y Tecnología"
+          "body": "Distribución de Fondos"
         }
       ]
     },
@@ -142,13 +142,13 @@
       "lead": "Nuestros socios ayudan a escalar la arquitectura de la plataforma y a ampliar nuestro potencial creativo. Adoptamos pronto las tecnologías emergentes.",
       "items": [
         ".NET Core",
-        "Python",
-        "Node.js",
-        "React",
         "PHP",
         "Laravel",
+        "WebSocket",
+        "Node.js",
         "NestJS",
-        "WebSocket"
+        "React",
+        "Python"
       ]
     },
     "specialist": {

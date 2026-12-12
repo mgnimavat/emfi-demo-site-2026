@@ -38,7 +38,7 @@
         },
         {
           "title": "Euroclear",
-          "body": "بنية تحتية لتسوية الأوراق المالية"
+          "body": "تسوية الأوراق المالية"
         },
         {
           "title": "FundSettle",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Allfunds",
-          "body": "توزيع الصناديق والتداول والتقنية"
+          "body": "توزيع الصناديق"
         }
       ]
     },
@@ -142,13 +142,13 @@
       "lead": "يساعد شركاؤنا على توسيع بنية منصتنا وتعزيز إمكاناتنا الإبداعية. نعتمد التقنيات الناشئة في وقت مبكر.",
       "items": [
         ".NET Core",
-        "Python",
-        "Node.js",
-        "React",
         "PHP",
         "Laravel",
+        "WebSocket",
+        "Node.js",
         "NestJS",
-        "WebSocket"
+        "React",
+        "Python"
       ]
     },
     "specialist": {

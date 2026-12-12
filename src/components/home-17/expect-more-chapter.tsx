@@ -50,7 +50,7 @@ export function ExpectMoreChapter({ showPoints = true, showRouteTitle = false, l
   const trOff = (100 * (1 - chapP)).toFixed(2);
 
   return (
-    <div ref={chapRef} className={styles.chapter} style={{ position: "relative", isolation: lightBands ? "isolate" : undefined, background: "#071832" }}>
+    <div ref={chapRef} className={styles.chapter} style={{ position: "relative", isolation: lightBands ? "isolate" : undefined, background: "#071932" }}>
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
         <defs>
           <linearGradient id="emfiGrad" x1="0" y1="0" x2="1" y2="1">
