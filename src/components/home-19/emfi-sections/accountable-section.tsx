@@ -103,7 +103,7 @@ const slides = [
     items: trust.regimes.map((item) => item.code).filter((code) => code !== "MIFIDPRU"),
   },
   {
-    title: "Audited by",
+    title: "Independent Auditors",
     kind: "logos" as const,
     items: trust.auditors.map((item) => ({
       name: item.name,
@@ -113,7 +113,7 @@ const slides = [
     })),
   },
   {
-    title: "Connected to",
+    title: "Market Data & Screening",
     kind: "logos" as const,
     items: [
       { name: "EMTA", src: "/brand/standing/emta.svg", width: 290, height: 85 },

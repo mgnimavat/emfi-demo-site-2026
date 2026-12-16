@@ -6,6 +6,6 @@ export const metadata = {
   title: { absolute: copy.title },
   description: copy.description,
 };
-// Home 25: the original home, keeping the one-wheel-step-per-section scroll effect.
+// Home 25: same one-wheel-step-per-section scroll as production home.
 const Home25Page = () => <HomePageSection />;
 export default Home25Page;

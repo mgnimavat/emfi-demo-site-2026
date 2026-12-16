@@ -110,7 +110,7 @@ export const Home11Footer = ({ socialVariant = "filled" }: { socialVariant?: "fi
           </div>
           <div className={styles.footerFeatures}>
             {featureColumns.map((column) => {
-              const logo = !outlineSocial && column.title === "Direct." ? directLegacyLogo : column.logo;
+              const logo = column.title === "Direct." ? directLegacyLogo : column.logo;
               return (
                 <div key={column.title} className={`${styles.footerLinks} ${styles.footerFeature}`}>
                   <Link href={localizeHref(column.href, locale)} className={styles.footerFeatureIntro}>

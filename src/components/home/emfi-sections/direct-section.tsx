@@ -69,7 +69,7 @@ export function DirectSection({
   const routeCols = cols.includes("52fr") ? "minmax(0, 1fr) minmax(0, calc((100% - 30px) * 0.52 + 150px))" : cols;
   const splitLead = "Fewer intermediaries.\nFewer handovers.";
   const splitBody =
-    "Every extra hand on a transaction is another place for it to stall. We connect you directly to Euroclear, FundSettle and Allfunds, and one team stays responsible from instruction to settlement.";
+    "Every extra hand on a transaction is another place for it to stall. We connect you directly to Euroclear, FundSettle, Allfunds, etc. and one team stays responsible from instruction to settlement.";
 
   return (
     <section id="direct" data-screen-label="03 More direct" data-why-step={marked ? "" : undefined} style={{ position: "relative", height: pinned ? "100%" : undefined, background: solidLight ? "#ffffff" : light ? "transparent" : "radial-gradient(50% 60% at 0% 20%,rgba(162,194,253,.1),transparent 70%)", zIndex: light ? undefined : 1, color: light ? "#071932" : "#FFFFFF" }}>

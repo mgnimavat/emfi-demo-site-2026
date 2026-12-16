@@ -7,8 +7,6 @@ export const ResearchOfficeSection = ({
   disclosures = serviceDictionaries.en.research.disclosures,
 }: { copy?: CommonCopy; disclosures?: ResearchCopy['disclosures'] }) => (
   <OfficeContactSection copy={copy} officeCity="London" sectionId="research-office"
-    officeEntityNames={{ London: [disclosures.entity] }}>
-    <p><strong>{disclosures.entity}</strong> {disclosures.regulation}</p>
-    <p>{disclosures.paragraphs.join(' ')}</p>
-  </OfficeContactSection>
+    layout="columns" officeCities={['London', 'Dubai']} stretchColumns
+    officeEntityNames={{ London: [disclosures.entity], Dubai: ['EMFI Capital (DIFC) Limited'] }} />
 );

@@ -10,7 +10,15 @@ const LINE_WIDTH = 44;
 
 type Pt = [number, number];
 type EndIcon = 'lock' | 'chip' | 'shield';
-type Master = { d: string; markLength: number; endStart: number; total: number };
+type Master = {
+  d: string;
+  markLength: number;
+  endStart: number;
+  total: number;
+  /** Point clouds used when `bridge` morphs the mark into the end icon. */
+  markPts?: Pt[];
+  endPts?: Pt[];
+};
 type EndSpec = {
   path: string;
   origin: Pt;
@@ -18,6 +26,8 @@ type EndSpec = {
   samples: number;
   details: readonly string[];
   detailLength: number;
+  /** `direct`: one stroke draws the mark, then morphs into the end icon. */
+  bridge?: 'direct';
   label: { motion: string; still: string };
 };
 
@@ -38,8 +48,9 @@ const ends: Record<EndIcon, EndSpec> = {
     samples: 480,
     details: ['M382 535V662'],
     detailLength: 127,
+    bridge: 'direct',
     label: {
-      motion: 'The EMFI mark unwinds into a wave, becomes an unlocked padlock and returns',
+      motion: 'The EMFI mark draws, then the same line becomes an unlocked padlock',
       still: 'EMFI mark',
     },
   },
@@ -60,8 +71,9 @@ const ends: Record<EndIcon, EndSpec> = {
       'M624 474H724',
     ],
     detailLength: 100,
+    bridge: 'direct',
     label: {
-      motion: 'The EMFI mark unwinds into a wave, becomes a processor and returns',
+      motion: 'The EMFI mark draws, then the same line becomes a processor',
       still: 'EMFI mark',
     },
   },
@@ -77,8 +89,9 @@ const ends: Record<EndIcon, EndSpec> = {
     samples: 400,
     details: ['M248 352L352 518L618 238'],
     detailLength: 700,
+    bridge: 'direct',
     label: {
-      motion: 'The EMFI mark unwinds into a wave, becomes a shield with a checkmark and returns',
+      motion: 'The EMFI mark draws, then the same line becomes a shield with a checkmark',
       still: 'EMFI mark',
     },
   },
@@ -178,7 +191,75 @@ const buildWave = (end: Pt, start: Pt, amp: number): Pt[] => {
   return points;
 };
 
-const buildMaster = (mark: Pt[], end: Pt[], seed: number): Master => {
+const measure = (points: Pt[]) => {
+  let length = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    length += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+  }
+  return length;
+};
+
+const subpath = (points: Pt[]) => {
+  const [first, ...rest] = points;
+  const line = rest.map((point) => `${point[0].toFixed(1)} ${point[1].toFixed(1)}`).join('L');
+  return `M${first[0].toFixed(1)} ${first[1].toFixed(1)}${line ? `L${line}` : ''}`;
+};
+
+/** Resample a polyline to `count` evenly spaced points along its arc length. */
+const resample = (points: Pt[], count: number): Pt[] => {
+  const total = measure(points);
+  if (total < 1 || points.length < 2) return points.slice();
+  const out: Pt[] = [points[0]];
+  let segment = 0;
+  let covered = 0;
+  for (let i = 1; i < count - 1; i += 1) {
+    const target = (total * i) / (count - 1);
+    while (segment < points.length - 2) {
+      const next = covered + Math.hypot(
+        points[segment + 1][0] - points[segment][0],
+        points[segment + 1][1] - points[segment][1],
+      );
+      if (next >= target) break;
+      covered = next;
+      segment += 1;
+    }
+    const a = points[segment];
+    const b = points[segment + 1];
+    const span = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const u = Math.min(1, Math.max(0, (target - covered) / span));
+    out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+  }
+  out.push(points[points.length - 1]);
+  return out;
+};
+
+const morphPath = (from: Pt[], to: Pt[], t: number) => {
+  const count = Math.min(from.length, to.length);
+  const points: Pt[] = [];
+  for (let i = 0; i < count; i += 1) {
+    points.push([
+      from[i][0] + (to[i][0] - from[i][0]) * t,
+      from[i][1] + (to[i][1] - from[i][1]) * t,
+    ]);
+  }
+  return subpath(points);
+};
+
+const buildMaster = (mark: Pt[], end: Pt[], seed: number, bridge?: 'direct'): Master => {
+  if (bridge === 'direct') {
+    const samples = 480;
+    const markPts = resample(mark, samples);
+    const endPts = resample(end, samples);
+    const markLength = measure(markPts);
+    return {
+      d: subpath(markPts),
+      markPts,
+      endPts,
+      markLength,
+      endStart: markLength,
+      total: measure(endPts),
+    };
+  }
   const random = mulberry32(seed);
   const amp = (random() < 0.5 ? -1 : 1) * (10 + random() * 4);
   const wave = buildWave(mark[mark.length - 1], end[0], amp);
@@ -213,18 +294,33 @@ const HeroWaveAnimation = ({ end }: { end: EndIcon }) => {
     const mark = samplePath(MARK_SPINE, 360, MARK_SCALE, [72, 72]);
     const endShape = samplePath(spec.path, spec.samples, spec.scale, spec.origin);
     let loop = 0;
-    let master = buildMaster(mark, endShape, 11);
-    const apply = () => path.setAttribute('d', master.d);
-    const show = (tail: number, head: number) => {
-      const visible = Math.max(0, head - tail);
-      path.style.opacity = visible < 0.5 ? '0' : '1';
-      path.style.strokeDasharray = `${visible} ${master.total + 1000}`;
-      path.style.strokeDashoffset = String(-tail);
-      const drawn = Math.min(1, Math.max(0, (head - master.total + DETAIL_LEAD) / DETAIL_LEAD));
+    let master = buildMaster(mark, endShape, 11, spec.bridge);
+    const direct = spec.bridge === 'direct';
+    const apply = (d = master.d) => path.setAttribute('d', d);
+    const showDetails = (drawn: number) => {
       details.forEach((detail) => {
         detail.style.opacity = drawn < 0.01 ? '0' : '1';
         detail.style.strokeDasharray = `${drawn * spec.detailLength} ${spec.detailLength * 2}`;
       });
+    };
+    const showStroke = (tail: number, head: number, length = master.total) => {
+      const visible = Math.max(0, head - tail);
+      path.style.opacity = visible < 0.5 ? '0' : '1';
+      path.style.strokeDasharray = `${visible} ${length + 1000}`;
+      path.style.strokeDashoffset = String(-tail);
+    };
+    const show = (tail: number, head: number) => {
+      showStroke(tail, head);
+      showDetails(Math.min(1, Math.max(0, (head - master.total + DETAIL_LEAD) / DETAIL_LEAD)));
+    };
+    const showMorph = (amount: number) => {
+      if (!master.markPts || !master.endPts) return;
+      apply(morphPath(master.markPts, master.endPts, amount));
+      // Keep the whole stroke visible while the line itself converts shape.
+      path.style.opacity = '1';
+      path.style.strokeDasharray = 'none';
+      path.style.strokeDashoffset = '0';
+      showDetails(Math.min(1, Math.max(0, (amount - 0.72) / 0.28)));
     };
     apply();
 
@@ -250,12 +346,28 @@ const HeroWaveAnimation = ({ end }: { end: EndIcon }) => {
       if (index !== current) {
         if (phase.id === 'holdMark' && current === PHASES.length - 1) {
           loop += 1;
-          master = buildMaster(mark, endShape, 11 + loop * 7919);
+          master = buildMaster(mark, endShape, 11 + loop * 7919, spec.bridge);
           apply();
         }
         current = index;
       }
-      if (phase.id === 'draw') show(0, master.markLength * ease(progress));
+      if (direct) {
+        if (phase.id === 'draw') {
+          apply(master.d);
+          showStroke(0, master.markLength * ease(progress), master.markLength);
+          showDetails(0);
+        } else if (phase.id === 'holdMark') {
+          apply(master.d);
+          showStroke(0, master.markLength, master.markLength);
+          showDetails(0);
+        } else if (phase.id === 'holdEnd') {
+          if (master.endPts) apply(subpath(master.endPts));
+          showStroke(0, master.total, master.total);
+          showDetails(1);
+        } else {
+          showMorph(ease(phase.id === 'travel' ? progress : 1 - progress));
+        }
+      } else if (phase.id === 'draw') show(0, master.markLength * ease(progress));
       else if (phase.id === 'holdMark') show(0, master.markLength);
       else if (phase.id === 'holdEnd') show(master.endStart, master.total);
       else {

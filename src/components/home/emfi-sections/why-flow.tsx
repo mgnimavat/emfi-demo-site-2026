@@ -4,6 +4,7 @@ import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
 
 import { Children, createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { createSectionWheelHandler } from "@/lib/section-wheel-scroll";
 import styles from "./sections.module.css";
 
 const Y = "clamp(88px,10vw,144px)";
@@ -383,18 +384,6 @@ export function WhyFlow({ children, stickyLabel = false, formProgress = false, s
     if (!split || nativeScroll) return;
     const flow = ref.current;
     if (!flow) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const wheelLock = wheelLockRef.current;
-
-    const headerOffset = () => {
-      const header = document.querySelector("header");
-      if (header) {
-        const position = getComputedStyle(header).position;
-        if (position === "fixed" || position === "sticky") return header.getBoundingClientRect().height;
-      }
-      const raw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--home-12-header-h"));
-      return Number.isFinite(raw) ? raw : 0;
-    };
 
     const sections = () => {
       const slides = [...flow.querySelectorAll<HTMLElement>("[data-why-slide]")];
@@ -407,40 +396,7 @@ export function WhyFlow({ children, stickyLabel = false, formProgress = false, s
       return list;
     };
 
-    const onWheel = (event: WheelEvent) => {
-      if (reduceMotion.matches || event.deltaY === 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-      const panels = sections();
-      if (panels.length < 2) return;
-
-      const target = event.target;
-      if (target instanceof Element) {
-        let node: Element | null = target;
-        while (node && node !== document.body) {
-          const overflow = getComputedStyle(node).overflowY;
-          if ((overflow === "auto" || overflow === "scroll") && node.scrollHeight > node.clientHeight + 1) return;
-          node = node.parentElement;
-        }
-      }
-
-      const header = headerOffset();
-      const first = panels[0].getBoundingClientRect();
-      const last = panels[panels.length - 1].getBoundingClientRect();
-      if (last.bottom <= header + 8 || first.top >= window.innerHeight - 8) return;
-
-      let current = -1;
-      for (let i = 0; i < panels.length; i++) {
-        if (panels[i].getBoundingClientRect().top <= header + 12) current = i;
-      }
-      const next = current + (event.deltaY > 0 ? 1 : -1);
-      if (next < 0 || next >= panels.length) return;
-
-      event.preventDefault();
-      if (performance.now() < wheelLock.coolUntil) return;
-      wheelLock.coolUntil = performance.now() + 860;
-      const top = panels[next].getBoundingClientRect().top + window.scrollY - header;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    };
-
+    const onWheel = createSectionWheelHandler(sections, wheelLockRef.current);
     window.addEventListener("wheel", onWheel, { passive: false });
     return () => window.removeEventListener("wheel", onWheel);
   }, [split, nativeScroll]);

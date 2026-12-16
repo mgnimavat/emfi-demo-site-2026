@@ -164,9 +164,9 @@ const slides: EvidenceSlideItem[] = [
 
 /** Dependable split slider (home and Dependable page hero): fund and legal providers take the middle slot. */
 const splitLogoSlides: readonly EvidenceSlideItem[] = [
-  slides[1], // Audited by
+  { ...slides[1], title: "Independent Auditors" },
   {
-    title: "Fund and legal partners",
+    title: "Legal Counsel & Fund Administration",
     kind: "logos" as const,
     items: [
       { name: "Dechert", src: "/images/fund-providers/dechert.png", width: 1024, height: 1024 },
@@ -174,7 +174,7 @@ const splitLogoSlides: readonly EvidenceSlideItem[] = [
       { name: "Apex", src: "/images/fund-providers/apex.svg", width: 550, height: 514 },
     ],
   },
-  slides[2], // Connected to
+  { ...slides[2], title: "Market Data & Screening" },
 ];
 
 function plainTitle(slide: EvidenceSlideItem) {

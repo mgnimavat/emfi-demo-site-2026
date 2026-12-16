@@ -10,7 +10,6 @@ import type { WhyPageCopy } from '@/lib/i18n/why-page-dictionaries';
 import type { DependableCopy, DirectCopy, ResponsiveCopy } from '@/lib/i18n/marketing-dictionaries';
 import type { Locale } from '@/lib/i18n';
 import { localizeHref } from '@/lib/i18n';
-import reveal from './ProviderCardReveal.module.css';
 import { ResponsiveSection } from '@/components/home/emfi-sections/responsive-section';
 import homeSections from '@/components/home/emfi-sections/sections.module.css';
 import { WhySplitFrame } from '@/components/home/emfi-sections/why-flow';
@@ -25,6 +24,7 @@ import {
   HeroResponsiveAnimationV1,
 } from './HeroDirectAnimation';
 import { TechnologyPartnerMark } from './TechnologyPartnerIcons';
+import { InfrastructureProvidersCarousel } from './InfrastructureProvidersCarousel';
 import styles from './WhyServicePages.module.css';
 
 type Intro = { titleLines: string[]; lead?: string; body?: string; callout?: string; note?: string };
@@ -32,13 +32,15 @@ type Detail = { title: string; body: string; code?: string; href?: string; link?
 type DetailLogo = { src: string; width: number; height: number };
 
 const euroclearLogo = '/images/execution-venues/euroclear-navy.svg';
+/** Swirl mark only (no rounded square), navy on transparent. */
+const euroclearMarkLogo = '/images/execution-venues/euroclear-mark-navy.png';
 const allfundsLogo = '/images/execution-venues/allfunds-navy.svg';
 const providerLogos: Readonly<Partial<Record<string, string>>> = {
   MarketAxess: '/images/execution-venues/marketaxess-navy.svg',
   Tradeweb: '/images/execution-venues/tradeweb-navy.svg',
   Trumid: '/images/execution-venues/trumid-navy.svg',
-  Euroclear: euroclearLogo,
-  FundSettle: euroclearLogo,
+  Euroclear: euroclearMarkLogo,
+  FundSettle: euroclearMarkLogo,
   Allfunds: allfundsLogo,
 };
 const providerHrefs: Readonly<Partial<Record<string, string>>> = {
@@ -283,55 +285,31 @@ const InfrastructureProviders = ({
 }: {
   title: string;
   items: readonly Detail[];
-}) => (
-  <ExecutionReveal className={styles.providers}>
-    <h3 id="infrastructure-providers-heading">{title}</h3>
-    <ul className={styles.providerGrid} role="list" aria-labelledby="infrastructure-providers-heading">
-      {items.map(({ title: name, body }) => {
-        const logo = providerLogos[name];
-        const href = providerHrefs[name];
-        const showName = !logo || name === 'FundSettle' || name === 'Euroclear';
-        const square = logo === euroclearLogo;
-        const cardClassName = `${styles.provider} ${reveal.card} ${reveal.panel}`;
-        const card = (
-          <>
-            <div className={`${styles.providerBrand} ${reveal.brand}`} data-provider={name}>
-              {logo ? (
-                <Image
-                  src={logo}
-                  alt={showName ? '' : name}
-                  width={square ? 76 : 168}
-                  height={square ? 76 : 46}
-                  className={square ? styles.squareProviderLogo : styles.providerLogo}
-                />
-              ) : null}
-              {showName ? <strong>{name}</strong> : null}
-            </div>
-            {body ? <span className={reveal.details}>{body}</span> : null}
-          </>
-        );
+}) => {
+  const carouselItems = items.map(({ title: name, body }) => {
+    const logo = providerLogos[name];
+    const markOnly = name === 'Euroclear' || name === 'FundSettle';
+    return {
+      name,
+      body,
+      href: providerHrefs[name],
+      logo,
+      showName: !logo || markOnly,
+      square: false,
+      logoWidth: markOnly ? 778 : undefined,
+      logoHeight: markOnly ? 728 : undefined,
+    };
+  });
 
-        return (
-          <li key={name} className={styles.providerItem}>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cardClassName}
-                aria-label={`${name} (opens in a new tab)`}
-              >
-                {card}
-              </a>
-            ) : (
-              <div className={cardClassName} tabIndex={body ? 0 : undefined}>{card}</div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  </ExecutionReveal>
-);
+  return (
+    <ExecutionReveal className={styles.providers}>
+      <h3 id="infrastructure-providers-heading">{title}</h3>
+      <div aria-labelledby="infrastructure-providers-heading">
+        <InfrastructureProvidersCarousel items={carouselItems} />
+      </div>
+    </ExecutionReveal>
+  );
+};
 
 const visibleRelationshipTitles = new Set([
   'Bloomberg',
@@ -425,17 +403,17 @@ const specialistStepIcons = [
 
 export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['direct']; heroCopy: Pick<DirectCopy, 'headline' | 'heroTitle'>; locale: Locale;
-  /** `v1` is the review page with its own hero animation and a fixed "infrastructure" tagline. */
+  /** `v1` keeps the rotating tagline and stroke hero. The main page uses the wave hero and a fixed "infrastructure" tagline. */
   variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="direct">
     <WhyHero
       headline={heroCopy.headline}
       {...heroCopy.heroTitle}
-      words={variant === 'v1' ? [heroCopy.heroTitle.words[1]] : heroCopy.heroTitle.words}
-      atmosphere={variant === 'v1'}
+      words={variant === 'v1' ? heroCopy.heroTitle.words : [heroCopy.heroTitle.words[1]]}
+      atmosphere={variant !== 'v1'}
     >
-      {variant === 'v1' ? <HeroDirectAnimationV1 /> : <HeroDirectAnimation />}
+      {variant === 'v1' ? <HeroDirectAnimation /> : <HeroDirectAnimationV1 />}
     </WhyHero>
     <ContentBand
       id="direct-benefits"
@@ -506,18 +484,18 @@ const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
 export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['responsive']; heroCopy: Pick<ResponsiveCopy, 'headline' | 'fixed' | 'phrases'>;
   locale: Locale;
-  /** `v1` is the review page with the wave hero ending on a processor. */
+  /** `v1` keeps the rotating tagline and stroke hero. The main page uses the wave hero ending on a processor. */
   variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="responsive">
     <WhyHero
       headline={heroCopy.headline}
       prefix={heroCopy.fixed}
-      words={variant === 'v1' ? ['the people.'] : heroCopy.phrases}
+      words={variant === 'v1' ? heroCopy.phrases : [heroCopy.phrases[0]]}
       spacedLines
-      atmosphere={variant === 'v1'}
+      atmosphere={variant !== 'v1'}
     >
-      {variant === 'v1' ? <HeroResponsiveAnimationV1 /> : <HeroResponsiveAnimation />}
+      {variant === 'v1' ? <HeroResponsiveAnimation /> : <HeroResponsiveAnimationV1 />}
     </WhyHero>
     <div id="workstation" className={`home-page ${homeSections.chapter}`}>
       <div className={homeSections.whySplit} data-why-split>
@@ -580,18 +558,18 @@ export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
 export const DependableContentPage = ({ copy, heroCopy, locale, variant }: {
   copy: WhyPageCopy['dependable']; heroCopy: Pick<DependableCopy, 'headline' | 'fixed' | 'phrases'>;
   locale: Locale;
-  /** `v1` is the review page: wave hero ending on a shield, static accountability tagline. */
+  /** `v1` keeps the rotating tagline and stroke hero. The main page uses the wave hero ending on a shield. */
   variant?: 'v1';
 }) => (
   <div className={styles.page} data-pillar="dependable">
     <WhyHero
       headline={heroCopy.headline}
       prefix={heroCopy.fixed}
-      words={variant === 'v1' ? ['accountability.'] : heroCopy.phrases}
+      words={variant === 'v1' ? heroCopy.phrases : [heroCopy.phrases[2]]}
       spacedLines
-      atmosphere={variant === 'v1'}
+      atmosphere={variant !== 'v1'}
     >
-      {variant === 'v1' ? <HeroDependableAnimationV1 /> : <HeroDependableAnimation />}
+      {variant === 'v1' ? <HeroDependableAnimation /> : <HeroDependableAnimationV1 />}
     </WhyHero>
     <TeaserCarousel items={copy.assets.items}>
       <ContentBand

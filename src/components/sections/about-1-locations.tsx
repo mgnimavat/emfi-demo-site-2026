@@ -25,12 +25,31 @@ export const LocationMap = ({ place, copy }: { place: Place; copy: CommonCopy })
   </div>
 );
 
-export const About1Locations = ({ copy = dictionaries.en.common, surface = "soft" }: { copy?: CommonCopy; surface?: "soft" | "white" }) => (
-  <section className={surface === "white" ? `${styles.section} ${styles.sectionWhite}` : styles.section} aria-labelledby="locations-heading">
+export const About1Locations = ({
+  copy = dictionaries.en.common,
+  surface = "soft",
+  showHeading = true,
+  fitViewport = false,
+}: {
+  copy?: CommonCopy;
+  surface?: "soft" | "white";
+  showHeading?: boolean;
+  fitViewport?: boolean;
+}) => (
+  <section
+    className={[
+      styles.section,
+      surface === "white" ? styles.sectionWhite : "",
+      fitViewport ? styles.fitViewport : "",
+    ].filter(Boolean).join(" ")}
+    {...(showHeading ? { "aria-labelledby": "locations-heading" } : { "aria-label": copy.locations.title })}
+  >
     <div className={styles.inner}>
-      <header className={styles.heading}>
-        <h2 id="locations-heading">{copy.locations.title}</h2>
-      </header>
+      {showHeading ? (
+        <header className={styles.heading}>
+          <h2 id="locations-heading">{copy.locations.title}</h2>
+        </header>
+      ) : null}
       <div className={styles.columns}>
         {copy.locations.places.map(place => (
           <article key={place.city} className={styles.column}>

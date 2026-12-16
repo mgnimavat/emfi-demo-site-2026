@@ -1,6 +1,5 @@
 import { FadeIn } from '@/components/motion/fade-in';
 import { About1Locations } from '@/components/sections/about-1-locations';
-import { AboutEntities } from '@/components/sections/about-entities';
 import { AboutMarket } from '@/components/sections/about-market';
 import { AboutTimeline } from '@/components/sections/about-timeline';
 import { PersonCard } from '@/components/sections/person-card';
@@ -14,7 +13,6 @@ export const AboutPageSection = ({ locale = 'en' }: { locale?: Locale }) => {
     <div lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${styles.page} about-page localized-page`}>
       <AboutMarket copy={about} />
       <AboutTimeline headingAs="h2" showCounter={false} showMark={false} copy={about} />
-      <AboutEntities copy={about} />
       <section className={styles.peopleBand} aria-labelledby="people-heading">
         <div className={styles.section}>
           <div className={styles.container}>
@@ -24,9 +22,9 @@ export const AboutPageSection = ({ locale = 'en' }: { locale?: Locale }) => {
                 "spacer" in person && person.spacer ? (
                   <div key={`spacer-${index}`} className={styles.personSpacer} aria-hidden="true" />
                 ) : (
-                  <FadeIn key={person.name} delay={index * 0.04} className="h-full">
+                  <div key={person.name} className="h-full">
                     <PersonCard person={person} boardLabel={about.boardLabel} />
-                  </FadeIn>
+                  </div>
                 ),
               )}
             </div>

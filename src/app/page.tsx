@@ -6,6 +6,6 @@ export const metadata = {
   title: { absolute: copy.title },
   description: copy.description,
 };
-// Home: normal (native) mouse-wheel scrolling. The scroll-by-section effect lives on /home-25.
-const HomePage = () => <HomePageSection nativeScroll />;
+// Home: one mouse-wheel step per section (shared with the other marketing pages).
+const HomePage = () => <HomePageSection />;
 export default HomePage;
