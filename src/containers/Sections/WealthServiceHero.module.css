@@ -40,17 +40,7 @@
   padding-block: var(--hero-block-padding);
 }
 
-.glassSection .stage {
-  position: relative;
-  border-radius: clamp(var(--radius-card), 2.4vw, var(--radius-surface));
-  background: linear-gradient(125deg, rgb(255 255 255 / .65), rgb(255 255 255 / .29) 58%, rgb(255 255 255 / .46));
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow:
-    inset 0 1px 2px rgb(255 255 255 / .95),
-    inset 0 0 0 1px rgb(255 255 255 / .52),
-    0 12px 36px -18px color-mix(in srgb, var(--color-blue-550) 32%, transparent);
-}
+.glassSection .stage { position: relative; }
 
 .glassSection[data-appearance='dark'] {
   --bg-soft: #071932;
@@ -71,6 +61,7 @@
 
 .glassSection[data-appearance='dark'] .stage {
   --accent: var(--flow-from);
+  border-radius: clamp(var(--radius-card), 2.4vw, var(--radius-surface));
   background: linear-gradient(125deg, rgb(162 194 253 / .13), rgb(162 194 253 / .035) 55%, rgb(150 216 233 / .09));
   box-shadow: inset 0 1px 0 rgb(230 239 251 / .28), inset 0 0 0 1px rgb(162 194 253 / .14),
     0 18px 50px -24px rgb(0 0 0 / .55);
