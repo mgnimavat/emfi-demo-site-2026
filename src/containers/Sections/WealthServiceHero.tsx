@@ -35,6 +35,7 @@ const previewProfile = [
   [0.941, 0.92], [0.959, 0.79], [0.976, 0.66], [0.99, 0.68], [1, 0.56],
 ] as const;
 const defaultRange: FundPositionRange = '1-year';
+const wealthGateKey = 'emfi-wealth-gate';
 
 const toPlotY = (value: number) => plot.bottom - value * (plot.bottom - plot.top);
 
@@ -58,7 +59,8 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   const dateFormatter = useMemo(() => new Intl.DateTimeFormat(formatLocale, dateOptions), [formatLocale]);
   const monthFormatter = useMemo(() => new Intl.DateTimeFormat(formatLocale, monthOptions), [formatLocale]);
   const [range, setRange] = useState<FundPositionRange>(defaultRange);
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmed, setConfirmed] = useState<boolean | null>(null);
+  const skipFocus = useRef(false);
   const [result, setResult] = useState<ChartResult | null>(null);
   const [retry, setRetry] = useState(0);
   const [cursor, setCursor] = useState<number | null>(null);
@@ -69,11 +71,28 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   const plotId = `${chartId}-plot`;
   const guideGradientId = `${chartId}-guide`;
   const points = result?.range === range ? result.points : null;
-  const loading = confirmed && points === null;
+  const loading = confirmed !== false && points === null;
 
   useEffect(() => {
-    if (confirmed) activeRangeRef.current?.focus({ preventScroll: true });
+    let stored = false;
+    try { stored = localStorage.getItem(wealthGateKey) === '1'; } catch { /* private mode */ }
+    skipFocus.current = stored;
+    setConfirmed(stored);
+  }, []);
+
+  useEffect(() => {
+    if (!confirmed) return;
+    if (skipFocus.current) {
+      skipFocus.current = false;
+      return;
+    }
+    activeRangeRef.current?.focus({ preventScroll: true });
   }, [confirmed]);
+
+  const confirmGate = () => {
+    try { localStorage.setItem(wealthGateKey, '1'); } catch { /* private mode */ }
+    setConfirmed(true);
+  };
 
   useEffect(() => {
     if (!confirmed) return;
@@ -114,7 +133,7 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
 
   const active = cursor === null ? null : chart?.coordinates[cursor];
   const lastIndex = (chart?.coordinates.length ?? 1) - 1;
-  const visiblePath = confirmed ? chart?.path : previewPath;
+  const visiblePath = confirmed === false ? previewPath : chart?.path;
   const areaPath = visiblePath ? `${visiblePath} V${plot.bottom} H0 Z` : null;
 
   const hidePointerLight = () => pointerLightRef.current?.removeAttribute('data-lit');
@@ -177,9 +196,9 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   const summary = (
     <div className={split ? styles.chartToolbar : styles.summary}>{subtitle}{rangeControls}</div>
   );
-  const consent = !confirmed && (
+  const consent = confirmed === false && (
     <div className={styles.overlay}>
-      <WealthFundConsent copy={copy.gate} onConfirm={() => setConfirmed(true)} />
+      <WealthFundConsent copy={copy.gate} onConfirm={confirmGate} />
     </div>
   );
   const retryChart = (
@@ -193,7 +212,7 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
       </button>
     </div>
   );
-  const workstationPlot: TimeSeriesPlotState = !confirmed
+  const workstationPlot: TimeSeriesPlotState = confirmed === false
     ? { kind: 'preview', points: previewPoints }
     : Array.isArray(points) ? { kind: 'ready', points }
     : loading ? { kind: 'loading', label: copy.chartLoading }
@@ -306,7 +325,7 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
 
   return (
     <section className={split ? styles.section : `${styles.section} ${styles.glassSection}`}
-      aria-labelledby="wealth-heading" data-confirmed={confirmed} data-appearance={darkGlass ? 'dark' : undefined}>
+      aria-labelledby="wealth-heading" data-confirmed={confirmed ?? undefined} data-appearance={darkGlass ? 'dark' : undefined}>
       <div className={styles.container}>
         <div className={styles.stage} data-layout={split ? layout : undefined}>
           {split ? (
