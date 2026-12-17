@@ -11,6 +11,7 @@ import { TimeSeriesPlot, type TimeSeriesPlotState } from '@/ui/components/TimeSe
 import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
 import { WealthFundConsent } from './WealthFundConsent';
 import { WealthLiquidGlass } from './WealthLiquidGlass';
+import { isMarketSeries, MarketScaleChart, type MarketSeries } from './asset-management-v3/MarketScaleChart';
 import styles from './WealthServiceHero.module.css';
 
 const dateOptions = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
@@ -50,8 +51,8 @@ const previewPoints = previewProfile.map(([date, value]) => ({ date, value }));
 
 type ChartResult = { range: FundPositionRange; points: FundPositionPoint[] | 'unavailable' };
 
-export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', darkGlass = false }: {
-  copy: WealthCopy['redesign']['hero']; heroTypewriter: WealthCopy['heroTypewriter']; layout?: 'stacked' | 'split'; darkGlass?: boolean;
+export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', darkGlass = false, marketChart = false }: {
+  copy: WealthCopy['redesign']['hero']; heroTypewriter: WealthCopy['heroTypewriter']; layout?: 'stacked' | 'split'; darkGlass?: boolean; marketChart?: boolean;
 }) => {
   const { locale, t } = useServiceLocale();
   const split = layout === 'split';
@@ -62,6 +63,8 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   const [confirmed, setConfirmed] = useState<boolean | null>(null);
   const skipFocus = useRef(false);
   const [result, setResult] = useState<ChartResult | null>(null);
+  const [market, setMarket] = useState<MarketSeries | null>(null);
+  const [marketStatus, setMarketStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const [retry, setRetry] = useState(0);
   const [cursor, setCursor] = useState<number | null>(null);
   const activeRangeRef = useRef<HTMLButtonElement>(null);
@@ -95,7 +98,7 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   };
 
   useEffect(() => {
-    if (!confirmed) return;
+    if (!confirmed || marketChart) return;
     const controller = new AbortController();
     const { signal } = controller;
     const load = async () => {
@@ -111,7 +114,28 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
     };
     void load();
     return () => controller.abort();
-  }, [confirmed, range, retry]);
+  }, [confirmed, marketChart, range, retry]);
+
+  useEffect(() => {
+    if (!confirmed || !marketChart) return;
+    const controller = new AbortController();
+    const load = async () => {
+      setMarketStatus('loading');
+      try {
+        const response = await fetch(`/api/fund-market-value/${range}`, { signal: controller.signal, cache: 'no-store' });
+        if (!response.ok) throw new Error('unavailable');
+        const data: unknown = await response.json();
+        if (controller.signal.aborted) return;
+        if (!isMarketSeries(data)) throw new Error('invalid');
+        setMarket(data);
+        setMarketStatus('ready');
+      } catch {
+        if (!controller.signal.aborted) setMarketStatus('unavailable');
+      }
+    };
+    void load();
+    return () => controller.abort();
+  }, [confirmed, marketChart, range, retry]);
 
   const chart = useMemo(() => {
     if (split || !Array.isArray(points)) return null;
@@ -176,15 +200,16 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
   const chartTitle = `${copy.chartSeries}. ${copy.ranges[fundPositionRanges.indexOf(range)]}.`;
   const chartInstructions = t('Use Left and Right arrow keys to explore points, or Home and End to jump to the first and last point.');
   const title = <h1 id="wealth-heading" className={styles.title}>{copy.title}</h1>;
-  const subtitle = <p className={split ? styles.chartTitle : styles.description}>{confirmed ? copy.body : null}</p>;
-  const rangeControls = (
+  const subtitle = marketChart ? null : <p className={split ? styles.chartTitle : styles.description}>{confirmed ? copy.body : null}</p>;
+  const rangeButtons = (
     <div className={split ? styles.chartRanges : styles.ranges} role="group" aria-label={copy.rangeLabel} inert={!confirmed}>
       {fundPositionRanges.map((option, index) => (
         <button key={option} ref={range === option ? activeRangeRef : undefined}
           type="button" aria-pressed={range === option} aria-controls={split ? plotId : undefined}
           onClick={() => {
             if (option === range) return;
-            setResult(null);
+            if (marketChart) setMarketStatus('loading');
+            else setResult(null);
             setRange(option);
             setCursor(null);
           }}>
@@ -193,6 +218,9 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
       ))}
     </div>
   );
+  const rangeControls = marketChart
+    ? <div className={styles.rangeBlock}><p className={styles.fundName}>{copy.body}</p>{rangeButtons}</div>
+    : rangeButtons;
   const summary = (
     <div className={split ? styles.chartToolbar : styles.summary}>{subtitle}{rangeControls}</div>
   );
@@ -234,6 +262,27 @@ export const WealthServiceHero = ({ copy, heroTypewriter, layout = 'stacked', da
       <figcaption id={`${chartId}-disclaimer`} className={styles.cardDisclaimer}>
         <strong>{copy.disclaimerLabel}:</strong>{' '}{copy.risk}
       </figcaption>
+    </figure>
+  ) : marketChart ? (
+    <figure inert={!confirmed} className={styles.fund} aria-label={copy.chartSeries}>
+      {confirmed && (
+        <MarketScaleChart
+          className={styles.marketPlot}
+          points={market?.points ?? null}
+          loading={marketStatus === 'loading'}
+          unavailable={marketStatus === 'unavailable'}
+          onRetry={() => {
+            setMarket(null);
+            setMarketStatus('loading');
+            setRetry((value) => value + 1);
+          }}
+          label={`${copy.chartSeries}. ${copy.ranges[fundPositionRanges.indexOf(range)]}.`}
+          formatDate={(date) => dateFormatter.format(date)}
+          formatMonth={(date) => monthFormatter.format(date)}
+          unavailableLabel={copy.chartUnavailable}
+          retryLabel={copy.chartRetry}
+        />
+      )}
     </figure>
   ) : (
     <figure inert={!confirmed} className={styles.fund} aria-label={copy.chartSeries}>

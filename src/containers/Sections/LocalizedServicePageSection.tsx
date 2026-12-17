@@ -109,7 +109,8 @@ export const LocalizedServicePageSection = ({
                 tagline={dictionary.settlement.heroTypewriter} />
             ) : service === 'wealth-asset-management' && wealthVariant !== 'v1' ? (
               <WealthServiceHero copy={dictionary.wealth.redesign.hero} heroTypewriter={dictionary.wealth.heroTypewriter}
-                layout={wealthVariant === 'v2' ? 'split' : 'stacked'} darkGlass={wealthVariant === 'glass'} />
+                layout={wealthVariant === 'v2' ? 'split' : 'stacked'} darkGlass={wealthVariant === 'glass'}
+                marketChart={wealthVariant === 'current'} />
             ) : service === 'settlement-custody' && settlementVariant !== 'archived' ? (
               <PrinciplesSection stacked hero copy={marketingDictionaries[locale].home.principles}
                 appearance="light"

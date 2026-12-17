@@ -1,0 +1,266 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  container-type: inline-size;
+  min-block-size: calc(100svh - var(--site-header-height, 78px));
+  padding-block: 32px 36px;
+  background: var(--bg-soft);
+  color: var(--text-primary);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: calc(100% - 64px);
+  max-width: 1320px;
+  min-block-size: 0;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(36px, 5cqi, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.rangeBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fundName {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ranges {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 16%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-page) 72%, transparent);
+}
+
+.ranges button {
+  min-width: 52px;
+  min-height: 36px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.ranges button[aria-pressed='true'] {
+  background: var(--action-primary);
+  color: var(--text-inverse);
+}
+
+.ranges button:hover:not([aria-pressed='true'], :disabled) {
+  background: var(--action-soft);
+  color: var(--text-primary);
+}
+
+.ranges button:disabled { opacity: .45; cursor: default; }
+
+.ranges button:focus-visible,
+.plot:focus-visible,
+.retry:focus-visible {
+  outline: 2px solid var(--action-focus);
+  outline-offset: 2px;
+}
+
+.note {
+  max-width: 46rem;
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chart {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  margin: 28px 0 0;
+}
+
+.plotWrap {
+  position: relative;
+  flex: 1;
+  min-block-size: 180px;
+}
+
+.plot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.grid {
+  stroke: color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  animation: drawArea 1.15s ease forwards;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-blue-500);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  animation: drawLine 1.15s ease forwards;
+}
+
+.plot[data-loading] .line,
+.plot[data-loading] .area {
+  opacity: .35;
+}
+
+.guide {
+  stroke: color-mix(in srgb, var(--color-blue-500) 28%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.dotFilled {
+  fill: var(--color-blue-500);
+  stroke: var(--bg-soft);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.axisLabel {
+  fill: var(--text-secondary);
+  font-size: 11px;
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  top: var(--tip-y);
+  left: clamp(72px, var(--tip-x), calc(100% - 72px));
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-blue-500);
+  color: var(--text-inverse);
+  font-size: 12px;
+  line-height: 1.3;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tooltip[data-place='above'] { transform: translate(-50%, calc(-100% - 14px)); }
+.tooltip[data-place='below'] { transform: translate(-50%, 14px); }
+
+.state {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.retry {
+  min-height: 40px;
+  margin-top: 12px;
+  padding-inline: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 24%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gate {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  margin-top: clamp(40px, 6vh, 72px);
+}
+
+.gate form,
+.gate .note { width: min(560px, 100%); }
+
+.gate .note { margin: 0; text-align: center; }
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawArea {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .area {
+    clip-path: none;
+    animation: none;
+  }
+  .ranges button { animation: none; transition: none; }
+}
+
+@media (max-width: 900px) {
+  .header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .container { width: calc(100% - 40px); }
+  .chart { margin-top: 20px; }
+}
+
+@media (max-width: 767px) {
+  .section { padding-block: 20px 24px; }
+  .heading { font-size: clamp(30px, 9cqi, 44px); }
+  .plotWrap { min-block-size: 220px; }
+}
