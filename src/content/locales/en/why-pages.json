@@ -22,7 +22,6 @@
           "detail": "Depository, settlement and fund platforms"
         }
       ],
-      "providersTitle": "Depositories and Fund Platforms",
       "providers": [
         {
           "title": "MarketAxess",
@@ -140,14 +139,15 @@
       ],
       "lead": "Our partners help scale our platform architecture and expand our creative potential. We’re early adopters of emerging technologies.",
       "items": [
+        "AWS",
+        "Amazon Redshift",
+        "MySQL",
         ".NET Core",
         "PHP",
+        "Python",
         "Laravel",
-        "WebSocket",
         "Node.js",
-        "NestJS",
-        "React",
-        "Python"
+        "React"
       ]
     },
     "specialist": {
@@ -178,9 +178,10 @@
     "description": "Regulated entities, client asset arrangements, independent audit and clear fee principles. How EMFI keeps client assets accounted for.",
     "relationships": {
       "titleLines": [
-        "Quoted."
+        "Quoted.",
+        "Worldwide."
       ],
-      "lead": "International newsrooms and specialist publications quote EMFI’s research and market commentary.",
+      "lead": "International newsrooms and specialist publications quote EMFI’s research and market commentary. Coverage spans global wire services, financial press and regional titles that turn to EMFI for emerging-market insight, fixed-income perspective and timely views on the stories moving capital across borders.",
       "items": [
         {
           "title": "FCA",
@@ -275,11 +276,11 @@
       "items": [
         {
           "title": "Custody",
-          "body": "Basis-point rate, asset basis, tier and any monthly minimum."
+          "body": "Basis-point rate, asset basis, tier and any monthly minimum, as set out in the applicable schedule."
         },
         {
           "title": "Execution",
-          "body": "Ticket charges, market or venue charges and applicable minimums."
+          "body": "Ticket charges, market or venue charges and applicable minimums, including how those charges scale with volume."
         },
         {
           "title": "Settlement & infrastructure",
@@ -287,7 +288,7 @@
         },
         {
           "title": "Cash and other services",
-          "body": "Applicable interest, account and service charges, including the calculation basis."
+          "body": "Applicable interest, account and service charges, including the calculation basis and when those charges apply."
         }
       ]
     },

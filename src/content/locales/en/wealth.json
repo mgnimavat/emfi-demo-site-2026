@@ -118,14 +118,14 @@
           "role": "Fund administration"
         },
         {
-          "id": "northern-trust",
-          "name": "Northern Trust",
-          "role": "Service Provider"
-        },
-        {
           "id": "audit",
           "name": "Baker Tilly",
           "role": "Fund audit"
+        },
+        {
+          "id": "northern-trust",
+          "name": "Northern Trust",
+          "role": "Service Provider"
         },
         {
           "id": "emfi",

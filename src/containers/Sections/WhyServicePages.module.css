@@ -375,23 +375,6 @@
   margin-inline: auto;
   container-type: inline-size;
 }
-/* Match home Dependable split carousel title. */
-.providers > h3 {
-  margin: 0 0 36px;
-  color: #071932;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  text-align: center;
-}
-@media (min-width: 600px) {
-  .providers > h3 {
-    white-space: nowrap;
-    line-height: 1;
-  }
-}
 /* Same vertical peek as home Dependable: active row + half of the next. */
 .providersCarousel {
   width: 100%;
@@ -470,6 +453,26 @@
   background: #e6effb;
   overflow: hidden;
 }
+/* No hover motion or caption reveal on slider logo cards. */
+.providersCarousel .provider,
+.providersCarousel a.provider {
+  transition: none;
+  transform: none;
+}
+.providersCarousel .providerBrand {
+  transition: none;
+  transform: none;
+  translate: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .providersCarousel .provider:hover,
+  .providersCarousel a.provider:hover,
+  .providersCarousel .provider:hover .providerBrand,
+  .providersCarousel a.provider:hover .providerBrand {
+    transform: none;
+    translate: none;
+  }
+}
 .providersCarousel .providerBrand {
   max-width: 100%;
   width: 100%;
@@ -501,21 +504,17 @@
   width: 100%;
   min-width: 0;
 }
-.relationshipGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Quoted. peek slider: same light-blue cards as Depositories / Technology Partners. */
+.relationshipProviders .providersCarouselRow > .providerItem > .provider {
+  min-height: 118px;
+  height: 118px;
+  padding: 22px 16px;
+  border: 1px solid #c5d6ef;
+  border-radius: 16px;
+  background: #e6effb;
 }
-.relationshipGrid > .providerItem {
-  display: flex;
-  min-width: 0;
-}
-.relationshipGrid > .providerItem > .provider {
-  flex: 1;
-  min-width: 0;
+.relationshipProviders .providerBrand {
+  height: 58px;
 }
 /* Dependable v1: two rows of three logos per slide, previous and next slides partly in view. */
 .relationshipCarousel {
@@ -1093,43 +1092,20 @@ a.provider:focus-visible {
 .conditions {
   position: relative;
   display: grid;
-  gap: var(--space-5);
+  gap: clamp(1.25rem, 2.4cqi, 1.75rem);
   box-sizing: border-box;
   width: 100%;
   min-height: 100%;
-  padding: clamp(var(--space-6), 3cqi, var(--space-7));
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-blue-200) 60%, transparent);
-  border-radius: var(--radius-card);
-  background:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--color-blue-100) 22%, var(--bg-page)) 0%,
-      var(--bg-page) 46%,
-      var(--bg-page) 100%
-    );
-  isolation: isolate;
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--color-blue-500) 7%, transparent),
-    0 12px 32px color-mix(in srgb, var(--color-blue-500) 8%, transparent);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  isolation: auto;
 }
 .conditions::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  z-index: 1;
-  width: 4px;
-  background: linear-gradient(
-    180deg,
-    var(--color-blue-500),
-    var(--color-blue-550) 55%,
-    color-mix(in srgb, var(--color-blue-200) 55%, transparent)
-  );
-}
-.conditions > * {
-  position: relative;
-  z-index: 1;
+  content: none;
 }
 .conditions h3 {
   margin: 0;
@@ -1137,39 +1113,89 @@ a.provider:focus-visible {
   font-size: clamp(21px, 2cqi, 28px);
   font-weight: 700;
   letter-spacing: -.03em;
+  line-height: 1.2;
+  text-transform: none;
 }
 .conditionsNote {
   margin: 0;
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid color-mix(in srgb, var(--color-blue-100) 70%, transparent);
+  padding-block: 0.15rem;
+  padding-inline-start: 1rem;
+  border: 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-blue-500) 55%, transparent);
+  background: none;
   color: var(--text-secondary);
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 .conditions ul {
+  --conditions-mark: 36px;
+  --conditions-rail: calc(var(--conditions-mark) / 2 - 0.5px);
+  position: relative;
   display: grid;
-  gap: var(--space-4);
+  gap: clamp(1.15rem, 2cqi, 1.55rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.conditions ul::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--conditions-mark) / 2 - 1px);
+  inset-inline-start: var(--conditions-rail);
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-blue-500) 55%, transparent),
+    color-mix(in srgb, var(--color-blue-200) 65%, transparent) 50%,
+    color-mix(in srgb, var(--color-blue-500) 35%, transparent)
+  );
+  pointer-events: none;
+}
 .conditions li {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--conditions-mark) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-3);
+  column-gap: 0.9rem;
+  padding: 0;
   color: var(--text-primary);
-  font-size: 15px;
-  line-height: 1.45;
+  font-size: clamp(15px, 1.35cqi, 17px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.015em;
 }
 .conditionMark {
+  position: relative;
+  z-index: 1;
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
+  width: var(--conditions-mark);
+  height: var(--conditions-mark);
+  margin: 0;
   aspect-ratio: 1;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   background: var(--color-blue-500);
   color: var(--text-inverse);
+  box-shadow: 0 0 0 4px var(--bg-soft, #f0f4f9);
+  transition:
+    background-color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .conditions li:is(:hover, :focus-within) .conditionMark {
+    background: var(--bg-soft, #f0f4f9);
+    color: var(--color-blue-500);
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-blue-500),
+      0 0 0 4px var(--bg-soft, #f0f4f9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conditionMark {
+    transition: none;
+  }
 }
 .contentBand[id='direct-benefits'] .introCopy,
 .page[data-pillar='dependable'] .contentBand:is([id='client-assets'], [id='fees']) .introCopy {
@@ -1183,26 +1209,117 @@ a.provider:focus-visible {
   letter-spacing: -.015em;
 }
 .contentBand[id='direct-benefits'] .details[data-layout='benefits'],
+.contentBand[id='specialist'] .details[data-layout='benefits'],
 .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
-/* Direct Means Less: plain icon, title and text, no card box. */
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] {
+/* Know What You Pay: ledger list — no card chrome. */
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] {
   gap: 0;
 }
-/* Same gradient rule between items as in Client Assets. Accounted For. */
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail {
-  padding-block: clamp(1.2rem, 2.2cqi, 1.75rem);
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail {
+  position: relative;
+  padding-block: clamp(1.15rem, 2cqi, 1.55rem);
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail:first-child {
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:first-child {
   padding-block-start: 0;
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail:last-child {
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:last-child {
   padding-block-end: 0;
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail + .detail {
-  background-image: linear-gradient(
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .benefitCard {
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-areas:
+    'icon title'
+    'body body';
+  column-gap: var(--space-3);
+  row-gap: 0.45rem;
+  align-items: start;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  isolation: auto;
+}
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .benefitCard::before,
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .benefitCard::after {
+  content: none;
+}
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detailIcon {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-blue-500);
+  color: var(--text-inverse, #fff);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  place-items: center;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition:
+    background-color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .benefitHead h3 {
+  align-self: center;
+  font-size: clamp(18px, 1.7cqi, 22px);
+  letter-spacing: -.025em;
+}
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detailCopy .body {
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .benefitCard {
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .detailIcon {
+    background: transparent;
+    color: var(--color-blue-500);
+    box-shadow: inset 0 0 0 1.5px var(--color-blue-500);
+    transform: none;
+  }
+  .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .benefitHead h3 {
+    color: var(--color-blue-500);
+  }
+}
+/* Direct Means Less + Not Everything Fits a Dropdown: plain icon, title and text, no card box. */
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] {
+  gap: 0;
+}
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail {
+  position: relative;
+  padding-block: clamp(1.2rem, 2.2cqi, 1.75rem);
+}
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:first-child {
+  padding-block-start: 0;
+}
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:last-child {
+  padding-block-end: 0;
+}
+/* Bottom gradient rule — brightens / thickens on hover. */
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:not(:last-child)::after,
+.page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
     90deg,
     transparent 0%,
     color-mix(in srgb, var(--color-blue-500) 45%, transparent) 18%,
@@ -1210,11 +1327,36 @@ a.provider:focus-visible {
     color-mix(in srgb, var(--color-blue-500) 35%, transparent) 82%,
     transparent 100%
   );
-  background-repeat: no-repeat;
-  background-position: top center;
-  background-size: 100% 1px;
+  opacity: 0.7;
+  transition:
+    opacity .45s cubic-bezier(0.22, 1, 0.36, 1),
+    height .45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter .45s cubic-bezier(0.22, 1, 0.36, 1),
+    background .45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .benefitCard {
+@media (hover: hover) and (pointer: fine) {
+  .contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:is(:hover, :focus-within):not(:last-child)::after,
+  .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within):not(:last-child)::after {
+    height: 1.5px;
+    opacity: 1;
+    filter: saturate(1.15);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-blue-500) 55%, transparent) 12%,
+      color-mix(in srgb, var(--color-blue-500) 85%, transparent) 50%,
+      color-mix(in srgb, var(--color-blue-500) 45%, transparent) 88%,
+      transparent 100%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:not(:last-child)::after,
+  .page[data-pillar='dependable'] .contentBand[id='fees'] .details[data-layout='benefits'] .detail:not(:last-child)::after {
+    transition: none;
+  }
+}
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .benefitCard {
   padding: 0;
   overflow: visible;
   border: 0;
@@ -1222,20 +1364,21 @@ a.provider:focus-visible {
   background: none;
   box-shadow: none;
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .benefitCard::before,
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .benefitCard::after {
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .benefitCard::before,
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .benefitCard::after {
   content: none;
 }
-/* Solid navy circle with a white icon above the title instead of the numbered box. */
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .benefitCard {
-  grid-template-columns: minmax(0, 1fr);
+/* Solid navy circle with a white icon beside the title. */
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .benefitCard {
+  grid-template-columns: 48px minmax(0, 1fr);
   grid-template-areas:
-    'icon'
-    'title'
-    'body';
-  row-gap: var(--space-3);
+    'icon title'
+    'body body';
+  column-gap: var(--space-3);
+  row-gap: 0.45rem;
+  align-items: start;
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detailIcon[data-outline] {
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detailIcon[data-outline] {
   width: 48px;
   height: 48px;
   margin: 0;
@@ -1243,19 +1386,29 @@ a.provider:focus-visible {
   border-radius: 50%;
   background: var(--color-blue-500);
   color: var(--text-inverse, #fff);
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition:
+    background-color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    color .45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow .45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.contentBand[id='direct-benefits'] .details[data-layout='benefits'] .benefitHead h3 {
-  align-self: start;
+.contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .benefitHead h3 {
+  align-self: center;
 }
 @media (hover: hover) and (pointer: fine) {
-  .contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .benefitCard {
+  .contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .benefitCard {
     transform: none;
     border-color: transparent;
     box-shadow: none;
   }
-  .contentBand[id='direct-benefits'] .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .detailIcon[data-outline] {
-    background: var(--color-blue-500);
+  .contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .detailIcon[data-outline] {
+    background: transparent;
+    color: var(--color-blue-500);
+    box-shadow: inset 0 0 0 1.5px var(--color-blue-500);
     transform: none;
+  }
+  .contentBand:is([id='direct-benefits'], [id='specialist']) .details[data-layout='benefits'] .detail:is(:hover, :focus-within) .benefitHead h3 {
+    color: var(--color-blue-500);
   }
 }
 .page[data-pillar='dependable'] .contentBand[id='client-assets'] .bandContainer {
@@ -1275,6 +1428,96 @@ a.provider:focus-visible {
 .page[data-pillar='dependable'] .contentBand[id='client-assets'] .lead {
   max-width: min(58rem, 100%);
   text-wrap: pretty;
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserViewport {
+  position: relative;
+}
+/* Edge wash over peeking slides — match Technology Partners / platform teaser. */
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserViewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    var(--bg-soft) 0%,
+    color-mix(in srgb, var(--bg-soft) 82%, transparent) 42%,
+    transparent 100%
+  );
+}
+[dir='rtl'] .page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserViewport::after {
+  right: auto;
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-soft) 0%,
+    color-mix(in srgb, var(--bg-soft) 82%, transparent) 42%,
+    transparent 100%
+  );
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserCard {
+  height: 17.6rem;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserCard,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserCard[data-inverse],
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserCard[data-plain] {
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  box-shadow: none;
+  opacity: 1;
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserCard,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserCard[data-inverse],
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserCard[data-plain] {
+  background: var(--color-white);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-blue-100);
+  opacity: 0.62;
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserCode {
+  color: var(--text-inverse-muted);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserCode {
+  color: var(--text-muted);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserIcon {
+  background: var(--color-white);
+  color: var(--color-blue-500);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserIcon {
+  background: var(--color-blue-500);
+  color: var(--text-inverse);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserIcon,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserCode,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] h3,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='false'] .teaserBody {
+  opacity: 0.22;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserIcon,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserCode,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] h3,
+.page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserSlide[data-active='true'] .teaserBody {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserViewport {
+    --teaser-card: calc((100cqi - var(--teaser-gap)) / 1.5);
+  }
+  .page[data-pillar='dependable'] .contentBand[id='client-assets'] .teaserCard {
+    height: 18.8rem;
+  }
 }
 .teaserControls {
   display: flex;
@@ -1313,6 +1556,23 @@ a.provider:focus-visible {
 }
 [dir='rtl'] .teaserControl svg { transform: scaleX(-1); }
 .teaserCarousel { min-width: 0; }
+.teaserCarouselWithControls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  container-type: inline-size;
+  --teaser-gap: 1rem;
+  --teaser-card: min(19rem, calc(100cqi - 3.75rem));
+  --teaser-step: calc(var(--teaser-card) + var(--teaser-gap));
+}
+.teaserCarouselWithControls .teaserViewport {
+  align-self: stretch;
+  width: 100%;
+}
+.teaserCarouselWithControls .teaserControls {
+  width: var(--teaser-card);
+}
 .teaserViewport {
   overflow: hidden;
   min-width: 0;
@@ -1344,6 +1604,14 @@ a.provider:focus-visible {
   display: flex;
   flex: none;
   width: var(--teaser-card);
+}
+.teaserSlide[data-active='false'] .teaserCard {
+  opacity: 0.62;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.teaserSlide[data-active='true'] .teaserCard {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .teaserCard {
   display: flex;
@@ -1402,10 +1670,10 @@ a.provider:focus-visible {
 .teaserCard h3 {
   margin: 0;
   color: inherit;
-  font-size: clamp(22px, 1.8cqi, 28px);
+  font-size: clamp(28px, 1.8cqi, 28px);
   font-weight: 700;
   letter-spacing: -.03em;
-  line-height: 1.2;
+  line-height: 1.5;
 }
 .teaserBody {
   margin: 0;
@@ -1466,20 +1734,19 @@ a.provider:focus-visible {
 }
 .page[data-pillar='dependable'] .contentBand[id='regulation'] .introCopy {
   gap: var(--space-4);
+  max-width: none;
 }
 .page[data-pillar='dependable'] .contentBand[id='regulation'] .lead {
   font-size: 22px;
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: -.015em;
+  text-wrap: pretty;
 }
 .page[data-pillar='dependable'] .contentBand[id='regulation'] .bandContent {
   width: 100%;
   min-width: 0;
   align-self: center;
-}
-.page[data-pillar='dependable'] .contentBand[id='regulation'] .relationshipGrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .page[data-pillar='dependable'] .contentBand:is([id='client-assets'], [id='fees']) .bandTitle {
   overflow-wrap: normal;
@@ -1573,36 +1840,55 @@ a.provider:focus-visible {
     align-content: center;
     gap: var(--space-5);
   }
-  /* v1 carousel: headline and sub-headline stacked on the left, logo slider on the right. */
+  /* Quoted.: 50% logo slider | 50% copy (logos stay on the left). */
   .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .bandContainer {
     align-items: center;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 80px);
   }
+  .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .bandContent {
+    order: 1;
+  }
   .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .bandIntro {
+    order: 2;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: var(--space-5);
-    max-width: 32rem;
+    align-content: center;
+    gap: clamp(var(--space-5), 3cqi, var(--space-7));
+    max-width: none;
   }
-  .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .bandTitle {
-    font-size: clamp(38px, 5cqi, 72px);
+  .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .introCopy {
+    max-width: none;
+  }
+  .page[data-pillar='dependable'] .contentBand[id='regulation'][data-variant='carousel'] .lead {
+    font-size: clamp(18px, 1.6cqi, 22px);
   }
   .contentBand[id='dma'] .bandContainer {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
     gap: clamp(40px, 5.5vw, 88px);
   }
   .page[data-pillar='responsive'] .contentBand[id='specialist'][data-layout='product'] .bandContainer {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     align-items: center;
-    gap: clamp(32px, 5vw, 72px);
+    gap: clamp(20px, 2.5vw, 40px);
+  }
+  .page[data-pillar='responsive'] .contentBand[id='specialist'] .bandContent {
+    order: 1;
   }
   .page[data-pillar='responsive'] .contentBand[id='specialist'] .bandIntro {
+    order: 2;
     margin-bottom: 0;
+    align-content: center;
+  }
+  .page[data-pillar='responsive'] .contentBand[id='specialist'] .bandTitle {
+    overflow-wrap: normal;
+  }
+  .page[data-pillar='responsive'] .contentBand[id='specialist'] .bandTitle > span {
+    white-space: nowrap;
   }
   .page[data-pillar='responsive'] .contentBand[id='specialist'] .details[data-layout='benefits'] {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    gap: 0;
   }
   .page[data-pillar='responsive'] .contentBand:is([id='workstation'], [id='dashboard'], [id='mobile']) {
     overflow: visible;
@@ -1639,14 +1925,11 @@ a.provider:focus-visible {
   }
   .page[data-pillar='responsive'] .contentBand[id='partners'] .bandContainer {
     align-items: center;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 80px);
-  }
-  .page[data-pillar='responsive'] .contentBand[id='partners'] .bandContent {
-    order: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
   }
   .page[data-pillar='responsive'] .contentBand[id='partners'] .bandIntro {
-    order: 2;
+    margin-bottom: 0;
     align-content: center;
   }
   .page[data-pillar='responsive'] .contentBand[id='partners'] .bandTitle {
@@ -1715,9 +1998,6 @@ a.provider:focus-visible {
   .page[data-pillar='dependable'] .contentBand:is([id='entities'], [id='regulation']) .bandTitle {
     font-size: clamp(42px, 7.2cqi, 96px);
   }
-  .page[data-pillar='dependable'] .contentBand[id='regulation'] .bandTitle {
-    font-size: clamp(38px, 6.2cqi, 84px);
-  }
   .contentBand[data-layout='split'] .callout {
     font-size: clamp(24px, 2.4cqi, 32px);
     line-height: 1.15;
@@ -1772,17 +2052,7 @@ a.provider:focus-visible {
     background-size: 100% 1px;
   }
 }
-@media (max-width: 900px) {
-  .relationshipGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 599px) {
-  .relationshipGrid { gap: var(--space-3); }
-}
 
-.page[data-pillar='responsive'] .contentBand[id='partners'] {
-  background: var(--bg-soft);
-  color: var(--text-primary);
-}
 .page[data-pillar='responsive'] .contentBand[id='partners'] .bandIntro {
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -1804,19 +2074,204 @@ a.provider:focus-visible {
   letter-spacing: -.015em;
   text-wrap: pretty;
 }
-.partnerGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Fade wash for Technology Partners (section sits on white / --bg-page). */
+.partnersCarousel .providersCarouselViewport::after {
+  background: linear-gradient(
+    to top,
+    var(--bg-page) 0%,
+    color-mix(in srgb, var(--bg-page) 82%, transparent) 42%,
+    transparent 100%
+  );
+}
+.partnersCarousel .providersCarouselSlide[data-active='false'] .partnerCard {
+  opacity: 0.62;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.partnersCarousel .providersCarouselSlide[data-active='false'] .partnerMark {
+  opacity: 0.22;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.partnersCarousel .providersCarouselSlide[data-active='true'] .partnerCard {
+  opacity: 1;
+}
+.partnersCarousel .providersCarouselSlide[data-active='true'] .partnerMark {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.partnersCarousel .providersCarouselRow > .providerItem {
+  display: flex;
+  min-width: 0;
+}
+.partnersCarousel .providersCarouselRow > .providerItem > .partnerCard {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 118px;
+  height: 118px;
+  padding: 22px 16px;
+  border: 1px solid #c5d6ef;
+  border-radius: 16px;
+  background: #e6effb;
+  color: #071932;
+}
+/* Logo-only cards sized like Dependable / Depositories (~58px marks). */
+.partnersCarousel .partnerMark {
+  width: auto;
+  height: 58px;
+  max-width: min(168px, 100%);
+  border-radius: 0;
+  background: transparent;
+  color: #071932;
+}
+.partnersCarousel .partnerMark svg {
+  width: auto;
+  height: 58px;
+  max-width: min(168px, 100%);
+}
+.partnersCarousel .partnerMark[data-mark='.NET Core'] svg {
+  width: auto;
+  height: 36px;
+  max-width: min(168px, 100%);
+}
+/* Whole-pixel box (304×182) so the wide AWS mark stays crisp on 1x screens. */
+.partnersCarousel .partnerMark[data-mark='AWS'] {
+  width: 90px;
+  height: 54px;
+  max-width: none;
+  transform: translateY(5px);
+}
+.partnersCarousel .partnerMark[data-mark='AWS'] svg {
+  width: 90px;
+  height: 54px;
+  max-width: none;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+.partnersCarousel .partnerMark[data-mark='MySQL'] {
+  width: 95px;
+  height: 95px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='MySQL'] svg {
+  width: 95px;
+  height: 95px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='PHP'] {
+  width: 87px;
+  height: 87px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='PHP'] svg {
+  width: 87px;
+  height: 87px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='Laravel'] {
+  width: 64px;
+  height: 64px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='Laravel'] svg {
+  width: 64px;
+  height: 64px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='Amazon Redshift'] {
+  width: 117px;
+  height: 50px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='Amazon Redshift'] img {
+  display: block;
+  width: 117px;
+  height: 50px;
+  object-fit: contain;
+}
+.partnersCarousel .partnerMark[data-mark='Python'] {
+  width: 150px;
+  height: 36px;
+  max-width: none;
+}
+.partnersCarousel .partnerMark[data-mark='Python'] img {
+  display: block;
+  width: 150px;
+  height: 36px;
+  object-fit: contain;
+}
+@media (max-width: 599px) {
+  .partnersCarousel .providersCarouselRow > .providerItem > .partnerCard {
+    min-height: 112px;
+    height: 112px;
+    padding: var(--space-2);
+  }
+  .partnersCarousel .partnerMark,
+  .partnersCarousel .partnerMark svg {
+    height: 48px;
+  }
+  .partnersCarousel .partnerMark[data-mark='.NET Core'] svg {
+    height: 30px;
+  }
+  .partnersCarousel .partnerMark[data-mark='AWS'] {
+    width: 72px;
+    height: 43px;
+  }
+  .partnersCarousel .partnerMark[data-mark='AWS'] svg {
+    width: 72px;
+    height: 43px;
+  }
+  .partnersCarousel .partnerMark[data-mark='MySQL'] {
+    width: 79px;
+    height: 79px;
+  }
+  .partnersCarousel .partnerMark[data-mark='MySQL'] svg {
+    width: 79px;
+    height: 79px;
+  }
+  .partnersCarousel .partnerMark[data-mark='PHP'] {
+    width: 73px;
+    height: 73px;
+  }
+  .partnersCarousel .partnerMark[data-mark='PHP'] svg {
+    width: 73px;
+    height: 73px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Laravel'] {
+    width: 53px;
+    height: 53px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Laravel'] svg {
+    width: 53px;
+    height: 53px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Amazon Redshift'] {
+    width: 99px;
+    height: 43px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Amazon Redshift'] img {
+    width: 99px;
+    height: 43px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Python'] {
+    width: 124px;
+    height: 30px;
+  }
+  .partnersCarousel .partnerMark[data-mark='Python'] img {
+    width: 124px;
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partnersCarousel .partnerCard,
+  .partnersCarousel .partnerMark {
+    transition: none;
+  }
 }
 .partnerCard {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
+  gap: 0;
   box-sizing: border-box;
   min-height: 112px;
   padding: var(--space-4) var(--space-3);
@@ -1824,7 +2279,7 @@ a.provider:focus-visible {
   border-radius: var(--radius-card);
   background: var(--color-white);
   color: var(--text-primary);
-  text-align: start;
+  text-align: center;
 }
 .partnerMark {
   display: grid;
@@ -1844,12 +2299,6 @@ a.provider:focus-visible {
 .partnerMark[data-mark='.NET Core'] svg {
   width: 34px;
   height: 16px;
-}
-.partnerCard strong {
-  font-size: clamp(16px, 1.5cqi, 22px);
-  font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: 1.2;
 }
 
 .page[data-pillar='responsive'] .contentBand[id='platform'] {
@@ -1879,20 +2328,101 @@ a.provider:focus-visible {
   letter-spacing: -.015em;
   text-wrap: pretty;
 }
-.page[data-pillar='responsive'] .contentBand[id='platform'] .action {
-  justify-self: start;
-  width: fit-content;
-  max-width: 100%;
-  margin-block-start: var(--space-2);
-}
 .page[data-pillar='responsive'] .contentBand[id='platform'] .bandTitle {
   overflow-wrap: normal;
 }
 .page[data-pillar='responsive'] .contentBand[id='platform'] .bandTitle > span {
   display: block;
 }
-.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserCard[data-plain] {
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserViewport {
+  position: relative;
+}
+/* Edge wash over peeking slides — same idea as Technology Partners bottom fade. */
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserViewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    var(--bg-page) 0%,
+    color-mix(in srgb, var(--bg-page) 82%, transparent) 42%,
+    transparent 100%
+  );
+}
+[dir='rtl'] .page[data-pillar='responsive'] .contentBand[id='platform'] .teaserViewport::after {
+  right: auto;
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-page) 0%,
+    color-mix(in srgb, var(--bg-page) 82%, transparent) 42%,
+    transparent 100%
+  );
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserCard {
+  height: 17.6rem;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserCard,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserCard[data-inverse],
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserCard[data-plain] {
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  box-shadow: none;
+  opacity: 1;
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserCard,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserCard[data-inverse],
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserCard[data-plain] {
+  background: var(--bg-page);
+  color: var(--text-primary);
   box-shadow: inset 0 0 0 1px var(--color-blue-100);
+  opacity: 0.62;
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserCode {
+  color: var(--text-inverse-muted);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserCode {
+  color: var(--text-muted);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserIcon {
+  background: var(--color-white);
+  color: var(--color-blue-500);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserIcon {
+  background: var(--color-blue-500);
+  color: var(--text-inverse);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserIcon,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserCode,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] h3,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='false'] .teaserBody {
+  opacity: 0.22;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserIcon,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserCode,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] h3,
+.page[data-pillar='responsive'] .contentBand[id='platform'] .teaserSlide[data-active='true'] .teaserBody {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .page[data-pillar='responsive'] .contentBand[id='platform'] .teaserViewport {
+    --teaser-card: calc((100cqi - var(--teaser-gap)) / 1.5);
+  }
+  .page[data-pillar='responsive'] .contentBand[id='platform'] .teaserCard {
+    height: 18.8rem;
+  }
 }
 @media (min-width: 901px) {
   .page[data-pillar='responsive'] .contentBand[id='platform'] .bandContainer {

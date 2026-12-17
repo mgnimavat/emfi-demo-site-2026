@@ -118,14 +118,14 @@
           "role": "Administración del fondo"
         },
         {
-          "id": "northern-trust",
-          "name": "Northern Trust",
-          "role": "Proveedor de servicios"
-        },
-        {
           "id": "audit",
           "name": "Baker Tilly",
           "role": "Auditoría del fondo"
+        },
+        {
+          "id": "northern-trust",
+          "name": "Northern Trust",
+          "role": "Proveedor de servicios"
         },
         {
           "id": "emfi",

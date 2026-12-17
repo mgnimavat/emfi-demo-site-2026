@@ -3,12 +3,10 @@
 import Image from 'next/image';
 import { useReducedMotion, motion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import reveal from './ProviderCardReveal.module.css';
 import styles from './WhyServicePages.module.css';
 
 export type InfrastructureProviderItem = {
   name: string;
-  body?: string;
   href?: string;
   logo?: string;
   logoWidth?: number;
@@ -33,41 +31,37 @@ const chunk = <T,>(list: readonly T[], size: number) => {
 };
 
 const ProviderCard = ({ item }: { item: InfrastructureProviderItem }) => {
-  const { name, body, href, logo, logoWidth, logoHeight, square, showName } = item;
-  const cardClassName = `${styles.provider} ${reveal.card} ${reveal.panel}`;
+  const { name, href, logo, logoWidth, logoHeight, square, showName } = item;
   const width = logoWidth ?? (square ? 76 : 168);
   const height = logoHeight ?? (square ? 76 : 46);
   const content = (
-    <>
-      <div className={`${styles.providerBrand} ${reveal.brand}`} data-provider={name}>
-        {logo ? (
-          <Image
-            src={logo}
-            alt={showName ? '' : name}
-            width={width}
-            height={height}
-            className={square ? styles.squareProviderLogo : styles.providerLogo}
-            unoptimized={logo.endsWith('.png')}
-          />
-        ) : null}
-        {showName ? <strong>{name}</strong> : null}
-      </div>
-      {body ? <span className={reveal.details}>{body}</span> : null}
-    </>
+    <div className={styles.providerBrand} data-provider={name}>
+      {logo ? (
+        <Image
+          src={logo}
+          alt={showName ? '' : name}
+          width={width}
+          height={height}
+          className={square ? styles.squareProviderLogo : styles.providerLogo}
+          unoptimized={logo.endsWith('.png')}
+        />
+      ) : null}
+      {showName ? <strong>{name}</strong> : null}
+    </div>
   );
 
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cardClassName}
+    <a href={href} target="_blank" rel="noopener noreferrer" className={styles.provider}
       aria-label={`${name} (opens in a new tab)`}>
       {content}
     </a>
   ) : (
-    <div className={cardClassName} tabIndex={body ? 0 : undefined}>{content}</div>
+    <div className={styles.provider}>{content}</div>
   );
 };
 
 /**
- * Peek carousel for Direct "Depositories and Fund Platforms".
+ * Peek carousel for Direct infrastructure providers.
  * Three logos per slide. Same vertical peek as the home Dependable slider:
  * active row fully in view, half of the next row below with a white wash.
  */

@@ -31,7 +31,18 @@ const useCarousel = () => {
   return value;
 };
 
-export const TeaserCarousel = ({ items, children }: { items: readonly TeaserItem[]; children: ReactNode }) => {
+const TEASER_AUTOPLAY_MS = 3800;
+
+export const TeaserCarousel = ({
+  items,
+  children,
+  autoplay = false,
+}: {
+  items: readonly TeaserItem[];
+  children: ReactNode;
+  /** Advance slides on a loop (same pace as Technology Partners). */
+  autoplay?: boolean;
+}) => {
   const count = items.length;
   const [index, setIndex] = useState(count);
   const [animate, setAnimate] = useState(true);
@@ -60,6 +71,15 @@ export const TeaserCarousel = ({ items, children }: { items: readonly TeaserItem
     return () => cancelAnimationFrame(frame);
   }, [animate]);
 
+  useEffect(() => {
+    if (!autoplay || count < 2) return;
+    const id = window.setInterval(() => {
+      setAnimate(true);
+      setIndex((current) => current + 1);
+    }, TEASER_AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [autoplay, count]);
+
   const active = count === 0 ? 0 : ((index % count) + count) % count;
 
   return (
@@ -83,13 +103,27 @@ export const TeaserControls = () => {
   );
 };
 
-export const TeaserTrack = ({ label, icons }: { label: string; icons?: readonly TeaserIconName[] }) => {
+export const TeaserTrack = ({
+  label,
+  icons,
+  controlsBelow = false,
+}: {
+  label: string;
+  icons?: readonly TeaserIconName[];
+  /** Place prev/next under the first slide instead of in the band intro. */
+  controlsBelow?: boolean;
+}) => {
   const { items, index, animate, active, onTransitionEnd } = useCarousel();
   const count = items.length;
   const track = [...items, ...items, ...items];
 
   return (
-    <div className={styles.teaserCarousel} role="region" aria-roledescription="carousel" aria-label={label}>
+    <div
+      className={`${styles.teaserCarousel}${controlsBelow ? ` ${styles.teaserCarouselWithControls}` : ''}`}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+    >
       <p className="sr-only" aria-live="polite">
         {items[active] ? `${active + 1} of ${count}. ${items[active].title}` : ''}
       </p>
@@ -103,8 +137,14 @@ export const TeaserTrack = ({ label, icons }: { label: string; icons?: readonly 
           {track.map((item, i) => {
             const place = i % count;
             const Icon = icons?.[place] ? teaserIcons[icons[place]] : undefined;
+            const isActive = i === index;
             return (
-            <li key={`${item.code ?? item.title}-${i}`} className={styles.teaserSlide} aria-hidden={i === index ? undefined : true}>
+            <li
+              key={`${item.code ?? item.title}-${i}`}
+              className={styles.teaserSlide}
+              data-active={isActive ? 'true' : 'false'}
+              aria-hidden={isActive ? undefined : true}
+            >
               <article
                 className={styles.teaserCard}
                 data-inverse={place === 0 ? '' : undefined}
@@ -124,6 +164,7 @@ export const TeaserTrack = ({ label, icons }: { label: string; icons?: readonly 
           })}
         </ul>
       </div>
+      {controlsBelow ? <TeaserControls /> : null}
     </div>
   );
 };

@@ -22,7 +22,6 @@
           "detail": "Depositarios, liquidación y plataformas de fondos"
         }
       ],
-      "providersTitle": "Depositarios y Plataformas de Fondos",
       "providers": [
         {
           "title": "MarketAxess",
@@ -141,14 +140,15 @@
       ],
       "lead": "Nuestros socios ayudan a escalar la arquitectura de la plataforma y a ampliar nuestro potencial creativo. Adoptamos pronto las tecnologías emergentes.",
       "items": [
+        "AWS",
+        "Amazon Redshift",
+        "MySQL",
         ".NET Core",
         "PHP",
+        "Python",
         "Laravel",
-        "WebSocket",
         "Node.js",
-        "NestJS",
-        "React",
-        "Python"
+        "React"
       ]
     },
     "specialist": {
@@ -179,9 +179,10 @@
     "description": "Entidades reguladas, protección de activos de clientes, auditoría independiente y principios claros de comisiones.",
     "relationships": {
       "titleLines": [
-        "Citados."
+        "Citados.",
+        "En el mundo."
       ],
-      "lead": "Redacciones internacionales y publicaciones especializadas citan la investigación y los comentarios de mercado de EMFI.",
+      "lead": "Redacciones internacionales y publicaciones especializadas citan la investigación y los comentarios de mercado de EMFI. La cobertura abarca agencias globales, prensa financiera y medios regionales que recurren a EMFI para perspectivas de mercados emergentes, renta fija y una lectura oportuna de las historias que mueven el capital entre fronteras.",
       "items": [
         {
           "title": "FCA",
@@ -276,11 +277,11 @@
       "items": [
         {
           "title": "Custodia",
-          "body": "Tipo en puntos básicos, base de activos, tramo y mínimo mensual, si corresponde."
+          "body": "Tipo en puntos básicos, base de activos, tramo y mínimo mensual, según el cuadro de comisiones aplicable."
         },
         {
           "title": "Ejecución",
-          "body": "Cargos por operación y por mercado o centro de negociación, y mínimos aplicables."
+          "body": "Cargos por operación y por mercado o centro de negociación, y mínimos aplicables, incluido cómo escalan con el volumen."
         },
         {
           "title": "Liquidación e infraestructura",
@@ -288,7 +289,7 @@
         },
         {
           "title": "Efectivo y otros servicios",
-          "body": "Intereses y cargos de cuenta y servicio aplicables, incluida su base de cálculo."
+          "body": "Intereses y cargos de cuenta y servicio aplicables, incluida su base de cálculo y cuándo se aplican."
         }
       ]
     },

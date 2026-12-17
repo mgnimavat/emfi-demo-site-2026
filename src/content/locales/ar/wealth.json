@@ -118,14 +118,14 @@
           "role": "إدارة الصندوق"
         },
         {
-          "id": "northern-trust",
-          "name": "Northern Trust",
-          "role": "مزود خدمات"
-        },
-        {
           "id": "audit",
           "name": "Baker Tilly",
           "role": "تدقيق الصندوق"
+        },
+        {
+          "id": "northern-trust",
+          "name": "Northern Trust",
+          "role": "مزود خدمات"
         },
         {
           "id": "emfi",

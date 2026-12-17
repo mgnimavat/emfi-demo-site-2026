@@ -14,7 +14,7 @@ import { ResponsiveSection } from '@/components/home/emfi-sections/responsive-se
 import homeSections from '@/components/home/emfi-sections/sections.module.css';
 import { WhySplitFrame } from '@/components/home/emfi-sections/why-flow';
 import '@/app/home.css';
-import { TeaserCarousel, TeaserControls, TeaserTrack } from './TeaserCarousel';
+import { TeaserCarousel, TeaserTrack } from './TeaserCarousel';
 import {
   HeroDependableAnimation,
   HeroDependableAnimationV1,
@@ -23,8 +23,8 @@ import {
   HeroResponsiveAnimation,
   HeroResponsiveAnimationV1,
 } from './HeroDirectAnimation';
-import { TechnologyPartnerMark } from './TechnologyPartnerIcons';
 import { InfrastructureProvidersCarousel } from './InfrastructureProvidersCarousel';
+import { TechnologyPartnersCarousel } from './TechnologyPartnersCarousel';
 import styles from './WhyServicePages.module.css';
 
 type Intro = { titleLines: string[]; lead?: string; body?: string; callout?: string; note?: string };
@@ -279,19 +279,12 @@ const Details = ({ items, layout = 'cards', logos, emphasizeLead = false, icons 
   );
 };
 
-const InfrastructureProviders = ({
-  title,
-  items,
-}: {
-  title: string;
-  items: readonly Detail[];
-}) => {
-  const carouselItems = items.map(({ title: name, body }) => {
+const InfrastructureProviders = ({ items }: { items: readonly Detail[] }) => {
+  const carouselItems = items.map(({ title: name }) => {
     const logo = providerLogos[name];
     const markOnly = name === 'Euroclear' || name === 'FundSettle';
     return {
       name,
-      body,
       href: providerHrefs[name],
       logo,
       showName: !logo || markOnly,
@@ -303,10 +296,7 @@ const InfrastructureProviders = ({
 
   return (
     <ExecutionReveal className={styles.providers}>
-      <h3 id="infrastructure-providers-heading">{title}</h3>
-      <div aria-labelledby="infrastructure-providers-heading">
-        <InfrastructureProvidersCarousel items={carouselItems} />
-      </div>
+      <InfrastructureProvidersCarousel items={carouselItems} />
     </ExecutionReveal>
   );
 };
@@ -330,7 +320,19 @@ const visibleRelationshipTitles = new Set([
 ]);
 
 const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
-  const visibleItems = items.filter(({ title }) => visibleRelationshipTitles.has(title)).slice(0, 9);
+  const carouselItems = items
+    .filter(({ title }) => visibleRelationshipTitles.has(title))
+    .map(({ title: name }) => {
+      const logo = relationshipLogos[name];
+      return {
+        name,
+        href: relationshipHrefs[name],
+        logo: logo?.src,
+        logoWidth: logo?.width,
+        logoHeight: logo?.height,
+        showName: !logo,
+      };
+    });
 
   return (
     <ExecutionReveal className={styles.relationshipProviders}>
@@ -344,47 +346,7 @@ const RelationshipProviders = ({ items }: { items: readonly Detail[] }) => {
           </filter>
         </defs>
       </svg>
-      <ul className={styles.relationshipGrid} role="list">
-        {visibleItems.map(({ title: name, body }) => {
-          const logo = relationshipLogos[name];
-          const href = relationshipHrefs[name];
-          const card = (
-            <div className={styles.providerBrand} data-provider={name}>
-              {logo ? (
-                <Image
-                  {...logo}
-                  alt=""
-                  className={styles.providerLogo}
-                  unoptimized
-                />
-              ) : (
-                <strong>{name}</strong>
-              )}
-            </div>
-          );
-          const cardClassName = styles.provider;
-
-          return (
-            <li key={name} className={styles.providerItem}>
-              {href ? (
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cardClassName}
-                  aria-label={`${name} (opens in a new tab)`}
-                >
-                  {card}
-                </a>
-              ) : (
-                <div className={cardClassName} tabIndex={body ? 0 : undefined}>
-                  {card}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <InfrastructureProvidersCarousel items={carouselItems} />
     </ExecutionReveal>
   );
 };
@@ -428,10 +390,7 @@ export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
       <Details items={copy.benefits.items} layout="benefits" icons={directBenefitIcons} />
     </ContentBand>
     <ContentBand id="infrastructure" copy={copy.infrastructure}>
-      <InfrastructureProviders
-        title={copy.infrastructure.providersTitle}
-        items={copy.infrastructure.providers}
-      />
+      <InfrastructureProviders items={copy.infrastructure.providers} />
     </ContentBand>
     <ContentBand
       id="dma"
@@ -452,7 +411,7 @@ export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
           {copy.execution.conditions.map((condition) => (
             <li key={condition}>
               <span className={styles.conditionMark} aria-hidden="true">
-                <Check size={14} strokeWidth={2.5} />
+                <Check size={16} strokeWidth={2.4} />
               </span>
               <span>{condition}</span>
             </li>
@@ -466,18 +425,7 @@ export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
 
 const TechnologyPartners = ({ items }: { items: readonly string[] }) => (
   <ExecutionReveal>
-    <ul className={styles.partnerGrid} role="list">
-      {items.map((name) => (
-        <li key={name}>
-          <div className={styles.partnerCard}>
-            <span className={styles.partnerMark} data-mark={name}>
-              <TechnologyPartnerMark name={name} />
-            </span>
-            <strong>{name}</strong>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <TechnologyPartnersCarousel items={items} />
   </ExecutionReveal>
 );
 
@@ -520,12 +468,11 @@ export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
         </WhySplitFrame>
       </div>
     </div>
-    <TeaserCarousel items={copy.platform.items}>
+    <TeaserCarousel items={copy.platform.items} autoplay>
       <ContentBand
         id="platform"
         copy={copy.platform}
         tone="white"
-        action={<TeaserControls />}
       >
         <TeaserTrack
           label={copy.platform.titleLines.join(' ')}
@@ -533,13 +480,10 @@ export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
         />
       </ContentBand>
     </TeaserCarousel>
-    <ContentBand id="partners" copy={copy.partners} tone="white">
-      <TechnologyPartners items={copy.partners.items} />
-    </ContentBand>
     <ContentBand
       id="specialist"
       layout="product"
-      tone="white"
+      tone="soft"
       copy={{
         titleLines: copy.specialist.titleLines,
         lead: copy.specialist.lead,
@@ -551,6 +495,9 @@ export const ResponsiveContentPage = ({ copy, heroCopy, locale, variant }: {
       )}
     >
       <Details items={copy.specialist.items} layout="benefits" icons={specialistStepIcons} />
+    </ContentBand>
+    <ContentBand id="partners" copy={copy.partners} tone="white">
+      <TechnologyPartners items={copy.partners.items} />
     </ContentBand>
   </div>
 );
@@ -571,17 +518,16 @@ export const DependableContentPage = ({ copy, heroCopy, locale, variant }: {
     >
       {variant === 'v1' ? <HeroDependableAnimation /> : <HeroDependableAnimationV1 />}
     </WhyHero>
-    <TeaserCarousel items={copy.assets.items}>
+    <TeaserCarousel items={copy.assets.items} autoplay>
       <ContentBand
         id="client-assets"
         copy={copy.assets}
         tone="soft"
-        action={<TeaserControls />}
       >
         <TeaserTrack label={copy.assets.titleLines.join(' ')} />
       </ContentBand>
     </TeaserCarousel>
-    <ContentBand id="regulation" copy={copy.relationships} tone="white">
+    <ContentBand id="regulation" copy={copy.relationships} tone="white" variant="carousel">
       <RelationshipProviders items={copy.relationships.items} />
     </ContentBand>
     <ContentBand

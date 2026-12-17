@@ -376,7 +376,7 @@
   width: auto;
   height: calc(61px * 288 / 256);
 }
-.footerLegal h2 { font-size: 13px; letter-spacing: 0; }
+.footerLegal h2 { font-size: 13px; font-weight: 700; letter-spacing: 0; }
 .footerLegalEnd {
   text-align: start;
 }
