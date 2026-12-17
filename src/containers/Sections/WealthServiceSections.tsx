@@ -49,8 +49,7 @@ export const WealthServiceSections = ({
     </section>
   );
 
-  return (
-    <>
+  const fundSection = (
       <section id="fund-structure" className={`${styles.section} ${styles.fundStructure}`}
         aria-labelledby="fund-structure-heading">
         <div className={`${styles.container} ${styles.fundLayout}${archiveFund ? ` ${styles.fundArchiveLayout}` : ''}`}>
@@ -96,6 +95,11 @@ export const WealthServiceSections = ({
           </ExecutionReveal>
         </div>
       </section>
+  );
+
+  return (
+    <>
+      {fundSection}
       <section id="portfolio-visibility" className={`${styles.section} ${styles.visibilitySection}`} aria-labelledby="portfolio-visibility-heading">
         <div className={`${styles.container} ${styles.visibilityContainer}`}>
           <ExecutionReveal className={styles.visibilityIntro}>
