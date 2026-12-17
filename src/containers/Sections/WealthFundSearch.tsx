@@ -110,7 +110,7 @@ const FundDetails = ({ fund, copy, headingId }: {
                         <button type="button" className={styles.copyButton} data-copied={copied || undefined}
                           aria-label={actionLabel} title={actionLabel}
                           onClick={() => void copyIdentifier(field, value)}>
-                          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                          {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                         </button>
                       )}
                     </dd>
@@ -204,7 +204,7 @@ export const WealthFundSearch = ({ copy }: { copy: FundSearchCopy }) => {
             <label htmlFor={`${id}-input`} className={styles.label}>{copy.label}</label>
             <div className={styles.search}>
               <div className={styles.field}>
-                <Search size={20} aria-hidden="true" className={styles.searchIcon} />
+                <Search size={17} aria-hidden="true" className={styles.searchIcon} />
                 <input
                   ref={input}
                   id={`${id}-input`}
@@ -244,8 +244,8 @@ export const WealthFundSearch = ({ copy }: { copy: FundSearchCopy }) => {
                     else setOpen(true);
                   }}
                 >
-                  {selected ? <X size={18} aria-hidden="true" />
-                    : <ChevronDown size={19} aria-hidden="true" data-open={expanded} />}
+                  {selected ? <X size={16} aria-hidden="true" />
+                    : <ChevronDown size={17} aria-hidden="true" data-open={expanded} />}
                 </button>
               </div>
 
