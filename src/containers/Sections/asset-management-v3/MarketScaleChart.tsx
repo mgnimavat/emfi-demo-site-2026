@@ -71,9 +71,9 @@ export const MarketScaleChart = ({
     return () => observer.disconnect();
   }, [unavailable, shown]);
 
-  const plotLeft = size.width < 640 ? 28 : 36;
-  const plotRight = 20;
-  const plotTop = 20;
+  const plotLeft = size.width < 640 ? 12 : 16;
+  const plotRight = 16;
+  const plotTop = 18;
   const plotBottom = Math.max(plotTop + 1, size.height - 36);
   const innerWidth = Math.max(1, size.width - plotLeft - plotRight);
   const domain = shown ? valueDomain(shown) : null;
@@ -123,24 +123,58 @@ export const MarketScaleChart = ({
         onKeyDown={onKey} onBlur={() => setCursor(null)}>
         <defs>
           <linearGradient id={`${chartId}-fill`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-blue-500)" stopOpacity="0.16" />
-            <stop offset="70%" stopColor="var(--color-blue-500)" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="var(--color-blue-500)" stopOpacity="0.34" />
+            <stop offset="42%" stopColor="var(--color-blue-400, var(--color-blue-500))" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="var(--color-blue-200)" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={`${chartId}-guide`} gradientUnits="userSpaceOnUse"
+            x1="0" y1={plotTop} x2="0" y2={plotBottom}>
+            <stop stopColor="var(--color-blue-500)" stopOpacity="0" />
+            <stop offset="18%" stopColor="var(--color-blue-500)" stopOpacity="0.45" />
+            <stop offset="82%" stopColor="var(--color-blue-500)" stopOpacity="0.45" />
             <stop offset="100%" stopColor="var(--color-blue-500)" stopOpacity="0" />
           </linearGradient>
+          <filter id={`${chartId}-glow`} x="-20%" y="-40%" width="140%" height="180%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feColorMatrix in="blur" type="matrix"
+              values="0 0 0 0 0.027  0 0 0 0 0.098  0 0 0 0 0.196  0 0 0 0.55 0" result="tint" />
+            <feMerge>
+              <feMergeNode in="tint" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
-        {domain && scaleTicks.map((tick) => {
-          const y = plotBottom - tick / 100 * (plotBottom - plotTop);
-          return (
-            <g key={tick}>
-              <line x1={plotLeft} x2={plotLeft + innerWidth} y1={y} y2={y} className={styles.grid} />
-              <text x={plotLeft - 8} y={y + 4} textAnchor="end" className={styles.axisLabel}>{tick}</text>
-            </g>
-          );
-        })}
+        <g className={styles.gridLayer} aria-hidden="true">
+          {domain && scaleTicks.map((tick) => {
+            const y = plotBottom - tick / 100 * (plotBottom - plotTop);
+            return (
+              <line key={`h-${tick}`} x1={plotLeft} x2={plotLeft + innerWidth} y1={y} y2={y}
+                className={styles.grid} data-baseline={tick === 0 || undefined} />
+            );
+          })}
+          {dateStops.filter((stop) => stop !== 0 && stop !== 1).map((stop) => {
+            const x = plotLeft + stop * innerWidth;
+            return (
+              <line key={`v-${stop}`} x1={x} x2={x} y1={plotTop} y2={plotBottom}
+                className={styles.grid} data-vertical="" />
+            );
+          })}
+        </g>
         {area && <path key={`${seriesKey}-area`} d={area} fill={`url(#${chartId}-fill)`} className={styles.area} />}
-        {line && <path key={`${seriesKey}-line`} d={line} pathLength={1} className={styles.line} />}
-        {active && <line x1={active.plot.x} x2={active.plot.x} y1={plotTop} y2={plotBottom} className={styles.guide} />}
-        {active && <circle cx={active.plot.x} cy={active.plot.y} r={5} className={styles.dotFilled} />}
+        {line && (
+          <path key={`${seriesKey}-line`} d={line} pathLength={1} className={styles.line}
+            filter={`url(#${chartId}-glow)`} />
+        )}
+        {active && (
+          <line x1={active.plot.x} x2={active.plot.x} y1={plotTop} y2={plotBottom}
+            stroke={`url(#${chartId}-guide)`} className={styles.guide} />
+        )}
+        {active && (
+          <g className={styles.activePoint} pointerEvents="none">
+            <circle cx={active.plot.x} cy={active.plot.y} r={10} className={styles.dotHalo} />
+            <circle cx={active.plot.x} cy={active.plot.y} r={4.5} className={styles.dotFilled} />
+          </g>
+        )}
         {shown && dateStops.map((stop) => (
           <text key={stop} x={plotLeft + stop * innerWidth} y={size.height - 8}
             textAnchor={stop === 0 ? 'start' : stop === 1 ? 'end' : 'middle'}
