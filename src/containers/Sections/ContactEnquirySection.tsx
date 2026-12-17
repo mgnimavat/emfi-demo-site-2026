@@ -8,6 +8,8 @@ import { useResearchEnquiry } from '@/lib/use-research-enquiry';
 import ctaStyles from '@/components/sections/home-16/questionnaire.module.css';
 import styles from '@/components/sections/contact/contact.module.css';
 
+
+
 export const ContactEnquirySection = ({ copy: contact = dictionaries.en.contact }: { copy?: ContactCopy }) => {
   const [draftReady, setDraftReady] = useState(false);
   const [attachmentName, setAttachmentName] = useState('');
@@ -70,8 +72,8 @@ export const ContactEnquirySection = ({ copy: contact = dictionaries.en.contact 
                 <label className={styles.fileLabel}>
                   <span>{copy.attachment}</span>
                   <input type="file" name="attachment" aria-label={copy.attachment}
-                  aria-describedby={attachmentName ? 'contact-attachment-notice' : undefined}
-                  onChange={(event) => setAttachmentName(event.target.files?.[0]?.name ?? '')} />
+                    aria-describedby={attachmentName ? 'contact-attachment-notice' : undefined}
+                    onChange={(event) => setAttachmentName(event.target.files?.[0]?.name ?? '')} />
                 </label>
                 <span className={styles.fileName}>{attachmentName || contact.noFile}</span>
               </div>
