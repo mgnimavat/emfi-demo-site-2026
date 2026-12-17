@@ -732,65 +732,65 @@
       {
         "name": "Atif Rashid",
         "role": "Finance & MLRO Officer",
-        "qualification": "FCCA, Chartered MCSI",
+        "qualification": "FCCA, MCSI",
         "photo": "/people/atif-rashid-5.jpg",
-        "description": "Maintains financial controls, regulatory compliance and accountability across the business.",
+        "description": "Maintains financial controls and MLRO accountability across the business.",
         "inset": true
       },
       {
         "name": "Gustavo Rodrigues",
         "role": "Onboarding Officer",
-        "qualification": "CISI Level 3, CISI Affiliate",
+        "qualification": "CISI L3",
         "photo": "/people/gustavo-rodrigues-6.jpg",
-        "description": "Leads client onboarding, KYC and due diligence to establish the right relationships.",
+        "description": "Leads client onboarding, KYC and due diligence.",
         "inset": true
       },
       {
         "name": "Shamroz Bashir",
         "role": "Risk Reporting Officer",
-        "qualification": "ACCA, Chartered MCSI",
+        "qualification": "ACCA, MCSI",
         "photo": "/people/shamroz-bashir-10.jpg",
-        "description": "Oversees risk, exposures and controls to support informed decision-making.",
+        "description": "Oversees risk reporting, exposures and controls.",
         "inset": true
       },
       {
         "name": "Joe Denney",
         "role": "Head of Compliance",
-        "qualification": "CISI Level 6, CISI Level 3",
+        "qualification": "CISI L6",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
-        "description": "Brings 20 years’ compliance experience, including over nine years at the UK regulator (FSA/FCA), working with managers, advisers, traders and custodians."
+        "description": "Leads compliance with 20 years’ experience, including nine years at the UK regulator."
       },
       {
         "name": "Peter Timson",
         "role": "Compliance, UK",
-        "qualification": "CISI Level 3",
+        "qualification": "CISI L3",
         "photo": "/people/peter-timson-6.jpg",
         "inset": true,
-        "description": "Oversees UK regulatory compliance and controls across EMFI’s authorised entities."
+        "description": "Oversees UK regulatory compliance across EMFI’s authorised entities."
       },
       {
         "name": "Kristian Sotiriou",
         "role": "Compliance, UK",
-        "qualification": "CISI Securities & Investment",
+        "qualification": "CISI",
         "photo": "/people/kristian-sotiriou-3.jpg",
         "inset": true,
-        "description": "Brings a decade in financial services and eight years in compliance, including as a Compliance Consultant at Kroll, advising regulatory hosts and appointed representatives."
+        "description": "Supports UK compliance across authorised firms and appointed representatives."
       },
       {
         "name": "Hitesh Bilochi",
         "role": "Compliance, DIFC",
-        "qualification": "CISI Level 3, C3O",
+        "qualification": "CISI L3, C3O",
         "photo": "/people/hitesh-bilochi-13.jpg",
         "inset": true,
-        "description": "Oversees DIFC regulatory compliance and DFSA requirements for EMFI’s Dubai operations."
+        "description": "Oversees DIFC compliance and DFSA requirements in Dubai."
       },
       {
         "name": "Hitesh Ramchandani",
         "role": "Compliance, DIFC",
-        "qualification": "CISI Level 3",
+        "qualification": "CISI L3",
         "photo": "/people/hitesh-ramchandani-1.jpg",
-        "description": "CAMS-certified AML professional with six years of experience in anti-money laundering.",
+        "description": "Supports DIFC AML compliance with CAMS certification.",
         "inset": true
       }
     ]

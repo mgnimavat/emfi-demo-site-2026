@@ -29,12 +29,7 @@
   }
   :global([data-wealth-variant='current']) .fundIntroduction { grid-area: 1 / 2; }
   :global([data-wealth-variant='current']) .providers { grid-area: 1 / 1; }
-  .fundLayout:not(.fundArchiveLayout) .providerGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
   .fundArchiveLayout .title { font-size: clamp(36px, 7.2cqi, 96px); }
-  .fundArchiveLayout .providerGrid { gap: var(--space-3); }
 }
 .fundIntroduction .fundLeadTitle {
   font-size: clamp(34px, 4.7vw, 72px);
@@ -47,40 +42,41 @@
   composes: sectionDescription from '../../components/sections/execution/workstation-section.module.css';
 }
 .body { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.75; }
-.providers h3 { margin: 0; font-size: clamp(22px, 2vw, 27px); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
-.providerGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.provider {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: var(--space-2);
+.providers {
+  width: 100%;
   min-width: 0;
-  min-height: 136px;
-  padding: var(--space-3);
-  border: 1px solid var(--flow-from);
-  border-radius: var(--radius-card);
-  background: var(--service-soft-blue, var(--color-blue-25));
-  text-align: center;
 }
 .logoFilter { position: absolute; width: 0; height: 0; overflow: hidden; }
-.providerBrand { display: grid; place-items: center; width: 100%; max-width: 260px; height: 80px; }
-.providerBrand strong { font-size: 24px; letter-spacing: -.04em; }
-.providerLogo {
-  composes: providerLogo from './ProviderCardReveal.module.css';
+/* Same peek slider cards as Depositories / Quoted; navy tint on wealth logos. */
+.providers :global([data-provider]) img {
   filter: url('#wealth-provider-navy');
 }
-.providerBrand[data-provider='northern-trust'] .providerLogo { --provider-logo-height: 80px; object-fit: cover; }
-.providerBrand[data-provider='dechert'] .providerLogo,
-.providerBrand[data-provider='apex'] .providerLogo { --provider-logo-height: 76px; }
-.providerBrand[data-provider='emfi'] .providerLogo { filter: brightness(0) url('#wealth-provider-navy'); }
-.providers > h3 { text-align: center; }
+.providers :global([data-provider='northern-trust']) img {
+  --provider-logo-height: 80px;
+  height: 58px;
+  max-height: 58px;
+  object-fit: cover;
+}
+.providers :global([data-provider='dechert']) img,
+.providers :global([data-provider='apex']) img {
+  --provider-logo-width: 96px;
+  --provider-logo-height: 72px;
+  width: auto;
+  max-width: min(120px, 100%);
+  height: 72px;
+  max-height: 72px;
+}
+.providers :global([data-provider='emfi']) img {
+  filter: brightness(0) url('#wealth-provider-navy');
+}
+.providers :global([data-provider='walkers']) img {
+  --provider-logo-width: 240px;
+  --provider-logo-height: 68px;
+  width: auto;
+  max-width: min(240px, 94%);
+  height: 68px;
+  max-height: 68px;
+}
 .notice { margin: var(--space-6) 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 .mandateSection,
 .visibilitySection {
@@ -109,21 +105,27 @@
   text-wrap: balance;
 }
 .mandateTitle > span { display: block; }
-.mandateSteps {
+/* Match Access Conditions list: mark + copy, rail from shared .conditions ul. */
+.mandateSection :global(ul) li { align-items: start; }
+.mandateStepCopy {
   display: grid;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.2rem;
+  min-width: 0;
 }
-.mandateSteps .mandateStep {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
+.mandateStepCopy strong {
+  color: var(--text-primary);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.015em;
 }
-.mandateStep h4 { margin: 0; color: var(--text-primary); font-size: 16px; font-weight: 700; line-height: 1.45; }
-.mandateStep p { grid-column: 2; }
+.mandateStepCopy span {
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+}
 .teamGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-7); }
 @media (max-width: 1023px) { .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 901px) {
@@ -139,9 +141,6 @@
   .mandateTitle { text-wrap: pretty; }
 }
 
-@media (max-width: 599px) {
-  .providerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-}
 
 .visibilitySection {
   --dashboard-frame-bg: transparent;
@@ -169,7 +168,23 @@
   font-size: clamp(28px, 7.3vw, 64px);
   overflow-wrap: anywhere;
 }
-.visibilityDashboard { inline-size: min(100%, 960px); }
+.visibilityDashboard {
+  inline-size: min(100%, 960px);
+  min-inline-size: 0;
+  color: #071932;
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+}
+.visibilityDashboard > * { inline-size: 100%; }
+:global([data-wealth-variant='current']) .visibilityDashboard {
+  inline-size: 100%;
+  max-inline-size: none;
+  justify-self: stretch;
+}
+:global([data-wealth-variant='current']) .visibilityDashboard :global([class*="h-[438px]"]),
+:global([data-wealth-variant='current']) .visibilityDashboard :global([class*="h-[478px]"]) {
+  width: 100% !important;
+  height: clamp(320px, 38.4vw, 512px) !important;
+}
 @media (min-width: 901px) {
   .visibilityIntro .title { font-size: clamp(34px, 4.8vw, 64px); }
 }

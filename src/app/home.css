@@ -274,6 +274,11 @@
     margin: 0;
   }
 
+  /* Dependable logo slider: top offset now that slide titles are removed. */
+  .home-page [data-why-split] #accountable [class*="whyColumns"] > [class*="splitEvidence"] {
+    padding-block-start: 58px;
+  }
+
   .home-page [data-why-split] [class*="whyColumns"] > [class*="splitDirectVisual"] {
     height: clamp(260px, 34vh, 380px);
     max-height: none;

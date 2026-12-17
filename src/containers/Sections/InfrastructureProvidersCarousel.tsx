@@ -3,10 +3,16 @@
 import Image from 'next/image';
 import { useReducedMotion, motion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
 import styles from './WhyServicePages.module.css';
+
+const LOGO_SLIDER_DISCLAIMER =
+  'Disclaimer: These names and logos identify specific EMFI relationships and do not imply endorsement. Permissions apply only to the relevant entity.';
 
 export type InfrastructureProviderItem = {
   name: string;
+  /** Optional `data-provider` mark for CSS (defaults to `name`). */
+  mark?: string;
   href?: string;
   logo?: string;
   logoWidth?: number;
@@ -31,11 +37,11 @@ const chunk = <T,>(list: readonly T[], size: number) => {
 };
 
 const ProviderCard = ({ item }: { item: InfrastructureProviderItem }) => {
-  const { name, href, logo, logoWidth, logoHeight, square, showName } = item;
+  const { name, mark, href, logo, logoWidth, logoHeight, square, showName } = item;
   const width = logoWidth ?? (square ? 76 : 168);
   const height = logoHeight ?? (square ? 76 : 46);
   const content = (
-    <div className={styles.providerBrand} data-provider={name}>
+    <div className={styles.providerBrand} data-provider={mark ?? name}>
       {logo ? (
         <Image
           src={logo}
@@ -43,7 +49,7 @@ const ProviderCard = ({ item }: { item: InfrastructureProviderItem }) => {
           width={width}
           height={height}
           className={square ? styles.squareProviderLogo : styles.providerLogo}
-          unoptimized={logo.endsWith('.png')}
+          unoptimized={Boolean(logo.match(/\.(png|jpe?g)$/i))}
         />
       ) : null}
       {showName ? <strong>{name}</strong> : null}
@@ -70,6 +76,7 @@ export const InfrastructureProvidersCarousel = ({
 }: {
   items: readonly InfrastructureProviderItem[];
 }) => {
+  const { t } = useServiceLocale();
   const reduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const slides = useMemo(() => chunk(items, COLUMNS), [items]);
@@ -187,6 +194,7 @@ export const InfrastructureProvidersCarousel = ({
           })}
         </motion.div>
       </div>
+      <p className={styles.slideDisclaimer}>{t(LOGO_SLIDER_DISCLAIMER)}</p>
     </div>
   );
 };

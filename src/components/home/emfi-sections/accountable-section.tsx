@@ -334,7 +334,6 @@ function SplitPeekCarousel({
     metrics.slide > 0
       ? -(pos * (metrics.slide + LOGO_ROW_GAP))
       : 0;
-  const activeItem = deck[active];
 
   return (
     <div className={styles.splitCarousel}>
@@ -353,9 +352,6 @@ function SplitPeekCarousel({
           </filter>
         </defs>
       </svg>
-      <h3 className={styles.splitCarouselTitle} key={activeItem.title}>
-        {t(plainTitle(activeItem))}
-      </h3>
       <div
         ref={viewportRef}
         className={styles.splitCarouselViewport}
@@ -554,7 +550,7 @@ export function AccountableSection({
           </AnimatePresence>
         </div>
         <p className={styles.slideDisclaimer}>
-          {t("Disclaimer: These names and logos identify specific relationships with EMFI entities. Their inclusion does not imply endorsement or recommendation. Regulatory permissions, frameworks, audit appointments and professional designations apply only to the relevant entity or activities.")}
+          {t("Disclaimer: These names and logos identify specific EMFI relationships and do not imply endorsement. Permissions apply only to the relevant entity.")}
         </p>
       </div>
     </div>

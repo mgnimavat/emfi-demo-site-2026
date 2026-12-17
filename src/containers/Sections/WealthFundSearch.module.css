@@ -44,31 +44,7 @@
   display: grid;
   gap: var(--space-4);
   min-inline-size: 0;
-  padding: clamp(var(--space-5), 3cqi, var(--space-7));
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-card);
-  background: var(--bg-page);
   color: var(--text-primary);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-blue-500) 8%, transparent);
-}
-
-.searchPanel::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  border: 1px solid var(--color-blue-100);
-  border-inline-start: 4px solid transparent;
-  background: linear-gradient(
-    180deg,
-    var(--color-blue-500),
-    var(--color-blue-550) 55%,
-    color-mix(in srgb, var(--color-blue-200) 55%, transparent)
-  ) border-box;
-  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
 }
 
 .label {

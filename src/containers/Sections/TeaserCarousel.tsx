@@ -21,6 +21,7 @@ type CarouselState = {
   active: number;
   go: (step: number) => void;
   onTransitionEnd: (event: TransitionEvent<HTMLUListElement>) => void;
+  setPaused: (paused: boolean) => void;
 };
 
 const CarouselContext = createContext<CarouselState | null>(null);
@@ -31,7 +32,7 @@ const useCarousel = () => {
   return value;
 };
 
-const TEASER_AUTOPLAY_MS = 3800;
+const TEASER_AUTOPLAY_MS = 5100;
 
 export const TeaserCarousel = ({
   items,
@@ -46,6 +47,7 @@ export const TeaserCarousel = ({
   const count = items.length;
   const [index, setIndex] = useState(count);
   const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   const go = (step: number) => {
     setAnimate(true);
@@ -72,18 +74,18 @@ export const TeaserCarousel = ({
   }, [animate]);
 
   useEffect(() => {
-    if (!autoplay || count < 2) return;
+    if (!autoplay || paused || count < 2) return;
     const id = window.setInterval(() => {
       setAnimate(true);
       setIndex((current) => current + 1);
     }, TEASER_AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [autoplay, count]);
+  }, [autoplay, paused, count]);
 
   const active = count === 0 ? 0 : ((index % count) + count) % count;
 
   return (
-    <CarouselContext.Provider value={{ items, index, animate, active, go, onTransitionEnd }}>
+    <CarouselContext.Provider value={{ items, index, animate, active, go, onTransitionEnd, setPaused }}>
       {children}
     </CarouselContext.Provider>
   );
@@ -113,7 +115,7 @@ export const TeaserTrack = ({
   /** Place prev/next under the first slide instead of in the band intro. */
   controlsBelow?: boolean;
 }) => {
-  const { items, index, animate, active, onTransitionEnd } = useCarousel();
+  const { items, index, animate, active, onTransitionEnd, setPaused } = useCarousel();
   const count = items.length;
   const track = [...items, ...items, ...items];
 
@@ -123,6 +125,14 @@ export const TeaserTrack = ({
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      }}
     >
       <p className="sr-only" aria-live="polite">
         {items[active] ? `${active + 1} of ${count}. ${items[active].title}` : ''}

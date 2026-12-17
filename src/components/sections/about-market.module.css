@@ -36,18 +36,20 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 20%, transparent 75%);
 }
 
-/* Full-bleed mark: starts below the header, overflows bottom so crop reads at the base. */
+/* Full-bleed mark: flush to bottom + inline-end; size from that corner. */
 .mark {
   position: absolute;
   z-index: 0;
-  top: var(--about-header-h);
-  bottom: auto;
+  top: auto;
+  bottom: 8px;
   inset-inline-end: 0;
-  height: calc((100% - var(--about-header-h) + 18%) * 0.855);
+  height: calc(min(92%, calc(100% - var(--about-header-h))) - 60px);
   width: auto;
+  max-width: calc(min(92vw, 100%) - 60px);
   aspect-ratio: 1;
   pointer-events: none;
-  transform: translate(12%, 5%);
+  transform: none;
+  transform-origin: center;
   background: #071932;
   -webkit-mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
   mask: url("/emfi/emfi-mark.svg") center / contain no-repeat;
@@ -98,18 +100,8 @@
 }
 
 @keyframes about-market-mark-spin {
-  from { transform: translate(12%, 5%) rotate(0deg); }
-  to { transform: translate(12%, 5%) rotate(360deg); }
-}
-
-@keyframes about-market-mark-spin-rtl {
-  from { transform: translate(-12%, 5%) rotate(0deg); }
-  to { transform: translate(-12%, 5%) rotate(360deg); }
-}
-
-.section:dir(rtl) .mark {
-  transform: translate(-12%, 5%);
-  animation-name: about-market-mark-spin-rtl;
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -123,16 +115,11 @@
   }
 
   .mark {
-    top: 0;
-    height: 100.9%;
-    transform: translate(22%, 5%);
+    bottom: 8px;
+    inset-inline-end: 0;
+    height: calc(min(78%, 72vw) - 60px);
+    max-width: calc(78vw - 60px);
     background: #071932;
-    animation-name: about-market-mark-spin-mobile;
-  }
-
-  @keyframes about-market-mark-spin-mobile {
-    from { transform: translate(22%, 5%) rotate(0deg); }
-    to { transform: translate(22%, 5%) rotate(360deg); }
   }
 
   .copy {

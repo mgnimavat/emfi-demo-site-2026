@@ -407,17 +407,22 @@ export const DirectContentPage = ({ copy, heroCopy, locale, variant }: {
     >
       <div className={styles.conditions}>
         <h3>{copy.execution.conditionsTitle}</h3>
-        <ul role="list">
-          {copy.execution.conditions.map((condition) => (
-            <li key={condition}>
-              <span className={styles.conditionMark} aria-hidden="true">
-                <Check size={16} strokeWidth={2.4} />
-              </span>
-              <span>{condition}</span>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.conditionsNote}>{copy.execution.body}</p>
+        <div className={styles.conditionsTrack}>
+          <ul role="list">
+            {copy.execution.conditions.map((condition) => (
+              <li key={condition}>
+                <span className={styles.conditionMark} aria-hidden="true">
+                  <Check size={16} strokeWidth={2.4} />
+                </span>
+                <span>{condition}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className={styles.conditionsNote}>
+          <strong>{copy.execution.disclaimerLabel}:</strong>{' '}
+          {copy.execution.body}
+        </p>
       </div>
     </ContentBand>
   </div>

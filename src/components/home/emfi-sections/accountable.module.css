@@ -166,7 +166,8 @@
   max-height: none !important;
   min-height: 0 !important;
   align-self: stretch;
-  margin: clamp(28px, 3.5vh, 40px) 0 0;
+  margin: clamp(98px, 5.5vh, 122px) 0 0;
+  padding-block-start: 12px;
   container-type: inline-size;
 }
 

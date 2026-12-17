@@ -2,8 +2,12 @@
 
 import { useReducedMotion, motion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useServiceLocale } from '@/ui/hooks/useServiceLocale';
 import { TechnologyPartnerMark } from './TechnologyPartnerIcons';
 import styles from './WhyServicePages.module.css';
+
+const LOGO_SLIDER_DISCLAIMER =
+  'Disclaimer: These names and logos identify specific EMFI relationships and do not imply endorsement. Permissions apply only to the relevant entity.';
 
 /** Same pace as the home Dependable / Direct depositories carousel. */
 const HOLD_MS = 3800;
@@ -35,6 +39,7 @@ const PartnerCard = ({ name }: { name: string }) => (
  * active row fully in view, half of the next row below with a wash.
  */
 export const TechnologyPartnersCarousel = ({ items }: { items: readonly string[] }) => {
+  const { t } = useServiceLocale();
   const reduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement>(null);
   const slides = useMemo(() => chunk(items, COLUMNS), [items]);
@@ -146,6 +151,7 @@ export const TechnologyPartnersCarousel = ({ items }: { items: readonly string[]
           })}
         </motion.div>
       </div>
+      <p className={styles.slideDisclaimer}>{t(LOGO_SLIDER_DISCLAIMER)}</p>
     </div>
   );
 };

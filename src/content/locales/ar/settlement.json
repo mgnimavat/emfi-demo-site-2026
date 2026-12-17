@@ -732,65 +732,65 @@
       {
         "name": "Atif Rashid",
         "role": "المالية ومسؤول MLRO",
-        "qualification": "FCCA, Chartered MCSI",
+        "qualification": "FCCA, MCSI",
         "photo": "/people/atif-rashid-5.jpg",
-        "description": "يحافظ على الضوابط المالية والامتثال التنظيمي والمساءلة في جميع أعمال الشركة.",
+        "description": "يحافظ على الضوابط المالية ومساءلة MLRO في جميع أعمال الشركة.",
         "inset": true
       },
       {
         "name": "Gustavo Rodrigues",
         "role": "مسؤول انضمام العملاء",
-        "qualification": "CISI Level 3, CISI Affiliate",
+        "qualification": "CISI L3",
         "photo": "/people/gustavo-rodrigues-6.jpg",
-        "description": "يقود انضمام العملاء وإجراءات اعرف عميلك والعناية الواجبة لإرساء العلاقات المناسبة.",
+        "description": "يقود انضمام العملاء وإجراءات اعرف عميلك والعناية الواجبة.",
         "inset": true
       },
       {
         "name": "Shamroz Bashir",
         "role": "مسؤول تقارير المخاطر",
-        "qualification": "ACCA, Chartered MCSI",
+        "qualification": "ACCA, MCSI",
         "photo": "/people/shamroz-bashir-10.jpg",
-        "description": "يشرف على المخاطر والتعرضات والضوابط لدعم اتخاذ قرارات مستنيرة.",
+        "description": "يشرف على تقارير المخاطر والتعرضات والضوابط.",
         "inset": true
       },
       {
         "name": "Joe Denney",
         "role": "رئيس الامتثال",
-        "qualification": "CISI Level 6, CISI Level 3",
+        "qualification": "CISI L6",
         "photo": "/people/joe-denney-2.jpg",
         "inset": true,
-        "description": "يتمتع بخبرة 20 عامًا في مجال الامتثال، منها أكثر من تسع سنوات لدى الجهة التنظيمية في المملكة المتحدة (FSA/FCA)، عمل خلالها مع مديرين ومستشارين ومتداولين وأمناء حفظ."
+        "description": "يقود الامتثال بخبرة 20 عامًا، منها تسع سنوات لدى الجهة التنظيمية في المملكة المتحدة."
       },
       {
         "name": "Peter Timson",
         "role": "الامتثال، المملكة المتحدة",
-        "qualification": "CISI Level 3",
+        "qualification": "CISI L3",
         "photo": "/people/peter-timson-6.jpg",
         "inset": true,
-        "description": "يشرف على الامتثال التنظيمي والضوابط عبر كيانات EMFI المرخصة في المملكة المتحدة."
+        "description": "يشرف على الامتثال التنظيمي عبر كيانات EMFI المرخصة في المملكة المتحدة."
       },
       {
         "name": "Kristian Sotiriou",
         "role": "الامتثال، المملكة المتحدة",
-        "qualification": "CISI Securities & Investment",
+        "qualification": "CISI",
         "photo": "/people/kristian-sotiriou-3.jpg",
         "inset": true,
-        "description": "يتمتع بخبرة تزيد على عشر سنوات في الخدمات المالية وثماني سنوات في الامتثال، منها عمله مستشارًا للامتثال في Kroll، حيث قدم المشورة لجهات الاستضافة التنظيمية والممثلين المعتمدين."
+        "description": "يدعم الامتثال في المملكة المتحدة للشركات المرخصة والممثلين المعتمدين."
       },
       {
         "name": "Hitesh Bilochi",
         "role": "الامتثال، مركز دبي المالي العالمي",
-        "qualification": "CISI Level 3, C3O",
+        "qualification": "CISI L3, C3O",
         "photo": "/people/hitesh-bilochi-13.jpg",
         "inset": true,
-        "description": "يشرف على الامتثال التنظيمي في مركز دبي المالي العالمي ومتطلبات سلطة دبي للخدمات المالية لعمليات EMFI في دبي."
+        "description": "يشرف على امتثال مركز دبي المالي العالمي ومتطلبات سلطة دبي للخدمات المالية."
       },
       {
         "name": "Hitesh Ramchandani",
         "role": "الامتثال، مركز دبي المالي العالمي",
-        "qualification": "CISI Level 3",
+        "qualification": "CISI L3",
         "photo": "/people/hitesh-ramchandani-1.jpg",
-        "description": "متخصص في مكافحة غسل الأموال حاصل على شهادة CAMS، ويمتلك ست سنوات من الخبرة في هذا المجال.",
+        "description": "يدعم امتثال مكافحة غسل الأموال في DIFC بشهادة CAMS.",
         "inset": true
       }
     ]

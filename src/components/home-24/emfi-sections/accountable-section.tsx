@@ -332,7 +332,7 @@ function SplitPeekCarousel({
         </motion.div>
       </div>
       <p className={styles.slideDisclaimer}>
-        {t("Disclaimer: These names and logos identify specific relationships with EMFI entities. Their inclusion does not imply endorsement or recommendation. Regulatory permissions, frameworks, audit appointments and professional designations apply only to the relevant entity or activities.")}
+        {t("Disclaimer: These names and logos identify specific EMFI relationships and do not imply endorsement. Permissions apply only to the relevant entity.")}
       </p>
     </div>
   );
@@ -470,7 +470,7 @@ export function AccountableSection({
           </AnimatePresence>
         </div>
         <p className={styles.slideDisclaimer}>
-          {t("Disclaimer: These names and logos identify specific relationships with EMFI entities. Their inclusion does not imply endorsement or recommendation. Regulatory permissions, frameworks, audit appointments and professional designations apply only to the relevant entity or activities.")}
+          {t("Disclaimer: These names and logos identify specific EMFI relationships and do not imply endorsement. Permissions apply only to the relevant entity.")}
         </p>
       </div>
     </div>

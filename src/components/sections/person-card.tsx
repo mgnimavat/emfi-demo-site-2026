@@ -26,10 +26,10 @@ export const PersonCard = ({ person, boardLabel = dictionaries.en.about.boardLab
         />
       </div>
       <div className={styles.body}>
-        <h3 id={headingId} className={styles.name}>
-          {person.name}
+        <div className={styles.identity}>
+          <h3 id={headingId} className={styles.name}>{person.name}</h3>
           {qualification ? <span className={styles.qualification}>{qualification}</span> : null}
-        </h3>
+        </div>
         <p className={styles.role}>{person.role}</p>
         <div className={styles.details}>
           <div className={styles.detailsInner}>

@@ -1,15 +1,14 @@
-import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { ExecutionReveal } from '@/components/sections/execution/reveal';
 import { PersonCard } from '@/components/sections/person-card';
 import { wealthProviderAssets } from '@/content/wealth-provider-assets';
 import type { AboutCopy } from '@/lib/i18n';
 import type { ResearchCopy, WealthCopy } from '@/lib/i18n/service-dictionaries';
-import { SettlementDashboard } from './SettlementDashboard';
+import { ResearchExecutionHeroMockup, homeSettlementResponsiveSlides } from '@/components/home-17/research-execution-hero';
 import { WealthFundSearch } from './WealthFundSearch';
+import { InfrastructureProvidersCarousel } from './InfrastructureProvidersCarousel';
 import theme from '@/components/sections/archive/theme.module.css';
 import styles from './WealthServiceSections.module.css';
-import reveal from './ProviderCardReveal.module.css';
 import bandStyles from './WhyServicePages.module.css';
 
 const portfolioResearchNames = new Set([
@@ -70,7 +69,7 @@ export const WealthServiceSections = ({
               {archiveFund && <p className={styles.body}>{copy.fund.archive.body}</p>}
             </ExecutionReveal>
           </div>
-          <ExecutionReveal className={styles.providers}>
+          <ExecutionReveal className={styles.providers} aria-label={copy.fund.providersTitle}>
             <svg className={styles.logoFilter} aria-hidden="true" focusable="false">
               <defs>
                 <filter id="wealth-provider-navy" colorInterpolationFilters="sRGB">
@@ -81,22 +80,19 @@ export const WealthServiceSections = ({
                 </filter>
               </defs>
             </svg>
-            <h3 id="fund-providers-heading">{copy.fund.providersTitle}</h3>
-            <ul className={styles.providerGrid} aria-labelledby="fund-providers-heading">
-              {copy.fund.providers.map((provider) => {
+            <InfrastructureProvidersCarousel
+              items={copy.fund.providers.map((provider) => {
                 const asset = wealthProviderAssets[provider.id];
-                return (
-                  <li key={provider.id} className={`${styles.provider} ${reveal.card} ${reveal.panel}`}
-                    tabIndex={provider.role ? 0 : undefined}>
-                    <div className={`${styles.providerBrand} ${reveal.brand}`} data-provider={provider.id}>
-                      {asset ? <Image src={asset.src} alt={provider.name} width={asset.width}
-                        height={asset.height} className={styles.providerLogo} /> : <strong>{provider.name}</strong>}
-                    </div>
-                    {provider.role && <span className={reveal.details}>{provider.role}</span>}
-                  </li>
-                );
+                return {
+                  name: provider.name,
+                  mark: provider.id,
+                  logo: asset?.src,
+                  logoWidth: asset?.width,
+                  logoHeight: asset?.height,
+                  showName: !asset,
+                };
               })}
-            </ul>
+            />
           </ExecutionReveal>
         </div>
       </section>
@@ -112,7 +108,13 @@ export const WealthServiceSections = ({
             </div>
           </ExecutionReveal>
           <ExecutionReveal delay={0.12} className={styles.visibilityDashboard}>
-            <SettlementDashboard borderless fit />
+            <ResearchExecutionHeroMockup
+              square
+              quietFrame
+              trimChrome
+              home15Trade
+              views={homeSettlementResponsiveSlides}
+            />
           </ExecutionReveal>
         </div>
       </section>
@@ -129,17 +131,19 @@ export const WealthServiceSections = ({
             </ExecutionReveal>
             <ExecutionReveal delay={0.12} className={bandStyles.conditions}>
               <h3 id="mandate-steps-heading">{copy.mandate.stepsTitle}</h3>
-              <ol className={styles.mandateSteps} role="list" aria-labelledby="mandate-steps-heading">
+              <ul role="list" aria-labelledby="mandate-steps-heading">
                 {copy.mandate.steps.map((step) => (
-                  <li key={step.title} className={styles.mandateStep}>
+                  <li key={step.title}>
                     <span className={bandStyles.conditionMark} aria-hidden="true">
-                      <Check size={14} strokeWidth={2.5} />
+                      <Check size={16} strokeWidth={2.4} />
                     </span>
-                    <h4>{step.title}</h4>
-                    <p className={styles.body}>{step.body}</p>
+                    <span className={styles.mandateStepCopy}>
+                      <strong>{step.title}</strong>
+                      <span>{step.body}</span>
+                    </span>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </ExecutionReveal>
           </div>
         </div>

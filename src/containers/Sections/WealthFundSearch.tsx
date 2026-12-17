@@ -18,6 +18,21 @@ type FundIdentifier = 'isin' | 'lei';
 const summaryFields = ['familyCurrency', 'domicile', 'incomeTreatment'] as const;
 const detailFields = ['isin', 'fundHouse', 'minimumAmount', 'additionalAmount', 'lei', 'unitDecimals'] as const;
 
+/** Demo default so the panel reads as filled on first paint. */
+const exampleFund: FundSearchOption = {
+  id: 'LU1116431138',
+  name: 'FIDELITY ASIA PACIFIC OPPORTUNITIES "Y" (USD) ACC',
+  isin: 'LU1116431138',
+  fundHouse: 'FIDELITY INTERNATIONAL',
+  familyCurrency: 'USD',
+  incomeTreatment: 'ACC',
+  domicile: 'LUXEMBOURG',
+  lei: '549300478VTUOFTSUU57',
+  unitDecimals: '2',
+  minimumAmount: '2500',
+  additionalAmount: '1000',
+};
+
 const FundDetails = ({ fund, copy, headingId }: {
   fund: FundSearchOption | null;
   copy: FundSearchCopy;
@@ -126,7 +141,7 @@ export const WealthFundSearch = ({ copy }: { copy: FundSearchCopy }) => {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [selected, setSelected] = useState<FundSearchOption | null>(null);
+  const [selected, setSelected] = useState<FundSearchOption | null>(exampleFund);
   const expanded = open && !selected;
   const { state, retry } = useFundSearch(query, expanded);
   const results = state.status === 'ready' ? state.results : [];

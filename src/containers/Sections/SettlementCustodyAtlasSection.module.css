@@ -3,6 +3,7 @@
   --hero-block-padding: clamp(var(--space-2), 2.5dvh, var(--space-6));
   --atlas-card-width: min(1320px, calc(100% - 2 * var(--hero-inset)));
   row-gap: var(--hero-block-padding);
+  padding-block-end: clamp(var(--space-1), 1.2dvh, var(--space-3));
 }
 
 .layout {
@@ -15,7 +16,7 @@
   min-block-size: min-content;
   inline-size: var(--atlas-card-width);
   margin-inline: auto;
-  padding: min(var(--hero-inset), 3.6dvh) var(--hero-inset);
+  padding: min(var(--hero-inset), 3.6dvh) var(--hero-inset) 5px;
 }
 
 .title {
@@ -79,9 +80,9 @@
   flex: 1 1 34rem;
   margin: 0;
   color: var(--text-secondary);
-  font-size: calc(clamp(14px, 1.3cqi, 17px) + 2px);
+  font-size: clamp(13px, 1.15cqi, 15px);
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .marketList {
