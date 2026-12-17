@@ -6,6 +6,7 @@ export const isLocale = (value: string): value is Locale =>
 export const settlementGlobeSlug = 'settlement-custody-v2';
 export const settlementAtlasPreviewSlug = 'settlement-custody-v3';
 export const wealthDarkRibbonSlug = 'wealth-asset-management-dark-ribbon';
+export const wealthAssetV3Slug = 'wealth-asset-management-v3';
 
 export const localizedPaths = [
   '/',
@@ -24,6 +25,7 @@ export const localizedPaths = [
   `/services/${settlementAtlasPreviewSlug}`,
   '/services/wealth-asset-management',
   '/services/wealth-asset-management-archive',
+  `/services/${wealthAssetV3Slug}`,
   `/services/${wealthDarkRibbonSlug}`,
 ] as const;
 export const isLocalizedPath = (pathname: string) =>
